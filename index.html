@@ -274,7 +274,7 @@
   }
   .exam-pending { color: var(--mint); border-color: var(--teal); margin-top: 1.5rem; }
   .membership { border-top: 2px solid var(--teal); }
-  .membership-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin-top: 1.2rem; }
+  .membership-plans { display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; margin-top: 1.2rem; }
   .early-access { margin-top: 1.15rem; }
   .early-access { max-width: 48rem; }
   .early-access label { display: block; margin: .8rem 0 .25rem; font-weight: 700; }
@@ -360,12 +360,12 @@
     <div class="wrap">
       <p class="brand">결맵 <span class="brand-description">· 글결 지도(Map)</span></p>
       <div class="hero-copy">
-        <h1 id="main-title">글자를 외우지 마세요.<br>지문의 관계가 보이면 수능 비문학이 한눈에 열립니다.</h1>
-        <p class="subtitle">수능·평가원 비문학을 8가지 사고의 틀과 한 장의 마인드맵으로 꿰뚫는 독해 훈련, 결맵(GyeolMap)</p>
+        <h1 id="main-title">글을 외우지 마세요.<br>지문의 관계가 보이면 수능 비문학이 한눈에 열립니다.</h1>
+        <p class="subtitle">수능·모평 비문학을 8가지 사고의 틀과 한 장의 마인드맵으로 꿰뚫는 독해 훈련, 결맵(GyeolMap)</p>
         <ul class="intro-points">
-          <li><strong>문장 암기가 아닌 구조 독해</strong>: 지문 속 흩어진 정보를 ‘시간·공간·원인·결과·비교·대조·전체·부분’의 질서로 엮어 한눈에 파악합니다.</li>
-          <li><strong>오답 함정까지 짚는 실전 훈련</strong>: 지문의 핵심 구조부터 선지의 매력적 오답 포인트까지, 스스로 문제를 풀어내는 사고력을 기릅니다.</li>
-          <li><strong>무료 체험 및 복습</strong>: 비회원은 하루 한 세트 무료 체험, 무료 회원은 하루 두 세트 학습과 내가 본 세트 다시 보기를 제공합니다.</li>
+          <li><strong>문장 암기가 아닌 구조 독해</strong>: 지문 속 흩어진 정보를 ‘시간·공간·원인·결과·비교·대조·부분·전체’의 질서로 엮어 한눈에 파악합니다.</li>
+          <li><strong>오답 함정까지 짚는 실전 훈련</strong>: 지문의 핵심 구조부터 선지의 매력적 오답 구별까지, 스스로 문제를 풀어내는 사고력을 기릅니다.</li>
+          <li><strong>무료 체험 및 복습</strong>: 비회원은 하루 한 세트 무료 체험, 무료 회원은 하루 두 세트 학습과 학습한 세트 다시 보기를 제공합니다.</li>
         </ul>
         <div class="hero-actions"><button class="button hero-sample" id="hero-sample" type="button" aria-controls="sample-preview" aria-expanded="false">샘플 바로 풀기</button><button class="button trial-open" type="button" aria-controls="trial-form" aria-expanded="false">내 지문 무료로 분석하기</button><a class="button yt-hero-btn" href="https://www.youtube.com/@SQ3R" target="_blank" rel="noopener noreferrer"><span class="yt-play" aria-hidden="true">▶</span><span>유튜브「결맵 · 국어의 틀」강의 보러 가기</span></a></div>
       </div>
@@ -377,7 +377,7 @@
       <h2 id="concerns-title">비문학을 읽을 때 이런 고민이 있나요?</h2>
       <ul class="grid" role="list">
         <li class="card concern">끝까지 읽었는데 글의 핵심이 떠오르지 않아요.</li>
-        <li class="card concern">문단마다 무슨 말인지는 알겠는데, 서로 어떻게 이어지는지 모르겠어요.</li>
+        <li class="card concern">문장과 문장, 문단과 문단이 서로 어떻게 이어지는지 모르겠어요.</li>
         <li class="card concern">문제를 풀 때 답의 근거를 지문에서 추론하기 어려워요.</li>
       </ul>
     </div>
@@ -390,7 +390,7 @@
         <li class="card">
           <span class="step-number">1단계</span>
           <h3>8가지 독해 틀로 독해</h3>
-          <p>지문 속 흩어진 정보를 시간·공간, 원인·결과, 비교·대조, 전체·부분의 질서로 엮어 글의 결을 보여줍니다.</p>
+          <p>지문 속 흩어진 정보를 시간·공간, 원인·결과, 비교·대조, 부분·전체의 질서로 엮어 글의 결을 보여줍니다.</p>
         </li>
         <li class="card">
           <span class="step-number">2단계</span>
@@ -558,11 +558,7 @@
       <div class="membership-plans">
         <div class="card">
           <h3>비회원</h3>
-          <p>가입 없이 하루 한 세트의 기출 체험 세트(독해 틀 지도, 지문 및 수능 4문항 해설, 추가로 출제한 8문항 해설)를 무료로 볼 수 있습니다. 질문 기능·PDF 다운로드·지난 세트 다시 보기는 제공하지 않습니다.</p>
-        </div>
-        <div class="card">
-          <h3>무료 회원 · 준비 중</h3>
-          <p>무료 회원은 하루 두 세트를 학습할 수 있으며, 내가 본 세트는 다시 볼 수 있습니다. 질문 기능과 PDF 다운로드는 제공하지 않습니다.</p>
+          <p>가입 없이 하루 한 세트의 기출 체험 세트(독해 틀 지도, 지문 및 수능 4문항 해설, 추가로 출제한 8문항 해설)를 무료로 볼 수 있습니다.</p>
         </div>
       </div>
 
