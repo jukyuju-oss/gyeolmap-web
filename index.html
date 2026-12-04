@@ -170,7 +170,6 @@
   .quiz .ox-question { margin-top: 0; font-weight: 700; }
   .ox-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ox-choices .button { min-height: 3.5rem; padding-inline: .35rem; }
-  .blank-quiz .quiz-choices .button:disabled { opacity: .5; cursor: default; background: var(--mint); }
   .mind-map .map-box-label { font-size: 19px; }
   .blank-choices, .advanced-choices { display: grid; grid-template-columns: minmax(0, 1fr); }
   .blank-choices .button, .advanced-choices .button { text-align: left; min-height: 3rem; margin-top: 0; }
@@ -178,14 +177,10 @@
   .quiz .quiz-status:empty { margin: 0; }
   .quiz-status { font-weight: 800; }
   .quiz-status[data-state="correct"] { color: #1D4ED8; }
-  .quiz-status[data-state="incorrect"], .quiz-status[data-state="retry"] { color: #B91C1C; }
+  .quiz-status[data-state="incorrect"] { color: #B91C1C; }
   .quiz-explanation { margin-top: .6rem; border-top: 2px solid var(--teal); }
   .quiz-explanation ol { list-style: none; padding: 0; }
   .quiz-explanation li + li { margin-top: .4rem; }
-  .explanation-choices { list-style: none; margin: .4rem 0 0; padding: 0; }
-  .quiz-explanation .exp-main, .quiz-explanation .exp-pick { margin-top: .5rem; }
-  .quiz-explanation [hidden] { display: none; }
-  .explanation-choices li.picked { background: color-mix(in srgb, var(--orange) 35%, var(--mint)); border-radius: .35rem; padding: .15rem .4rem; }
   .mind-map .map-text { font-size: 17.5px; font-weight: 600; }
   .mind-map .map-panel-heading { font-size: 18.5px; font-weight: 800; }
   .frame-table { width: 100%; margin-top: .75rem; border-collapse: collapse; color: var(--navy); background: var(--mint); }
@@ -363,7 +358,7 @@
 <main>
   <section class="hero" aria-labelledby="main-title">
     <div class="wrap">
-      <p class="brand">결맵</p>
+      <p class="brand">결맵 <span class="brand-description">· 글결 지도(Map)</span></p>
       <div class="hero-copy">
         <h1 id="main-title">글자를 외우지 마세요.<br>지문의 관계가 보이면 수능 비문학이 한눈에 열립니다.</h1>
         <p class="subtitle">수능·평가원 비문학을 8가지 사고의 틀과 한 장의 마인드맵으로 꿰뚫는 독해 훈련, 결맵(GyeolMap)</p>
@@ -539,204 +534,21 @@
 <text class="map-text" x="193" y="1040.5"><tspan class="map-accent">공동 규제</tspan>: 미흡한 사업자만 사후 개입</text>
 <text class="map-text" x="193" y="1066.5"><tspan class="map-accent">비례의 원칙</tspan>: 필요한 만큼 보완</text></g>
 <g class="map-origin"><ellipse class="map-center" cx="180" cy="92" rx="126" ry="72"/><text class="map-center-text" x="180" y="88"><tspan x="180">디지털 정보 비대칭과</tspan><tspan x="180" dy="29">규제의 설계</tspan></text></g></svg>
-<h4 class="quiz-heading" id="passage-frames">지문 구조 지도</h4><table class="frame-table" aria-labelledby="passage-frames"><thead><tr><th scope="col">독서 틀</th><th scope="col">놓인 자리</th></tr></thead><tbody><tr><th scope="row">시간</th><td>과거 ↔ 현재, 도태 시점 ↔ 피해 확정 시점, 사전 ↔ 사후</td></tr><tr><th scope="row">공간</th><td>화면의 앞·뒤편, 심사의 안쪽·바깥</td></tr><tr><th scope="row">원인</th><td>격차가 벌어지는 까닭, 실명제에 제동이 걸린 까닭</td></tr><tr><th scope="row">결과</th><td>정화 기능 약화, 균형점으로서의 비례 원칙</td></tr><tr><th scope="row">비교</th><td>허위 정보 대 검증 정보의 비용·속도</td></tr><tr><th scope="row">대조</th><td>전통 모형 ↔ 플랫폼, 자유 방임론 ↔ 비판론, 실명제 ↔ 공동 규제</td></tr><tr><th scope="row">부분</th><td>공동 규제의 두 부분(플랫폼·정부)과 각각의 약점</td></tr><tr><th scope="row">전체</th><td>시장 모형 전체, 규제의 전체 결론(균형점)</td></tr></tbody></table>
+<h4 class="quiz-heading" id="passage-frames">글결 지도</h4><table class="frame-table" aria-labelledby="passage-frames"><thead><tr><th scope="col">독서 틀</th><th scope="col">놓인 자리</th></tr></thead><tbody><tr><th scope="row">시간</th><td>과거 ↔ 현재, 도태 시점 ↔ 피해 확정 시점, 사전 ↔ 사후</td></tr><tr><th scope="row">공간</th><td>화면의 앞·뒤편, 심사의 안쪽·바깥</td></tr><tr><th scope="row">원인</th><td>격차가 벌어지는 까닭, 실명제에 제동이 걸린 까닭</td></tr><tr><th scope="row">결과</th><td>정화 기능 약화, 균형점으로서의 비례 원칙</td></tr><tr><th scope="row">비교</th><td>허위 정보 대 검증 정보의 비용·속도</td></tr><tr><th scope="row">대조</th><td>전통 모형 ↔ 플랫폼, 자유 방임론 ↔ 비판론, 실명제 ↔ 공동 규제</td></tr><tr><th scope="row">부분</th><td>공동 규제의 두 부분(플랫폼·정부)과 각각의 약점</td></tr><tr><th scope="row">전체</th><td>시장 모형 전체, 규제의 전체 결론(균형점)</td></tr></tbody></table>
 <section class="card exam-pending" aria-labelledby="exam-pending-title"><h4 id="exam-pending-title">평가원 기출 문제 해설</h4><p>준비 중입니다.</p></section>
 <section aria-labelledby="ox-title"><h4 class="quiz-heading" id="ox-title">O/X 선지 5문항</h4>
-<div class="card quiz ox-quiz" role="group" aria-labelledby="ox-q1" data-answer="O"><p class="ox-question" id="ox-q1"><span class="quiz-number">Q1</span> 비판론이 사후 경쟁을 문제 삼는 근거는 경쟁의 결과가 아니라, 경쟁이 끝나는 시점과 피해가 확정되는 시점의 선후에 있다.</p><div class="quiz-choices ox-choices"><button class="button sample-button" type="button" data-choice="O" aria-pressed="false">⭕ 맞다</button><button class="button sample-button" type="button" data-choice="X" aria-pressed="false">❌ 아니다</button></div><p class="quiz-status" role="status"></p>
-<div class="quiz-explanation" hidden>
-<div class="exp-main" hidden>
-<p><strong>정답 O · 시간</strong></p>
-<p><strong>핵심 표현</strong> “<strong class="text-accent">경쟁이 끝나기 전에</strong> 소비자 <strong class="text-accent">피해가 먼저 확정되므로</strong>” (3문단)</p>
-<p><strong>풀이</strong> 비판론은 “거짓이 도태된다”는 전제를 부정하지 않고 “같은 전제를 받아들이면서도” 쟁점을 <strong class="text-accent">도태 시점과 피해 확정 시점의 선후</strong>로 옮깁니다. 선지가 말하는 쟁점이 이 선후이므로 O입니다.</p>
-</div>
-<div class="exp-pick" hidden>
-<p><strong>고른 선지 해설</strong></p>
-<ul class="explanation-choices">
-<li data-choice="X" hidden><strong>X</strong>를 고르면 비판론이 문제 삼는 것이 ‘경쟁의 결과’가 아니라 ‘도태 시점과 피해 확정 시점의 선후’라는 점을 놓친 판단입니다. (시간)</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="card quiz ox-quiz" role="group" aria-labelledby="ox-q2" data-answer="X"><p class="ox-question" id="ox-q2"><span class="quiz-number">Q2</span> 1문단에서 소비자가 접근하지 못하는 곳은 화면의 맨 앞이며, 공동 규제에서 정부의 개입은 게시 이전의 앞단에서 이루어진다.</p><div class="quiz-choices ox-choices"><button class="button sample-button" type="button" data-choice="O" aria-pressed="false">⭕ 맞다</button><button class="button sample-button" type="button" data-choice="X" aria-pressed="false">❌ 아니다</button></div><p class="quiz-status" role="status"></p>
-<div class="quiz-explanation" hidden>
-<div class="exp-main" hidden>
-<p><strong>정답 X · 공간</strong></p>
-<p><strong>핵심 표현</strong> “<strong class="text-accent">화면의 뒤편</strong>을 볼 수 없다” (1문단) / “<strong class="text-accent">그 바깥에서</strong>”, “<strong class="text-accent">뒤에서 보완한다</strong>” (4문단)</p>
-<p><strong>풀이</strong> 소비자가 접근하지 못하는 곳은 맨 앞이 아니라 뒤편이고, 정부는 게시 이전의 앞단이 아니라 <strong class="text-accent">바깥·뒤</strong>에서 개입합니다. 위치어 두 곳이 모두 바뀌었으므로 X입니다.</p>
-</div>
-<div class="exp-pick" hidden>
-<p><strong>고른 선지 해설</strong></p>
-<ul class="explanation-choices">
-<li data-choice="O" hidden><strong>O</strong>를 고르면 소비자가 못 보는 ‘뒤편’을 ‘맨 앞’으로, 정부가 보완하는 ‘바깥·뒤’를 ‘앞단’으로 바꾼 것을 놓친 판단입니다. (공간)</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="card quiz ox-quiz" role="group" aria-labelledby="ox-q3" data-answer="O"><p class="ox-question" id="ox-q3"><span class="quiz-number">Q3</span> 실명 확인 의무 제도가 과잉 규제라는 판단을 받은 까닭은 적용 대상의 범위와 개입 시점에 있다.</p><div class="quiz-choices ox-choices"><button class="button sample-button" type="button" data-choice="O" aria-pressed="false">⭕ 맞다</button><button class="button sample-button" type="button" data-choice="X" aria-pressed="false">❌ 아니다</button></div><p class="quiz-status" role="status"></p>
-<div class="quiz-explanation" hidden>
-<div class="exp-main" hidden>
-<p><strong>정답 O · 원인</strong></p>
-<p><strong>핵심 표현</strong> “<strong class="text-accent">모든 이용자에게 게시 이전에 일률적으로</strong> 적용되는 규제였기 때문에 과잉 규제라는 판단을 받아” (5문단)</p>
-<p><strong>풀이</strong> ‘<strong class="text-accent">-기 때문에</strong>’ 바로 앞이 제동이 걸린 까닭입니다. 까닭은 적용 대상의 범위(모든 이용자)와 <strong class="text-accent">개입 시점</strong>(게시 이전)이므로 선지와 일치합니다.</p>
-</div>
-<div class="exp-pick" hidden>
-<p><strong>고른 선지 해설</strong></p>
-<ul class="explanation-choices">
-<li data-choice="X" hidden><strong>X</strong>를 고르면 ‘-기 때문에’가 이끄는 과잉 규제 판단의 근거가 적용 대상의 범위와 개입 시점이라는 점을 놓친 판단입니다. (원인)</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="card quiz ox-quiz" role="group" aria-labelledby="ox-q4" data-answer="X"><p class="ox-question" id="ox-q4"><span class="quiz-number">Q4</span> 2문단에서 시장의 자율적 정화 기능의 약화는 거짓 정보의 과잉과 검증된 정보의 부족을 불러온 원인이다.</p><div class="quiz-choices ox-choices"><button class="button sample-button" type="button" data-choice="O" aria-pressed="false">⭕ 맞다</button><button class="button sample-button" type="button" data-choice="X" aria-pressed="false">❌ 아니다</button></div><p class="quiz-status" role="status"></p>
-<div class="quiz-explanation" hidden>
-<div class="exp-main" hidden>
-<p><strong>정답 X · 결과</strong></p>
-<p><strong>핵심 표현</strong> “허위 정보는 … 제작 비용이 훨씬 덜 들고 전파 속도는 훨씬 빠르다. <strong class="text-accent">따라서</strong> <strong class="text-accent">거짓은 넘치고 검증된 정보는 모자라게 되어</strong>, … <strong class="text-accent">정화 기능이 약해진다</strong>.” (2문단)</p>
-<p><strong>풀이</strong> 비용·속도의 격차가 거짓 과잉과 정보 부족을 낳고, 그것이 <strong class="text-accent">정화 기능 약화</strong>로 이어집니다. 즉 거짓 정보의 과잉과 검증된 정보의 부족이 원인이고, 시장의 자율적 <strong class="text-accent">정화 기능 약화</strong>가 결과입니다. 선지는 이 방향을 뒤집었으므로 X입니다.</p>
-</div>
-<div class="exp-pick" hidden>
-<p><strong>고른 선지 해설</strong></p>
-<ul class="explanation-choices">
-<li data-choice="O" hidden><strong>O</strong>를 고르면 원인과 결과의 방향을 뒤집은 판단입니다. 지문에서는 거짓 과잉·검증 정보 부족이 원인이고, 정화 기능 약화가 그 마지막 결과입니다. (결과)</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="card quiz ox-quiz" role="group" aria-labelledby="ox-q5" data-answer="X"><p class="ox-question" id="ox-q5"><span class="quiz-number">Q5</span> 2문단은 허위 정보가 검증된 정보보다 제작 비용은 더 들지만 전파 속도는 더 느리다고 비교한다.</p><div class="quiz-choices ox-choices"><button class="button sample-button" type="button" data-choice="O" aria-pressed="false">⭕ 맞다</button><button class="button sample-button" type="button" data-choice="X" aria-pressed="false">❌ 아니다</button></div><p class="quiz-status" role="status"></p>
-<div class="quiz-explanation" hidden>
-<div class="exp-main" hidden>
-<p><strong>정답 X · 비교</strong></p>
-<p><strong>핵심 표현</strong> “<strong class="text-accent">검증된 정보보다</strong> 제작 비용이 <strong class="text-accent">훨씬 덜</strong> 들고 전파 속도는 <strong class="text-accent">훨씬 빠르다</strong>” (2문단)</p>
-<p><strong>풀이</strong> 비교 신호는 ‘보다, 덜, 더’입니다. 허위 정보는 <strong class="text-accent">제작 비용이 덜 들고</strong> <strong class="text-accent">전파 속도가 더 빠릅니다</strong>. 선지는 두 항목을 모두 반대로 바꾸었습니다.</p>
-</div>
-<div class="exp-pick" hidden>
-<p><strong>고른 선지 해설</strong></p>
-<ul class="explanation-choices">
-<li data-choice="O" hidden><strong>O</strong>를 고르면 ‘비용이 덜 든다’를 ‘더 든다’로, ‘전파가 빠르다’를 ‘느리다’로 바꾼 것을 놓친 판단입니다. (비교)</li>
-</ul>
-</div>
-</div>
-</div></section><section aria-labelledby="blank-title"><h4 class="quiz-heading" id="blank-title">빈칸 선택 3문항</h4>
-<div class="card quiz blank-quiz" role="group" aria-labelledby="blank-q6" data-answer="1"><p class="ox-question" id="blank-q6"><span class="quiz-number">Q6</span> 자유 방임론과 비판론은 (A)에 관해서는 입장이 같고, (B)에 관해서는 입장이 다르다.</p><div class="quiz-choices blank-choices"><button class="button sample-button" type="button" data-choice="0" aria-pressed="false">A: 국가의 사전 차단이 필요하다는 판단 / B: 거짓이 도태될 가능성</button><button class="button sample-button" type="button" data-choice="1" aria-pressed="false">A: 경쟁으로 거짓이 도태된다는 전제 / B: 사후 경쟁에 필요한 시간이 확보되는가</button><button class="button sample-button" type="button" data-choice="2" aria-pressed="false">A: 공론장 보호의 중요성 / B: 플랫폼 수익의 보호</button></div><p class="quiz-status" role="status"></p>
-<div class="quiz-explanation" hidden>
-<div class="exp-main" hidden>
-<p><strong>정답 ② · 대조</strong></p>
-<p><strong>핵심 표현</strong> “반대로 비판론은 <strong class="text-accent">같은 전제를 받아들이면서도</strong>” (3문단)</p>
-<p><strong>풀이</strong> 같은 점은 ‘<strong class="text-accent">경쟁으로 거짓이 도태된다는 전제</strong>’, 갈리는 점은 ‘<strong class="text-accent">사후 경쟁에 필요한 시간이 확보되는가</strong>’입니다.</p>
-</div>
-<div class="exp-pick" hidden>
-<p><strong>고른 선지 해설</strong></p>
-<ul class="explanation-choices">
-<li data-choice="0" hidden><strong>①</strong> 사전 차단 판단은 자유 방임론이 반대하는 것이고, 비판론은 도태 가능성을 부정하지 않습니다. (대조)</li>
-<li data-choice="2" hidden><strong>③</strong> 플랫폼 수익 보호는 3문단에 없는 내용입니다. (대조)</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="card quiz blank-quiz" role="group" aria-labelledby="blank-q7" data-answer="2"><p class="ox-question" id="blank-q7"><span class="quiz-number">Q7</span> 공동 규제를 하나의 전체로 볼 때, 플랫폼의 1차 심사라는 부분의 약점은 (A)이고, 정부의 보완이라는 부분의 약점은 (B)이다.</p><div class="quiz-choices blank-choices"><button class="button sample-button" type="button" data-choice="0" aria-pressed="false">A: 전파 속도에 대응하지 못함 / B: 국가의 사전 개입으로 표현이 위축됨</button><button class="button sample-button" type="button" data-choice="1" aria-pressed="false">A: 국가의 사전 개입 / B: 광고 수익의 감소</button><button class="button sample-button" type="button" data-choice="2" aria-pressed="false">A: 수익과 충돌하는 광고를 걸러 낼 유인이 약함 / B: ‘미흡’의 기준이 불분명하면 작동 시점이 흐려짐</button></div><p class="quiz-status" role="status"></p>
-<div class="quiz-explanation" hidden>
-<div class="exp-main" hidden>
-<p><strong>정답 ③ · 부분</strong></p>
-<p><strong>핵심 표현</strong> “<strong class="text-accent">두 부분은 각각</strong> 약점을 지닌다” (4문단)</p>
-<p><strong>풀이</strong> 플랫폼 부분은 ‘<strong class="text-accent">수익과 충돌하는 광고를 걸러 낼 유인이 약함</strong>’, 정부 부분은 ‘<strong class="text-accent">미흡의 기준이 불분명하면 작동 시점이 흐려짐</strong>’입니다.</p>
-</div>
-<div class="exp-pick" hidden>
-<p><strong>고른 선지 해설</strong></p>
-<ul class="explanation-choices">
-<li data-choice="0" hidden><strong>①</strong> 전파 속도 대응은 플랫폼의 강점이고, 표현 위축은 국가의 사전 개입에서 생기는 문제입니다. (부분)</li>
-<li data-choice="1" hidden><strong>②</strong> 공동 규제는 국가의 사전 개입을 없앤 구조이므로 이것이 약점이 될 수 없고, 광고 수익 감소도 지문에 없습니다. (부분)</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="card quiz blank-quiz" role="group" aria-labelledby="blank-q8" data-answer="0"><p class="ox-question" id="blank-q8"><span class="quiz-number">Q8</span> 실명 확인 의무 제도가 (A)에게 (B) 적용되는 규제였다면, 공동 규제는 (C)에게 (D)에 한해 개입한다.</p><div class="quiz-choices blank-choices"><button class="button sample-button" type="button" data-choice="0" aria-pressed="false">A: 모든 이용자 / B: 게시 이전에 일률적으로 / C: 사업자 / D: 미흡이 확인된 경우</button><button class="button sample-button" type="button" data-choice="1" aria-pressed="false">A: 모든 이용자 / B: 사후에 선별적으로 / C: 이용자 / D: 허위가 의심될 때</button><button class="button sample-button" type="button" data-choice="2" aria-pressed="false">A: 일부 사업자 / B: 게시 이전에 일률적으로 / C: 모든 이용자 / D: 미흡이 확인된 경우</button></div><p class="quiz-status" role="status"></p>
-<div class="quiz-explanation" hidden>
-<div class="exp-main" hidden>
-<p><strong>정답 ① · 전체</strong></p>
-<p><strong>핵심 표현</strong> “<strong class="text-accent">모든 이용자에게 게시 이전에 일률적으로</strong>” ↔ “<strong class="text-accent">사업자에게만</strong>, <strong class="text-accent">미흡이 확인된 경우에 한해</strong>” (5문단)</p>
-<p><strong>풀이</strong> 실명제는 전체(<strong class="text-accent">모든 이용자</strong>, 게시 이전, 일률), 공동 규제는 한정(사업자, <strong class="text-accent">미흡 확인 시</strong>)입니다.</p>
-</div>
-<div class="exp-pick" hidden>
-<p><strong>고른 선지 해설</strong></p>
-<ul class="explanation-choices">
-<li data-choice="1" hidden><strong>②</strong> 실명제는 사후·선별이 아니라 게시 이전·일률이고, 공동 규제의 개입 대상은 이용자가 아니라 사업자입니다. (시간·전체)</li>
-<li data-choice="2" hidden><strong>③</strong> 실명제 대상은 일부 사업자가 아니라 모든 이용자이고, 공동 규제 대상은 모든 이용자가 아니라 사업자입니다. 대상이 뒤바뀌었습니다. (전체)</li>
-</ul>
-</div>
-</div>
-</div></section><section aria-labelledby="advanced-title"><h4 class="quiz-heading" id="advanced-title">심화 문항</h4>
-<div class="card quiz advanced-quiz" role="group" aria-labelledby="advanced-q1" data-answer="③"><p class="ox-question" id="advanced-q1"><span class="quiz-number">1번</span> 윗글의 내용과 일치하지 않는 것은?</p><div class="quiz-choices advanced-choices"><button class="button sample-button" type="button" data-choice="①" aria-pressed="false">① 디지털 플랫폼에서 소비자는 화면에 보이는 정보가 선별되는 과정을 볼 수 없다.</button><button class="button sample-button" type="button" data-choice="②" aria-pressed="false">② 생성형 인공지능이 확산된 뒤 허위 광고 제작 비용은 크게 낮아졌으나 진위 확인 비용은 여전히 크다.</button><button class="button sample-button" type="button" data-choice="③" aria-pressed="false">③ 전통적 시장 모형에서 가격만으로 자원이 효율적으로 배분되는 까닭은 정보 비대칭이 가격으로 해소되기 때문이다.</button><button class="button sample-button" type="button" data-choice="④" aria-pressed="false">④ 거짓 정보가 넘치고 검증된 정보가 부족해지면 시장의 자율적 정화 기능이 약해진다.</button><button class="button sample-button" type="button" data-choice="⑤" aria-pressed="false">⑤ 공동 규제에서 정부는 플랫폼 조치가 미흡할 때 사후에 보완한다.</button></div><p class="quiz-status" role="status"></p>
-<div class="quiz-explanation" hidden>
-<div class="exp-main" hidden>
-<p><strong>정답 ③ · 원인</strong></p>
-<p><strong>핵심 표현</strong> “<strong class="text-accent">정보 비대칭이 없으므로</strong> 가격이라는 하나의 신호만으로 자원이 효율적으로 배분된다” (1문단)</p>
-<p><strong>풀이</strong> 지문은 ‘<strong class="text-accent">비대칭이 없다 → 가격만으로 배분</strong>’이고, ③은 ‘<strong class="text-accent">가격이 비대칭을 해소한다</strong>’로 원인과 결과의 방향을 뒤집었습니다.</p>
-</div>
-<div class="exp-pick" hidden>
-<p><strong>고른 선지 해설</strong></p>
-<ul class="explanation-choices">
-<li data-choice="①" hidden><strong>① 선지 해설</strong> (일치) “소비자는 그 선별이 이루어지는 화면의 뒤편을 볼 수 없다.” (공간)</li>
-<li data-choice="②" hidden><strong>② 선지 해설</strong> (일치) 제작 비용은 “거의 사라졌지만”, 확인 비용은 “여전히 크다.” (대조)</li>
-<li data-choice="④" hidden><strong>④ 선지 해설</strong> (일치) “거짓은 넘치고 검증된 정보는 모자라게 되어 … 정화 기능이 약해진다.” (결과)</li>
-<li data-choice="⑤" hidden><strong>⑤ 선지 해설</strong> (일치) “그 바깥에서 조치가 미흡할 때에 한해 … 뒤에서 보완한다.” (공간·시간)</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="card quiz advanced-quiz" role="group" aria-labelledby="advanced-q2" data-answer="④"><p class="ox-question" id="advanced-q2"><span class="quiz-number">2번</span> 윗글을 바탕으로 자유 방임론, 비판론, 공동 규제를 이해한 내용으로 가장 적절한 것은?</p><div class="quiz-choices advanced-choices"><button class="button sample-button" type="button" data-choice="①" aria-pressed="false">① 자유 방임론은 공론장을 보호하려면 정부가 경쟁 전에 표현의 진위를 가려야 한다고 본다.</button><button class="button sample-button" type="button" data-choice="②" aria-pressed="false">② 비판론은 의견 경쟁으로 거짓이 도태될 가능성 자체를 부정한다.</button><button class="button sample-button" type="button" data-choice="③" aria-pressed="false">③ 공동 규제는 플랫폼의 조치가 충분해도 정부가 1차 심사를 맡도록 한다.</button><button class="button sample-button" type="button" data-choice="④" aria-pressed="false">④ 공동 규제는 1차 심사를 플랫폼에 맡겨 전파 속도에 대응하고, 국가의 사전 개입을 없애 표현 위축의 우려를 줄인다.</button><button class="button sample-button" type="button" data-choice="⑤" aria-pressed="false">⑤ 공동 규제에서는 플랫폼의 수익 충돌과 정부의 개입 기준 문제가 모두 해소된다.</button></div><p class="quiz-status" role="status"></p>
-<div class="quiz-explanation" hidden>
-<div class="exp-main" hidden>
-<p><strong>정답 ④ · 부분</strong></p>
-<p><strong>핵심 표현</strong> “<strong class="text-accent">전파 속도에는 플랫폼이 대응하고</strong>, 표현 위축의 우려는 <strong class="text-accent">국가의 사전 개입을 없앰으로써</strong> 줄인다” (4문단)</p>
-<p><strong>풀이</strong> 공동 규제가 두 입장의 쟁점을 <strong class="text-accent">부분별로</strong> 나누어 해결합니다. 속도에는 <strong class="text-accent">플랫폼의 1차 심사</strong>가 대응하고, <strong class="text-accent">국가의 사전 개입을 없애</strong> 표현 위축 우려를 줄입니다.</p>
-</div>
-<div class="exp-pick" hidden>
-<p><strong>고른 선지 해설</strong></p>
-<ul class="explanation-choices">
-<li data-choice="①" hidden><strong>① 선지 해설</strong> 자유 방임론은 정부가 “미리 가려 차단해서는 안 된다”고 봅니다. 입장이 정반대입니다. (대조)</li>
-<li data-choice="②" hidden><strong>② 선지 해설</strong> 비판론은 “같은 전제를 받아들이면서도” 시간의 선후를 문제 삼습니다. 도태 가능성을 부정하지 않습니다. (대조)</li>
-<li data-choice="③" hidden><strong>③ 선지 해설</strong> 1차 심사는 조치의 충분 여부와 무관하게 플랫폼이 맡고, 정부는 미흡할 때에 한해 사후에 보완합니다. (부분·시간)</li>
-<li data-choice="⑤" hidden><strong>⑤ 선지 해설</strong> 두 부분은 “각각 약점을 지닌다”고 했으므로 해소되지 않습니다. (부분)</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="card quiz advanced-quiz" role="group" aria-labelledby="advanced-q3" data-answer="②"><p class="ox-question" id="advanced-q3"><span class="quiz-number">3번</span> 윗글에 비추어 &lt;보기&gt;의 (가), (나)를 평가한 것으로 가장 적절한 것은?</p><div class="quiz-context"><strong>&lt;보기&gt;</strong><p>(가)국은 모든 광고주가 광고를 게시하기 전에 정부의 진위 확인을 받도록 한다.</p><p>(나)국에서는 플랫폼이 1차 심사를 하고, 정부가 사후에 시정 명령을 내린다. ‘미흡’의 기준은 정해지지 않았다.</p></div><div class="quiz-choices advanced-choices"><button class="button sample-button" type="button" data-choice="①" aria-pressed="false">① (가)는 정부가 게시 뒤에 일부 광고주만 심사하므로 자유 방임론의 우려를 피한다.</button><button class="button sample-button" type="button" data-choice="②" aria-pressed="false">② (가)는 자유 방임론이 우려한 사전 개입에 해당하며, 일률적으로 적용된다는 점에서 실명 확인 의무 제도와 닮은 과잉 규제의 소지가 있다.</button><button class="button sample-button" type="button" data-choice="③" aria-pressed="false">③ (나)는 ‘미흡’ 기준을 정하지 않았으므로 정부가 정확한 시점에 개입할 수 있다.</button><button class="button sample-button" type="button" data-choice="④" aria-pressed="false">④ (나)는 정부가 게시 전에 광고를 심사하므로 공동 규제와 거리가 멀다.</button><button class="button sample-button" type="button" data-choice="⑤" aria-pressed="false">⑤ (가)와 (나)는 모두 모든 광고주에 대한 일률적 사전 규제다.</button></div><p class="quiz-status" role="status"></p>
-<div class="quiz-explanation" hidden>
-<div class="exp-main" hidden>
-<p><strong>정답 ② · 전체</strong></p>
-<p><strong>핵심 표현</strong> “<strong class="text-accent">모든 이용자에게 게시 이전에 일률적으로 적용</strong>” (5문단) / “미리 가려 차단해서는 안 된다” (3문단)</p>
-<p><strong>풀이</strong> (가)의 ‘<strong class="text-accent">모든 광고주</strong> / <strong class="text-accent">게시하기 전에</strong>’는 실명제와 같은 <strong class="text-accent">일률적 적용</strong>(전체)과 게시 이전이라는 두 특징을 가집니다.</p>
-</div>
-<div class="exp-pick" hidden>
-<p><strong>고른 선지 해설</strong></p>
-<ul class="explanation-choices">
-<li data-choice="①" hidden><strong>① 선지 해설</strong> (가)는 ‘게시 뒤에 일부만’이 아니라 게시 전, 모든 광고주입니다. (시간·전체)</li>
-<li data-choice="③" hidden><strong>③ 선지 해설</strong> ‘미흡’ 기준이 불분명하면 지문은 “작동 시점이 흐려진다”고 했으므로 정반대입니다. (시간)</li>
-<li data-choice="④" hidden><strong>④ 선지 해설</strong> (나)는 플랫폼이 1차 심사를 하고 정부는 사후에 개입하므로 공동 규제와 같습니다. (공간·시간)</li>
-<li data-choice="⑤" hidden><strong>⑤ 선지 해설</strong> (나)는 일률적 사전 규제가 아닙니다. 일률적 사전 규제는 (가)뿐입니다. (전체)</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="card quiz advanced-quiz" role="group" aria-labelledby="advanced-q4" data-answer="③"><p class="ox-question" id="advanced-q4"><span class="quiz-number">4번</span> 윗글의 전개 방식으로 가장 적절한 것은?</p><div class="quiz-choices advanced-choices"><button class="button sample-button" type="button" data-choice="①" aria-pressed="false">① (1)은 공동 규제의 약점부터 제시하고, (2)는 그 약점의 보완 절차를 설명한다.</button><button class="button sample-button" type="button" data-choice="②" aria-pressed="false">② (2)는 허위 광고를 만드는 비용이 증가한 원인을 설명하고, (3)은 사전 규제에 합의한 두 입장을 소개한다.</button><button class="button sample-button" type="button" data-choice="③" aria-pressed="false">③ (1)은 이상적 모형과 플랫폼 현실을 대조해 문제를 제기하고, (2)는 비용 비교를 근거로 그 문제가 정화 기능 약화라는 결과로 이어짐을 보인다.</button><button class="button sample-button" type="button" data-choice="④" aria-pressed="false">④ (3)은 두 규제 관점의 공통 전제가 없다고 한 뒤, (4)는 양측 모두 정부의 사전 심사를 지지한다고 정리한다.</button><button class="button sample-button" type="button" data-choice="⑤" aria-pressed="false">⑤ (5)는 실명 확인 의무 제도를 공동 규제와 같은 방식으로 분류하고 두 제도의 일률적 적용을 정당화한다.</button></div><p class="quiz-status" role="status"></p>
-<div class="quiz-explanation" hidden>
-<div class="exp-main" hidden>
-<p><strong>정답 ③ · 대조</strong></p>
-<p><strong>핵심 표현</strong> “<strong class="text-accent">그러나 디지털 플랫폼에서는 사정이 달라진다</strong>” (1문단) / “따라서 … 약해진다” (2문단)</p>
-<p><strong>풀이</strong> (1)은 <strong class="text-accent">전통 모형과 플랫폼을 대조</strong>해 문제를 열고, (2)는 <strong class="text-accent">비용 비교</strong>를 근거로 정화 기능 약화라는 결과를 보입니다.</p>
-</div>
-<div class="exp-pick" hidden>
-<p><strong>고른 선지 해설</strong></p>
-<ul class="explanation-choices">
-<li data-choice="①" hidden><strong>① 선지 해설</strong> 공동 규제는 (4)에서 나오므로 (1)에서 약점부터 제시할 수 없습니다. (시간·순서)</li>
-<li data-choice="②" hidden><strong>② 선지 해설</strong> (2)는 허위 광고 제작 비용이 증가한 원인이 아니라 거의 사라진 상황을 설명하고, (3)의 두 입장은 사전 규제에 합의한 것이 아니라 갈립니다. (대조)</li>
-<li data-choice="④" hidden><strong>④ 선지 해설</strong> 두 관점은 ‘같은 전제’를 공유하고, (4)는 정부의 사전 심사가 아니라 사후 보완을 정리합니다. (대조·시간)</li>
-<li data-choice="⑤" hidden><strong>⑤ 선지 해설</strong> (5)는 두 제도를 대조하며, 실명제의 일률적 적용은 정당화가 아니라 과잉 규제로 판단합니다. (대조·전체)</li>
-</ul>
-</div>
-</div>
-</div></section>
+<div class="card quiz ox-quiz" role="group" aria-labelledby="ox-q1" data-answer="O"><p class="ox-question" id="ox-q1"><span class="quiz-number">Q1</span> 비판론이 사후 경쟁을 문제 삼는 근거는 경쟁의 결과가 아니라, 경쟁이 끝나는 시점과 피해가 확정되는 시점의 선후에 있다.</p><div class="quiz-choices ox-choices"><button class="button sample-button" type="button" data-choice="O" aria-pressed="false">⭕ 맞다</button><button class="button sample-button" type="button" data-choice="X" aria-pressed="false">❌ 아니다</button></div><p class="quiz-status" role="status"></p><div class="quiz-explanation" hidden><div class="answer-explanation" hidden><p><strong>정답: O · 시간</strong></p><p><strong>핵심 표현</strong> “<strong class="text-accent">경쟁이 끝나기 전에</strong> 소비자 <strong class="text-accent">피해가 먼저 확정되므로</strong>” (3문단)</p><p><strong>풀이</strong> 비판론은 “거짓이 도태된다”는 전제를 부정하지 않고 “같은 전제를 받아들이면서도” 쟁점을 <strong class="text-accent">도태 시점과 피해 확정 시점의 선후</strong>로 옮깁니다. 선지가 말하는 쟁점이 이 선후이므로 O입니다.</p></div><p data-explanation-choice="X" hidden>비판론의 쟁점은 경쟁이 끝나기 전에 소비자 피해가 먼저 확정된다는 시간의 선후입니다.</p></div></div>
+<div class="card quiz ox-quiz" role="group" aria-labelledby="ox-q2" data-answer="X"><p class="ox-question" id="ox-q2"><span class="quiz-number">Q2</span> 1문단에서 소비자가 접근하지 못하는 곳은 화면의 맨 앞이며, 공동 규제에서 정부의 개입은 게시 이전의 앞단에서 이루어진다.</p><div class="quiz-choices ox-choices"><button class="button sample-button" type="button" data-choice="O" aria-pressed="false">⭕ 맞다</button><button class="button sample-button" type="button" data-choice="X" aria-pressed="false">❌ 아니다</button></div><p class="quiz-status" role="status"></p><div class="quiz-explanation" hidden><div class="answer-explanation" hidden><p><strong>정답: X · 공간</strong></p><p><strong>핵심 표현</strong> “<strong class="text-accent">화면의 뒤편</strong>을 볼 수 없다” (1문단) / “<strong class="text-accent">그 바깥에서</strong>”, “<strong class="text-accent">뒤에서 보완한다</strong>” (4문단)</p><p><strong>풀이</strong> 소비자가 접근하지 못하는 곳은 맨 앞이 아니라 뒤편이고, 정부는 게시 이전의 앞단이 아니라 <strong class="text-accent">바깥·뒤</strong>에서 개입합니다. 위치어 두 곳이 모두 바뀌었으므로 X입니다.</p></div><p data-explanation-choice="O" hidden>소비자가 못 보는 곳은 화면의 뒤편이고, 정부도 플랫폼 조치가 미흡할 때 뒤에서 보완합니다.</p></div></div>
+<div class="card quiz ox-quiz" role="group" aria-labelledby="ox-q3" data-answer="O"><p class="ox-question" id="ox-q3"><span class="quiz-number">Q3</span> 실명 확인 의무 제도가 과잉 규제라는 판단을 받은 까닭은 적용 대상의 범위와 개입 시점에 있다.</p><div class="quiz-choices ox-choices"><button class="button sample-button" type="button" data-choice="O" aria-pressed="false">⭕ 맞다</button><button class="button sample-button" type="button" data-choice="X" aria-pressed="false">❌ 아니다</button></div><p class="quiz-status" role="status"></p><div class="quiz-explanation" hidden><div class="answer-explanation" hidden><p><strong>정답: O · 원인</strong></p><p><strong>핵심 표현</strong> “<strong class="text-accent">모든 이용자에게 게시 이전에 일률적으로</strong> 적용되는 규제였기 때문에 과잉 규제라는 판단을 받아” (5문단)</p><p><strong>풀이</strong> ‘<strong class="text-accent">-기 때문에</strong>’ 바로 앞이 제동이 걸린 까닭입니다. 까닭은 적용 대상의 범위(모든 이용자)와 <strong class="text-accent">개입 시점</strong>(게시 이전)이므로 선지와 일치합니다.</p></div><p data-explanation-choice="X" hidden>모든 이용자에게 게시 전에 일률적으로 적용했다는 점이 과잉 규제 판단의 근거입니다.</p></div></div>
+<div class="card quiz ox-quiz" role="group" aria-labelledby="ox-q4" data-answer="X"><p class="ox-question" id="ox-q4"><span class="quiz-number">Q4</span> 2문단에서 시장의 자율적 정화 기능의 약화는 거짓 정보의 과잉과 검증된 정보의 부족을 불러온 원인이다.</p><div class="quiz-choices ox-choices"><button class="button sample-button" type="button" data-choice="O" aria-pressed="false">⭕ 맞다</button><button class="button sample-button" type="button" data-choice="X" aria-pressed="false">❌ 아니다</button></div><p class="quiz-status" role="status"></p><div class="quiz-explanation" hidden><div class="answer-explanation" hidden><p><strong>정답: X · 결과</strong></p><p><strong>핵심 표현</strong> “허위 정보는 … 제작 비용이 훨씬 덜 들고 전파 속도는 훨씬 빠르다. <strong class="text-accent">따라서</strong> <strong class="text-accent">거짓은 넘치고 검증된 정보는 모자라게 되어</strong>, … <strong class="text-accent">정화 기능이 약해진다</strong>.” (2문단)</p><p><strong>풀이</strong> 비용·속도의 격차가 거짓 과잉과 정보 부족을 낳고, 그것이 <strong class="text-accent">정화 기능 약화</strong>로 이어집니다. 즉 거짓 정보의 과잉과 검증된 정보의 부족이 원인이고, 시장의 자율적 <strong class="text-accent">정화 기능 약화</strong>가 결과입니다. 선지는 이 방향을 뒤집었으므로 X입니다.</p></div><p data-explanation-choice="O" hidden>거짓 정보가 넘치고 검증된 정보가 부족해져 자율적 정화 기능이 약해진다는 인과관계를 뒤집었습니다.</p></div></div>
+<div class="card quiz ox-quiz" role="group" aria-labelledby="ox-q5" data-answer="X"><p class="ox-question" id="ox-q5"><span class="quiz-number">Q5</span> 2문단은 허위 정보가 검증된 정보보다 제작 비용은 더 들지만 전파 속도는 더 느리다고 비교한다.</p><div class="quiz-choices ox-choices"><button class="button sample-button" type="button" data-choice="O" aria-pressed="false">⭕ 맞다</button><button class="button sample-button" type="button" data-choice="X" aria-pressed="false">❌ 아니다</button></div><p class="quiz-status" role="status"></p><div class="quiz-explanation" hidden><div class="answer-explanation" hidden><p><strong>정답: X · 비교</strong></p><p><strong>핵심 표현</strong> “<strong class="text-accent">검증된 정보보다</strong> 제작 비용이 <strong class="text-accent">훨씬 덜</strong> 들고 전파 속도는 <strong class="text-accent">훨씬 빠르다</strong>” (2문단)</p><p><strong>풀이</strong> 비교 신호는 ‘보다, 덜, 더’입니다. 허위 정보는 <strong class="text-accent">제작 비용이 덜 들고</strong> <strong class="text-accent">전파 속도가 더 빠릅니다</strong>. 선지는 두 항목을 모두 반대로 바꾸었습니다.</p></div><p data-explanation-choice="O" hidden>허위 정보는 검증된 정보보다 제작 비용이 덜 들고 더 빨리 퍼지므로 두 비교 방향이 모두 뒤집혔습니다.</p></div></div></section><section aria-labelledby="blank-title"><h4 class="quiz-heading" id="blank-title">빈칸 선택 3문항</h4>
+<div class="card quiz blank-quiz" role="group" aria-labelledby="blank-q6" data-answer="1"><p class="ox-question" id="blank-q6"><span class="quiz-number">Q6</span> 자유 방임론과 비판론은 (A)에 관해서는 입장이 같고, (B)에 관해서는 입장이 다르다.</p><div class="quiz-choices blank-choices"><button class="button sample-button" type="button" data-choice="0" aria-pressed="false">A: 국가의 사전 차단이 필요하다는 판단 / B: 거짓이 도태될 가능성</button><button class="button sample-button" type="button" data-choice="1" aria-pressed="false">A: 경쟁으로 거짓이 도태된다는 전제 / B: 사후 경쟁에 필요한 시간이 확보되는가</button><button class="button sample-button" type="button" data-choice="2" aria-pressed="false">A: 공론장 보호의 중요성 / B: 플랫폼 수익의 보호</button></div><p class="quiz-status" role="status"></p><div class="quiz-explanation" hidden><div class="answer-explanation" hidden><p><strong>정답: ② · 대조</strong></p><p><strong>핵심 표현</strong> “반대로 비판론은 <strong class="text-accent">같은 전제를 받아들이면서도</strong>” (3문단)</p><p><strong>풀이</strong> 같은 점은 ‘<strong class="text-accent">경쟁으로 거짓이 도태된다는 전제</strong>’, 갈리는 점은 ‘<strong class="text-accent">사후 경쟁에 필요한 시간이 확보되는가</strong>’입니다.</p></div><p data-explanation-choice="0" hidden>두 관점이 공유하는 전제는 의견 경쟁으로 거짓이 도태될 수 있다는 것이며, 국가의 사전 차단에 대한 합의는 제시되지 않습니다.</p><p data-explanation-choice="2" hidden>두 관점이 갈리는 지점은 의견 경쟁이 피해 발생 전에 효과를 낼 수 있는지이며, 플랫폼 수익은 이 논쟁의 쟁점으로 제시되지 않습니다.</p></div></div>
+<div class="card quiz blank-quiz" role="group" aria-labelledby="blank-q7" data-answer="2"><p class="ox-question" id="blank-q7"><span class="quiz-number">Q7</span> 공동 규제를 하나의 전체로 볼 때, 플랫폼의 1차 심사라는 부분의 약점은 (A)이고, 정부의 보완이라는 부분의 약점은 (B)이다.</p><div class="quiz-choices blank-choices"><button class="button sample-button" type="button" data-choice="0" aria-pressed="false">A: 전파 속도에 대응하지 못함 / B: 국가의 사전 개입으로 표현이 위축됨</button><button class="button sample-button" type="button" data-choice="1" aria-pressed="false">A: 국가의 사전 개입 / B: 광고 수익의 감소</button><button class="button sample-button" type="button" data-choice="2" aria-pressed="false">A: 수익과 충돌하는 광고를 걸러 낼 유인이 약함 / B: ‘미흡’의 기준이 불분명하면 작동 시점이 흐려짐</button></div><p class="quiz-status" role="status"></p><div class="quiz-explanation" hidden><div class="answer-explanation" hidden><p><strong>정답: ③ · 부분</strong></p><p><strong>핵심 표현</strong> “<strong class="text-accent">두 부분은 각각</strong> 약점을 지닌다” (4문단)</p><p><strong>풀이</strong> 플랫폼 부분은 ‘<strong class="text-accent">수익과 충돌하는 광고를 걸러 낼 유인이 약함</strong>’, 정부 부분은 ‘<strong class="text-accent">미흡의 기준이 불분명하면 작동 시점이 흐려짐</strong>’입니다.</p></div><p data-explanation-choice="0" hidden>빠른 전파에 대응하는 것은 플랫폼의 강점이며, 표현 위축은 국가가 사전에 개입할 때의 우려입니다.</p><p data-explanation-choice="1" hidden>공동 규제에서는 국가의 사전 개입을 피하며, 각 부분의 약점은 플랫폼의 심사 유인과 정부의 보완 기준에 있습니다.</p></div></div>
+<div class="card quiz blank-quiz" role="group" aria-labelledby="blank-q8" data-answer="0"><p class="ox-question" id="blank-q8"><span class="quiz-number">Q8</span> 실명 확인 의무 제도가 (A)에게 (B) 적용되는 규제였다면, 공동 규제는 (C)에게 (D)에 한해 개입한다.</p><div class="quiz-choices blank-choices"><button class="button sample-button" type="button" data-choice="0" aria-pressed="false">A: 모든 이용자 / B: 게시 이전에 일률적으로 / C: 사업자 / D: 미흡이 확인된 경우</button><button class="button sample-button" type="button" data-choice="1" aria-pressed="false">A: 모든 이용자 / B: 사후에 선별적으로 / C: 이용자 / D: 허위가 의심될 때</button><button class="button sample-button" type="button" data-choice="2" aria-pressed="false">A: 일부 사업자 / B: 게시 이전에 일률적으로 / C: 모든 이용자 / D: 미흡이 확인된 경우</button></div><p class="quiz-status" role="status"></p><div class="quiz-explanation" hidden><div class="answer-explanation" hidden><p><strong>정답: ① · 전체</strong></p><p><strong>핵심 표현</strong> “<strong class="text-accent">모든 이용자에게 게시 이전에 일률적으로</strong>” ↔ “<strong class="text-accent">사업자에게만</strong>, <strong class="text-accent">미흡이 확인된 경우에 한해</strong>” (5문단)</p><p><strong>풀이</strong> 실명제는 전체(<strong class="text-accent">모든 이용자</strong>, 게시 이전, 일률), 공동 규제는 한정(사업자, <strong class="text-accent">미흡 확인 시</strong>)입니다.</p></div><p data-explanation-choice="1" hidden>실명제는 게시 전에 일률 적용되며, 공동 규제에서 정부의 개입 대상은 이용자가 아닌 사업자입니다.</p><p data-explanation-choice="2" hidden>실명제는 모든 이용자에게 적용되며, 공동 규제에서 정부의 개입은 미흡이 확인된 사업자에게 한정됩니다.</p></div></div></section><section aria-labelledby="advanced-title"><h4 class="quiz-heading" id="advanced-title">심화 문항</h4>
+<div class="card quiz advanced-quiz" role="group" aria-labelledby="advanced-q1" data-answer="③"><p class="ox-question" id="advanced-q1"><span class="quiz-number">1번</span> 윗글의 내용과 일치하지 않는 것은?</p><div class="quiz-choices advanced-choices"><button class="button sample-button" type="button" data-choice="①" aria-pressed="false">① 디지털 플랫폼에서 소비자는 화면에 보이는 정보가 선별되는 과정을 볼 수 없다.</button><button class="button sample-button" type="button" data-choice="②" aria-pressed="false">② 생성형 인공지능이 확산된 뒤 허위 광고 제작 비용은 크게 낮아졌으나 진위 확인 비용은 여전히 크다.</button><button class="button sample-button" type="button" data-choice="③" aria-pressed="false">③ 전통적 시장 모형에서 가격만으로 자원이 효율적으로 배분되는 까닭은 정보 비대칭이 가격으로 해소되기 때문이다.</button><button class="button sample-button" type="button" data-choice="④" aria-pressed="false">④ 거짓 정보가 넘치고 검증된 정보가 부족해지면 시장의 자율적 정화 기능이 약해진다.</button><button class="button sample-button" type="button" data-choice="⑤" aria-pressed="false">⑤ 공동 규제에서 정부는 플랫폼 조치가 미흡할 때 사후에 보완한다.</button></div><p class="quiz-status" role="status"></p><div class="quiz-explanation" hidden><div class="answer-explanation" hidden><p><strong>정답 ③ · 원인</strong></p><p><strong>핵심 표현</strong> “<strong class="text-accent">정보 비대칭이 없으므로</strong> 가격이라는 하나의 신호만으로 자원이 효율적으로 배분된다” (1문단)</p><p><strong>풀이</strong> 지문은 ‘<strong class="text-accent">비대칭이 없다 → 가격만으로 배분</strong>’이고, ③은 ‘<strong class="text-accent">가격이 비대칭을 해소한다</strong>’로 원인과 결과의 방향을 뒤집었습니다.</p></div><p data-explanation-choice="①" hidden>1문단에서 소비자가 정보가 선별되는 화면 뒤편을 볼 수 없다고 설명하므로 이 선지는 지문과 일치합니다.</p><p data-explanation-choice="②" hidden>2문단은 허위 광고 제작 비용이 줄었지만 확인 비용은 여전히 크다고 설명하므로 이 선지는 지문과 일치합니다.</p><p data-explanation-choice="④" hidden>거짓 정보 과잉과 검증 정보 부족이 자율적 정화 기능을 약화시킨다는 2문단의 인과관계와 일치합니다.</p><p data-explanation-choice="⑤" hidden>4문단에서 플랫폼 조치가 미흡할 때 정부가 사후 보완한다고 설명하므로 이 선지는 지문과 일치합니다.</p></div></div>
+<div class="card quiz advanced-quiz" role="group" aria-labelledby="advanced-q2" data-answer="④"><p class="ox-question" id="advanced-q2"><span class="quiz-number">2번</span> 윗글을 바탕으로 자유 방임론, 비판론, 공동 규제를 이해한 내용으로 가장 적절한 것은?</p><div class="quiz-choices advanced-choices"><button class="button sample-button" type="button" data-choice="①" aria-pressed="false">① 자유 방임론은 공론장을 보호하려면 정부가 경쟁 전에 표현의 진위를 가려야 한다고 본다.</button><button class="button sample-button" type="button" data-choice="②" aria-pressed="false">② 비판론은 의견 경쟁으로 거짓이 도태될 가능성 자체를 부정한다.</button><button class="button sample-button" type="button" data-choice="③" aria-pressed="false">③ 공동 규제는 플랫폼의 조치가 충분해도 정부가 1차 심사를 맡도록 한다.</button><button class="button sample-button" type="button" data-choice="④" aria-pressed="false">④ 공동 규제는 1차 심사를 플랫폼에 맡겨 전파 속도에 대응하고, 국가의 사전 개입을 없애 표현 위축의 우려를 줄인다.</button><button class="button sample-button" type="button" data-choice="⑤" aria-pressed="false">⑤ 공동 규제에서는 플랫폼의 수익 충돌과 정부의 개입 기준 문제가 모두 해소된다.</button></div><p class="quiz-status" role="status"></p><div class="quiz-explanation" hidden><div class="answer-explanation" hidden><p><strong>정답 ④ · 부분</strong></p><p><strong>핵심 표현</strong> “<strong class="text-accent">전파 속도에는 플랫폼이 대응하고</strong>, 표현 위축의 우려는 <strong class="text-accent">국가의 사전 개입을 없앰으로써</strong> 줄인다” (4문단)</p><p><strong>풀이</strong> 공동 규제가 두 입장의 쟁점을 <strong class="text-accent">부분별로</strong> 나누어 해결합니다. 속도에는 <strong class="text-accent">플랫폼의 1차 심사</strong>가 대응하고, <strong class="text-accent">국가의 사전 개입을 없애</strong> 표현 위축 우려를 줄입니다.</p></div><p data-explanation-choice="①" hidden>자유 방임론은 국가의 사전 차단이 정당한 비판까지 위축시킬 수 있다고 봅니다.</p><p data-explanation-choice="②" hidden>비판론도 의견 경쟁으로 거짓이 도태될 수 있다는 전제를 받아들입니다.</p><p data-explanation-choice="③" hidden>공동 규제에서 1차 심사는 플랫폼이 맡고, 정부는 플랫폼의 조치가 미흡할 때 사후에 보완합니다.</p><p data-explanation-choice="⑤" hidden>공동 규제에서도 플랫폼의 광고 수익과 심사가 충돌할 수 있고, 정부의 개입 기준이 모호할 수 있습니다.</p></div></div>
+<div class="card quiz advanced-quiz" role="group" aria-labelledby="advanced-q3" data-answer="②"><p class="ox-question" id="advanced-q3"><span class="quiz-number">3번</span> 윗글에 비추어 &lt;보기&gt;의 (가), (나)를 평가한 것으로 가장 적절한 것은?</p><div class="quiz-context"><strong>&lt;보기&gt;</strong><p>(가)국은 모든 광고주가 광고를 게시하기 전에 정부의 진위 확인을 받도록 한다.</p><p>(나)국에서는 플랫폼이 1차 심사를 하고, 정부가 사후에 시정 명령을 내린다. ‘미흡’의 기준은 정해지지 않았다.</p></div><div class="quiz-choices advanced-choices"><button class="button sample-button" type="button" data-choice="①" aria-pressed="false">① (가)는 정부가 게시 뒤에 일부 광고주만 심사하므로 자유 방임론의 우려를 피한다.</button><button class="button sample-button" type="button" data-choice="②" aria-pressed="false">② (가)는 자유 방임론이 우려한 사전 개입에 해당하며, 일률적으로 적용된다는 점에서 실명 확인 의무 제도와 닮은 과잉 규제의 소지가 있다.</button><button class="button sample-button" type="button" data-choice="③" aria-pressed="false">③ (나)는 ‘미흡’ 기준을 정하지 않았으므로 정부가 정확한 시점에 개입할 수 있다.</button><button class="button sample-button" type="button" data-choice="④" aria-pressed="false">④ (나)는 정부가 게시 전에 광고를 심사하므로 공동 규제와 거리가 멀다.</button><button class="button sample-button" type="button" data-choice="⑤" aria-pressed="false">⑤ (가)와 (나)는 모두 모든 광고주에 대한 일률적 사전 규제다.</button></div><p class="quiz-status" role="status"></p><div class="quiz-explanation" hidden><div class="answer-explanation" hidden><p><strong>정답 ② · 전체</strong></p><p><strong>핵심 표현</strong> “<strong class="text-accent">모든 이용자에게 게시 이전에 일률적으로 적용</strong>” (5문단) / “미리 가려 차단해서는 안 된다” (3문단)</p><p><strong>풀이</strong> (가)의 ‘<strong class="text-accent">모든 광고주</strong> / <strong class="text-accent">게시하기 전에</strong>’는 실명제와 같은 <strong class="text-accent">일률적 적용</strong>(전체)과 게시 이전이라는 두 특징을 가집니다.</p></div><p data-explanation-choice="①" hidden>(가)의 정부 심사는 게시 후 일부 광고주가 아니라 게시 전 모든 광고주에게 적용됩니다.</p><p data-explanation-choice="③" hidden>‘미흡’ 기준이 불분명하면 정부가 보완 조치를 시작할 시점도 모호해집니다.</p><p data-explanation-choice="④" hidden>(나)에서는 정부가 게시 전에 심사하지 않고, 플랫폼이 1차 심사를 맡은 뒤 정부가 사후 보완합니다.</p><p data-explanation-choice="⑤" hidden>(가)는 일률적인 사전 규제이지만, (나)의 정부 조치는 플랫폼 심사 뒤의 사후 보완입니다.</p></div></div>
+<div class="card quiz advanced-quiz" role="group" aria-labelledby="advanced-q4" data-answer="③"><p class="ox-question" id="advanced-q4"><span class="quiz-number">4번</span> 윗글의 전개 방식으로 가장 적절한 것은?</p><div class="quiz-choices advanced-choices"><button class="button sample-button" type="button" data-choice="①" aria-pressed="false">① (1)은 공동 규제의 약점부터 제시하고, (2)는 그 약점의 보완 절차를 설명한다.</button><button class="button sample-button" type="button" data-choice="②" aria-pressed="false">② (2)는 허위 광고를 만드는 비용이 증가한 원인을 설명하고, (3)은 사전 규제에 합의한 두 입장을 소개한다.</button><button class="button sample-button" type="button" data-choice="③" aria-pressed="false">③ (1)은 이상적 모형과 플랫폼 현실을 대조해 문제를 제기하고, (2)는 비용 비교를 근거로 그 문제가 정화 기능 약화라는 결과로 이어짐을 보인다.</button><button class="button sample-button" type="button" data-choice="④" aria-pressed="false">④ (3)은 두 규제 관점의 공통 전제가 없다고 한 뒤, (4)는 양측 모두 정부의 사전 심사를 지지한다고 정리한다.</button><button class="button sample-button" type="button" data-choice="⑤" aria-pressed="false">⑤ (5)는 실명 확인 의무 제도를 공동 규제와 같은 방식으로 분류하고 두 제도의 일률적 적용을 정당화한다.</button></div><p class="quiz-status" role="status"></p><div class="quiz-explanation" hidden><div class="answer-explanation" hidden><p><strong>정답 ③ · 대조</strong></p><p><strong>핵심 표현</strong> “<strong class="text-accent">그러나 디지털 플랫폼에서는 사정이 달라진다</strong>” (1문단) / “따라서 … 약해진다” (2문단)</p><p><strong>풀이</strong> (1)은 <strong class="text-accent">전통 모형과 플랫폼을 대조</strong>해 문제를 열고, (2)는 <strong class="text-accent">비용 비교</strong>를 근거로 정화 기능 약화라는 결과를 보입니다.</p></div><p data-explanation-choice="①" hidden>(1)과 (2)는 정보 격차와 정화 기능 약화를 설명하고, 공동 규제의 약점은 (4)에서 다룹니다.</p><p data-explanation-choice="②" hidden>(2)는 허위 광고 제작 비용이 줄어든 상황을 설명하고, (3)은 규제에 대해 갈리는 두 입장을 소개합니다.</p><p data-explanation-choice="④" hidden>(3)의 두 입장은 공통 전제를 공유하며, (4)에서 정부가 맡는 역할은 사후 보완입니다.</p><p data-explanation-choice="⑤" hidden>(5)는 실명제의 일률적 사전 적용과 공동 규제의 제한적 사후 개입을 대조합니다.</p></div></div></section>
       </section>
     </div>
   </section>
@@ -959,17 +771,11 @@
   function resetQuestions() {
     questionCards.forEach((quiz) => {
       quiz.querySelectorAll(".quiz-choices button").forEach((button) => {
-        button.disabled = false;
         button.setAttribute("aria-pressed", "false");
       });
       const status = quiz.querySelector(".quiz-status");
       status.textContent = "";
       status.removeAttribute("data-state");
-      quiz.querySelectorAll(".explanation-choices li").forEach((item) => {
-        item.hidden = true;
-        item.classList.remove("picked");
-      });
-      quiz.querySelectorAll(".exp-main, .exp-pick").forEach((block) => { block.hidden = true; });
       quiz.querySelector(".quiz-explanation").hidden = true;
     });
   }
@@ -977,27 +783,19 @@
     const buttons = [...quiz.querySelectorAll(".quiz-choices button")];
     const status = quiz.querySelector(".quiz-status");
     const explanation = quiz.querySelector(".quiz-explanation");
-    const mainBlock = explanation.querySelector(".exp-main");
-    const pickBlock = explanation.querySelector(".exp-pick");
-    const answer = quiz.dataset.answer;
-    const pickItems = [...explanation.querySelectorAll(".explanation-choices li[data-choice]")];
+    const correctExplanation = explanation.querySelector(".answer-explanation");
+    const wrongExplanations = explanation.querySelectorAll("[data-explanation-choice]");
+
     buttons.forEach((button) => button.addEventListener("click", () => {
-      const correct = button.dataset.choice === answer;
-      buttons.forEach((choice) => {
-        choice.disabled = false;
-        choice.setAttribute("aria-pressed", String(choice === button));
-      });
+      const selected = button.dataset.choice;
+      const correct = selected === quiz.dataset.answer;
+      buttons.forEach((choice) => choice.setAttribute("aria-pressed", String(choice === button)));
       status.dataset.state = correct ? "correct" : "incorrect";
       status.textContent = correct ? "정답입니다!" : "오답입니다.";
-      let picked = false;
-      pickItems.forEach((item) => {
-        const match = item.dataset.choice === button.dataset.choice;
-        item.hidden = !match;
-        item.classList.toggle("picked", match);
-        if (match) picked = true;
+      correctExplanation.hidden = !correct;
+      wrongExplanations.forEach((item) => {
+        item.hidden = correct || item.dataset.explanationChoice !== selected;
       });
-      if (mainBlock) mainBlock.hidden = !correct;
-      if (pickBlock) pickBlock.hidden = correct || !picked;
       explanation.hidden = false;
     }));
   });
