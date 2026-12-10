@@ -352,6 +352,11 @@
   @media (max-width: 31rem) {
     .frame-guide th, .frame-guide td { padding: .4rem .35rem; }
   }
+  .site-footer { padding-block: clamp(1.4rem, 3.2vw, 2.2rem); border-top: 1px solid rgba(20, 33, 61, .16); }
+  .site-footer .disclaimer { max-width: 56rem; font-size: .9rem; line-height: 1.65; color: var(--navy); opacity: .7; }
+  @media (max-width: 34rem) {
+    .site-footer .disclaimer { font-size: .85rem; }
+  }
 </style>
 </head>
 <body>
@@ -583,6 +588,11 @@
     <details><summary>분석 보기</summary><p>부분의 최적화(개별 은행의 건전성 유지)가 전체의 최적화(금융 시스템 전체의 안정)를 보장하지 않는다(구성의 오류)는 논리가 잘 드러난다.</p></details>
   </template>
 </main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">본 서비스의 해설과 문항은 학습 보조를 위한 참고 자료이며, 한국교육과정평가원의 공식 해설이 아닙니다. 내용의 정확성을 위해 노력하나, 학습 활용에 따른 최종 판단과 책임은 이용자 본인에게 있습니다.</p>
+  </div>
+</footer>
 <script>
   const schemaDialog = document.getElementById("schema-dialog");
   const schemaTitle = document.getElementById("schema-dialog-title");
