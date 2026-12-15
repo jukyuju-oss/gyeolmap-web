@@ -23,6 +23,28 @@ document.querySelectorAll("[data-legal-dialog]").forEach((button) => {
 configureAnalytics();
 byId("hero-sample").addEventListener("click", () => track("sample_open"));
 
+// 다시 보기 기간은 DB가 정한다(열람한 다음 주 같은 요일 23:59, 한국 시간). 여기서는 표시만 한다.
+const reviewRule = "본 지문은 열람한 다음 주 같은 요일 밤 11시 59분까지 다시 볼 수 있습니다.";
+const weekdays = ["일", "월", "화", "수", "목", "금", "토"];
+function formatLastDay(lastDay) {
+  const [year, month, day] = String(lastDay).split("-").map(Number);
+  if (!year || !month || !day) return "";
+  const weekday = weekdays[new Date(Date.UTC(year, month - 1, day)).getUTCDay()];
+  return `${month}월 ${day}일(${weekday}) 밤 11시 59분`;
+}
+function unavailableMessage(data, fallback) {
+  if (data.status === "daily_limit") return `오늘 새 지문 한 세트를 이미 열었습니다. ${reviewRule}`;
+  if (data.status === "expired") {
+    const until = formatLastDay(data.last_day);
+    return `다시 보기 기간${until ? `(${until}까지)` : ""}이 지나 이 지문은 더 열 수 없습니다.`;
+  }
+  return fallback;
+}
+function reviewNotice(data) {
+  const until = formatLastDay(data.last_day);
+  return until ? `${until}까지 다시 볼 수 있습니다.` : "";
+}
+
 let client;
 function syncConsent() {
   signIn.disabled = !client || !consent.checked;
@@ -67,12 +89,10 @@ async function openSet(setId) {
     return;
   }
   if (data.status !== "ok") {
-    status.textContent = data.status === "daily_limit"
-      ? "오늘 새 지문 한 세트를 이미 열었습니다. 본 지문은 다시 볼 수 있습니다."
-      : "열 수 있는 지문이 없습니다.";
+    status.textContent = unavailableMessage(data, "열 수 있는 지문이 없습니다.");
     return;
   }
-  status.textContent = "";
+  status.textContent = reviewNotice(data);
   byId("member-reading-title").textContent = data.title;
   byId("member-reading-text").textContent = data.study_text;
   reading.hidden = false;
@@ -105,11 +125,10 @@ searchForm.addEventListener("submit", async (event) => {
     if (error) throw error;
     if (library.hidden) return;
     if (data.status !== "ok") {
-      searchStatus.textContent = data.status === "daily_limit"
-        ? "오늘 새 지문 한 세트를 이미 열었습니다. 본 지문은 다시 볼 수 있습니다."
-        : "해당 지문의 해설을 찾지 못했습니다. 첫 문장을 확인해 주세요.";
+      searchStatus.textContent = unavailableMessage(data, "해당 지문의 해설을 찾지 못했습니다. 첫 문장을 확인해 주세요.");
       return;
     }
+    searchStatus.textContent = reviewNotice(data);
     byId("exam-reading-title").textContent = data.title;
     byId("exam-reading-text").textContent = data.study_text;
     searchReading.hidden = false;
@@ -135,13 +154,14 @@ byId("member-history").addEventListener("click", async () => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "button sample-button";
-    button.textContent = set.title;
+    const until = formatLastDay(set.last_day);
+    button.textContent = until ? `${set.title} · ${until}까지` : set.title;
     button.addEventListener("click", () => openSet(set.set_id));
     item.append(button);
     history.append(item);
   }
   history.hidden = !data.length;
-  status.textContent = data.length ? "" : "다시 볼 지문이 아직 없습니다.";
+  status.textContent = data.length ? reviewRule : "다시 볼 수 있는 지문이 없습니다. 열람한 지 일주일이 지난 지문은 자동으로 만료됩니다.";
 });
 byId("member-sign-out").addEventListener("click", async () => {
   const { error } = await client.auth.signOut({ scope: "local" });
