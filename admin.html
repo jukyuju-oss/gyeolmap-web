@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>결맵 관리자 일일 통계</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 1.5rem 1rem; background: #e3f6f3; color: #14213d; font: 1.1875rem/1.6 "Malgun Gothic", sans-serif; overflow-wrap: anywhere; }
+  main { max-width: 48rem; margin-inline: auto; }
+  h1 { font-size: clamp(1.65rem, 5vw, 2.3rem); margin: .5rem 0; }
+  a { color: #1d4ed8; }
+  form { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+  form input, button { max-width: 100%; font: inherit; padding: .4rem .6rem; border: 2px solid #14213d; border-radius: .4rem; }
+  button { background: #f59e0b; color: #14213d; }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; }
+  dl div { padding: .75rem; border: 2px solid #10a596; border-radius: .5rem; }
+  dt { font-weight: 700; } dd { margin: 0; font-size: 1.55rem; }
+</style>
+<main>
+  <a href="./">결맵 첫 화면</a>
+  <h1>관리자 일일 통계</h1>
+  <p>한국 시간 기준 · 회원 개인 정보는 표시하지 않습니다.</p>
+  <form id="stats-form">
+    <label for="stats-date">조회 날짜</label>
+    <input id="stats-date" type="date" required>
+    <button id="stats-load" type="submit" disabled>통계 조회</button>
+  </form>
+  <p id="stats-status" role="status">Supabase 연결 준비 중입니다.</p>
+  <dl id="stats-results">
+    <div><dt>가입</dt><dd id="stat-signups">—</dd></div>
+    <div><dt>새 세트 열람</dt><dd id="stat-new">—</dd></div>
+    <div><dt>다시 보기</dt><dd id="stat-reviews">—</dd></div>
+  </dl>
+  <p>방문·샘플 체험 통계는 연결한 GA4 속성에서 확인합니다.</p>
+</main>
+<script type="module" src="./assets/admin.js"></script>
+</html>
