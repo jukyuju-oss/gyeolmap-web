@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>결맵 | 국어 비문학 독해 도우미</title>
+<link rel="icon" type="image/png" href="assets/gyeolmap-logo-badge.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/gyeolmap-logo-badge-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/gyeolmap-logo-badge-192.png">
+<link rel="apple-touch-icon" href="assets/gyeolmap-logo-badge-192.png">
 <style>
   :root {
     --navy: #14213D;
@@ -30,18 +34,12 @@
   .wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
   .hero, .trial { background: var(--navy); color: var(--mint); }
   .hero { border-bottom: .5rem solid var(--teal); padding-block: 1.4rem clamp(3rem, 8vw, 7rem); }
-  .brand { font-size: 1.55rem; font-weight: 800; }
-  .brand-description { display: inline-block; max-width: 100%; margin-inline-start: .2rem; font-size: 1.125rem; font-weight: 600; }
-  .brand::before {
-    content: "";
-    display: inline-block;
-    width: .8rem;
-    height: .8rem;
-    background: var(--teal);
-    margin-right: .6rem;
-    border-radius: 50%;
-  }
+  .brand { display: flex; align-items: center; gap: .5rem; font-size: 1.55rem; font-weight: 800; }
+  .brand-logo { flex: 0 0 auto; display: block; width: 2.25rem; height: 2.25rem; border-radius: 50%; box-shadow: 0 0 0 2px rgba(241, 245, 249, .28); }
+  .brand-description { display: inline-block; max-width: 100%; margin-inline-start: -.15rem; font-size: 1.125rem; font-weight: 600; }
   .hero-copy { margin-top: clamp(2rem, 7vw, 5rem); }
+  .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .hero-emblem { display: none; }
   .subtitle { margin-top: 1.15rem; font-size: clamp(1.35rem, 1.1rem + 1.4vw, 2rem); font-weight: 700; }
   .intro { margin-top: .6rem; max-width: 40rem; }
   .intro-points { margin: .95rem 0 0; padding: 0; list-style: none; display: grid; gap: .5rem; max-width: 46rem; }
@@ -262,6 +260,16 @@
     .yt-hero-btn { font-size: 1.1875rem; padding: .85rem .9rem; }
     .yt-play { width: 1.4rem; height: 1.4rem; font-size: .7rem; }
   }
+  @media (min-width: 56.25rem) {
+    .hero .wrap { width: min(100% - 2rem, 86rem); }
+    .hero-layout {
+      grid-template-columns: minmax(0, 1fr) clamp(15.5rem, 15vw, 17rem);
+      align-items: center;
+      gap: clamp(1.25rem, 2.2vw, 2.5rem);
+    }
+    .hero-emblem { display: flex; align-items: center; justify-content: center; margin: 0; }
+    .hero-emblem img { display: block; width: 100%; max-width: 17rem; height: auto; opacity: .9; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .35)); }
+  }
   .membership { border-top: 2px solid var(--teal); }
   .trial-policy { margin-bottom: 1rem; }
   .membership .trial-policy { margin-top: .8rem; }
@@ -385,7 +393,8 @@
 <main>
   <section class="hero" aria-labelledby="main-title">
     <div class="wrap">
-      <p class="brand">결맵 <span class="brand-description">· 글결 지도(Map)</span></p>
+      <p class="brand"><img class="brand-logo" src="assets/gyeolmap-logo-badge.png" alt="" width="36" height="36" /> 결맵 <span class="brand-description">· 글결 지도(Map)</span></p>
+      <div class="hero-layout">
       <div class="hero-copy">
         <h1 id="main-title"><span class="hero-title-accent">글결 지도</span>를 따라가면 수능 비문학의 길이 보입니다.</h1>
         <p class="subtitle">수능·모평 비문학을 8가지 사고의 틀과 한 장의 마인드맵으로 꿰뚫는 독해 훈련, 결맵(GyeolMap)</p>
@@ -395,6 +404,10 @@
           <li><strong>하루 한 세트 무료 학습</strong> · 카톡 로그인으로 공부한 세트를 일주일 동안 다시 볼 수 있습니다.</li>
         </ul>
         <div class="hero-actions"><button class="button hero-sample" id="hero-sample" type="button" aria-controls="sample-pane" aria-expanded="false">샘플 바로 풀기</button><button class="button trial-open" type="button" aria-controls="trial-form" aria-expanded="false">기출 지문 무료로 보기</button><a class="button yt-hero-btn" href="https://www.youtube.com/@SQ3R" target="_blank" rel="noopener noreferrer"><span class="yt-play" aria-hidden="true">▶</span> <span>결맵 유튜브 3점 문항 강의 보러 가기</span></a></div>
+      </div>
+      <div class="hero-emblem" aria-hidden="true">
+        <img src="assets/gyeolmap-logo-hero.png" alt="" width="640" height="575" />
+      </div>
       </div>
     </div>
   </section>
