@@ -45,7 +45,7 @@
   .hero-emblem { display: none; }
   .subtitle { margin-top: 1.15rem; font-size: clamp(1.5rem, 1.2rem + 1.55vw, 2.3rem); font-weight: 800; text-wrap: balance; }
   .intro { margin-top: .6rem; max-width: 40rem; }
-  .intro-points { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: .55rem; max-width: 48rem; font-size: 1.3rem; line-height: 1.65; }
+  .intro-points { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: .55rem; max-width: 48rem; font-size: 1.4rem; line-height: 1.65; }
   .intro-points li { position: relative; padding-left: 1.35rem; }
   .intro-points li::before { content: ""; position: absolute; left: .1rem; top: .62em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--teal); }
   .hero h1, .hero .intro-points { color: #fff; }
@@ -230,7 +230,7 @@
   .trial-policy { margin-bottom: 1rem; font-size: 1.32rem; font-weight: 600; line-height: 1.65; }
   .membership .trial-policy { margin-top: .8rem; }
   .member-panel, #analytics-controls { margin-top: 1rem; }
-  .member-panel p, .membership aside p, .schema-dialog p { margin-top: .65rem; font-size: 1.3rem; line-height: 1.65; }
+  .member-panel p, .membership aside p, .schema-dialog p { margin-top: .65rem; font-size: 1.4rem; line-height: 1.65; }
   .member-consent { display: flex; align-items: center; gap: .65rem; padding: .6rem 0; cursor: pointer; }
   .member-consent input { flex: 0 0 auto; width: 1.25rem; height: 1.25rem; }
   .consent-link { padding: 0 .1rem; border: 0; background: none; color: #0b6e66; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; }
@@ -285,23 +285,43 @@
   .frame-kind .frame-symbol-whole-large { font-size: 1.05em; }
   .frame-guide { margin-top: 1.15rem; }
   .frame-guide > summary {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
     width: fit-content;
-    padding: .55rem .85rem;
-    border: 2px solid var(--navy);
-    border-radius: .5rem;
+    max-width: 100%;
+    list-style: none;
     cursor: pointer;
     font-weight: 800;
   }
-  .frame-guide > summary:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+  .frame-guide > summary::-webkit-details-marker { display: none; }
+  .frame-guide > summary::marker { content: ""; }
+  .frame-guide > summary:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: .5rem; }
+  .frame-guide-label {
+    display: inline-block;
+    padding: .55rem .85rem;
+    border: 2px solid var(--navy);
+    border-radius: .5rem;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .frame-guide-hint {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
   .frame-guide .frame-symbol { color: #6D28D9; }
   @media (max-width: 31rem) {
     .frame-guide th, .frame-guide td { padding: .4rem .35rem; }
   }
   .site-footer { padding-block: clamp(1.4rem, 3.2vw, 2.2rem); border-top: 1px solid rgba(20, 33, 61, .16); }
-  .site-footer .disclaimer { max-width: 60rem; font-size: .96rem; line-height: 1.65; color: var(--navy); opacity: .85; }
+  .site-footer .disclaimer { max-width: 60rem; font-size: 1.05rem; line-height: 1.65; color: var(--navy); opacity: .85; }
   .site-footer .disclaimer + .disclaimer { margin-top: .55rem; }
   @media (max-width: 34rem) {
-    .site-footer .disclaimer { font-size: .9rem; }
+    .site-footer .disclaimer { font-size: .95rem; }
   }
   .exam-search .trial-form { margin: 1rem 0 0; padding-bottom: 1.2rem; border-bottom: 2px solid var(--teal); }
   .exam-search label { display: block; margin-bottom: .35rem; font-weight: 700; }
@@ -337,7 +357,10 @@
     .hero-copy { margin-top: 1rem; }
     .hero h1 { font-size: clamp(1.68rem, 6.2vw, 2.1rem); }
     .hero .subtitle { margin-top: .7rem; font-size: 1.22rem; line-height: 1.45; }
-    .hero .intro-points { margin-top: .7rem; gap: .4rem; font-size: 1.1rem; line-height: 1.5; }
+    .hero .intro-points { margin-top: .7rem; gap: .4rem; font-size: 1.15rem; line-height: 1.5; }
+    .member-panel p, .membership aside p, .schema-dialog p { font-size: 1.15rem; }
+    .frame-guide-label { font-size: 1.05rem; padding: .45rem .7rem; }
+    .frame-guide-hint { font-size: 1.15rem; }
     .hero .hero-actions { margin-top: .95rem; gap: .5rem; }
     .hero .hero-actions .button { padding: .62rem .8rem; font-size: 1.15rem; white-space: normal; }
     .trial-actions .button { padding: .6rem .72rem; font-size: 1.1rem; white-space: normal; }
@@ -352,12 +375,12 @@
       <p class="brand"><img class="brand-logo" src="assets/gyeolmap-logo-badge.png" alt="" width="36" height="36" /> 결맵 <span class="brand-description">· 글결 지도(Map)</span></p>
       <div class="hero-layout">
       <div class="hero-copy">
-        <h1 id="main-title"><span class="hero-title-accent">글결 지도</span>를 따라가면 수능 비문학의 길이 보입니다.</h1>
+        <h1 id="main-title"><span class="hero-title-accent">결맵</span>을 따라가면 수능 비문학의 길이 보입니다.</h1>
         <p class="subtitle">6월 · 9월 모의평가 · 수능 비문학 문항을 읽는 8가지 사고 지도, 결맵</p>
         <ul class="intro-points">
           <li><strong>8가지 틀로 구조 독해</strong> · 지문의 흐름을 한 장의 지도로 정리합니다.</li>
-          <li><strong>추가 8문항 실전 훈련</strong> · 기출에 더해 매력적 오답으로 실전력을 키웁니다.</li>
-          <li><strong>하루 한 세트 무료 학습</strong> · 카톡 로그인으로 공부한 세트를 일주일 동안 다시 볼 수 있습니다.</li>
+          <li><strong>추가 8문항 실전 훈련</strong> · 기출에 8문항을 더해 응용력을 키웁니다.</li>
+          <li><strong>하루 한 세트 무료 학습</strong> · 공부한 세트를 일주일 동안 다시 볼 수 있습니다.</li>
         </ul>
         <div class="hero-actions"><button class="button hero-sample" id="hero-sample" type="button" aria-controls="sample-pane" aria-expanded="false">샘플 보기</button><button class="button trial-open" type="button" aria-controls="trial-form" aria-expanded="false">기출 문항 보기</button></div>
       </div>
@@ -382,7 +405,7 @@
         <button type="button" class="schema-choice" data-frame="7" aria-haspopup="dialog">전체</button>
       </div>
       <details class="frame-guide">
-            <summary>기호 읽는 법</summary>
+            <summary><span class="frame-guide-label">기호 읽는 법</span><span class="frame-guide-hint">누르세요</span></summary>
             <table class="frame-table">
               <thead><tr><th scope="col">독해 틀</th><th scope="col">뜻</th><th scope="col">읽기 예시</th></tr></thead>
               <tbody>
@@ -457,7 +480,7 @@
       <h2 id="membership-title">무료 회원 안내</h2>
       <p class="trial-policy">6월 · 9월 모의평가 · 수능 독서 기출만 제공하며, <strong class="copyright-warning">저작권 보호를 위해 지문·문항 원문은 싣지 않습니다.</strong> 시험지를 옆에 펴 두고 함께 보면서 공부하세요!</p>
       <div class="card member-panel">
-        <p>카카오톡 간편 로그인으로 하루 한 세트(12문항 내외)를 무료로 공부하고, 공부한 세트는 일주일 동안 다시 볼 수 있습니다.</p>
+        <p>카카오 간편 로그인으로 하루 한 세트(12문항 내외)를 무료로 공부하고, 공부한 세트는 일주일 동안 다시 볼 수 있습니다.</p>
         <div id="member-sign-in">
           <label class="member-consent"><input type="checkbox" id="member-consent"> <span>만 14세 이상이며 <button type="button" class="consent-link" data-legal-dialog="terms-dialog">이용약관</button>·<button type="button" class="consent-link" data-legal-dialog="privacy-dialog">개인정보 처리방침</button>에 동의합니다</span></label>
           <button class="button kakao-button" id="kakao-sign-in" type="button" disabled>카카오 로그인</button>
@@ -492,7 +515,7 @@
     <h2 id="terms-title" tabindex="-1">결맵 이용약관</h2>
     <ol class="policy-list">
       <li><strong>서비스 이용 대상</strong> 결맵(gyeolmap.kr)은 만 14세 이상 이용자를 위한 독해력 향상 프로그램 서비스입니다.</li>
-      <li><strong>이용 방법 및 원문 안내</strong> 카카오톡 간편 로그인 후 이용할 수 있습니다. 저작권 보호를 위해 기출 지문·문항 원문은 제공하지 않으므로 개인 시험지를 함께 보며 학습해야 합니다. 무료 회원이 열람한 세트는 일주일 동안 다시 볼 수 있으며(한국 시간 기준, 열람한 다음 주 같은 요일 밤 11시 59분까지), 그다음 날 0시에 자동으로 만료됩니다.</li>
+      <li><strong>이용 방법 및 원문 안내</strong> 카카오 간편 로그인 후 이용할 수 있습니다. 저작권 보호를 위해 기출 지문·문항 원문은 제공하지 않으므로 개인 시험지를 함께 보며 학습해야 합니다. 무료 회원이 열람한 세트는 일주일 동안 다시 볼 수 있으며(한국 시간 기준, 열람한 다음 주 같은 요일 밤 11시 59분까지), 그다음 날 0시에 자동으로 만료됩니다.</li>
       <li><strong>운영 변경 및 이용 제한</strong> 무료 제공 범위와 운영 방침은 추후 달라질 수 있습니다. 탈퇴 후 당일 재가입 등 비정상적인 이용이 확인되면 이용이 제한됩니다.</li>
       <li><strong>면책</strong> 결맵의 해설은 독해 훈련용 참고 자료입니다. 학교 내신 등 각종 시험의 정답과 채점 기준은 출제 기관 및 담당 교사의 기준을 따르며, 본 서비스의 해석과 달라 발생한 모든 결과에 대해서는 책임을 지지 않습니다.</li>
     </ol>
