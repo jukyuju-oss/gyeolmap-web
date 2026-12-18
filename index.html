@@ -31,21 +31,21 @@
   }
   h1, h2, h3, p { margin: 0; }
   h1, h2, h3 { line-height: 1.3; font-weight: 800; }
-  h1 { font-size: clamp(1.95rem, 1.25rem + 2.85vw, 3.3rem); letter-spacing: -.045em; text-wrap: balance; }
+  h1 { font-size: clamp(1.85rem, 1.5rem + 2.3vw, 3.7rem); letter-spacing: -.045em; text-wrap: balance; }
   h2 { font-size: clamp(1.95rem, 1.45rem + 1.7vw, 3rem); letter-spacing: -.04em; text-wrap: balance; }
   h3 { font-size: 1.45rem; }
   .wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
   .hero, .trial { background: var(--navy); color: var(--mint); }
   .hero { border-bottom: .5rem solid var(--teal); padding-block: 1.4rem clamp(3rem, 8vw, 7rem); }
-  .brand { display: flex; align-items: center; gap: .5rem; font-size: 1.65rem; font-weight: 800; }
-  .brand-logo { flex: 0 0 auto; display: block; width: 2.4rem; height: 2.4rem; border-radius: 50%; box-shadow: 0 0 0 2px rgba(241, 245, 249, .28); }
-  .brand-description { display: inline-block; max-width: 100%; margin-inline-start: -.15rem; font-size: 1.15rem; font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: .5rem; font-size: 1.95rem; font-weight: 800; }
+  .brand-logo { flex: 0 0 auto; display: block; width: 2.8rem; height: 2.8rem; border-radius: 50%; box-shadow: 0 0 0 2px rgba(241, 245, 249, .28); }
+  .brand-description { display: inline-block; max-width: 100%; margin-inline-start: -.15rem; font-size: 1.3rem; font-weight: 600; }
   .hero-copy { margin-top: clamp(2rem, 7vw, 5rem); }
   .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr); }
   .hero-emblem { display: none; }
-  .subtitle { margin-top: 1.15rem; font-size: clamp(1.5rem, 1.2rem + 1.55vw, 2.3rem); font-weight: 800; text-wrap: balance; }
+  .subtitle { margin-top: 1.15rem; font-size: clamp(1.3rem, 1.15rem + 1.5vw, 2.55rem); font-weight: 800; text-wrap: balance; }
   .intro { margin-top: .6rem; max-width: 40rem; }
-  .intro-points { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: .55rem; max-width: 48rem; font-size: 1.4rem; line-height: 1.65; }
+  .intro-points { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: .55rem; max-width: 52rem; font-size: clamp(1.25rem, 1.02rem + .58vw, 1.55rem); line-height: 1.65; }
   .intro-points li { position: relative; padding-left: 1.35rem; }
   .intro-points li::before { content: ""; position: absolute; left: .1rem; top: .62em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--teal); }
   .hero h1, .hero .intro-points { color: #fff; }
@@ -160,15 +160,16 @@
   .frame-table th:first-child { white-space: nowrap; }
   .mind-map .map-box ~ text .map-accent { fill: #1D4ED8; }
   .schema-choice {
-    min-height: clamp(6rem, 12vw, 9rem);
-    padding: clamp(1rem, 2.5vw, 1.75rem) .2rem;
+    min-height: 2.75rem;
+    padding: .45rem .5rem;
     border: 2px solid var(--teal);
     border-radius: .4rem;
     background: var(--mint);
     color: var(--navy);
     font: inherit;
-    font-size: clamp(1.25rem, 1rem + 1.4vw, 2.1rem);
+    font-size: clamp(1rem, .9rem + .5vw, 1.35rem);
     font-weight: 800;
+    line-height: 1.25;
     cursor: pointer;
     box-shadow: 0 5px 12px rgba(20, 33, 61, .20), 0 3px 0 var(--teal);
     transition: transform .08s ease, box-shadow .08s ease, background .15s ease;
@@ -195,29 +196,37 @@
   .text-accent { color: #1D4ED8; font-weight: 800; }
   .sample-result .reading-summary .text-accent { color: #93C5FD; font-weight: 800; }
   .mind-map .map-accent { font-weight: 800; }
-  .schema-section { padding-block: clamp(1.5rem, 3.5vw, 2.75rem); }
+  .schema-section { padding-block: clamp(1.1rem, 2.4vw, 1.9rem); }
   .schema-title {
-    padding: clamp(.9rem, 2.2vw, 1.4rem) .75rem;
+    padding: clamp(.55rem, 1.3vw, .85rem) .75rem;
     border: 2px solid var(--teal);
-    border-radius: .75rem;
-    font-size: clamp(1.6rem, 1.35rem + 1.1vw, 2.25rem);
+    border-radius: .65rem;
+    font-size: clamp(1.25rem, 1.1rem + .65vw, 1.65rem);
     font-weight: 500;
     text-align: center;
   }
   .schema-section .schema-grid {
-    gap: clamp(.4rem, 2vw, 1.25rem);
-    row-gap: clamp(.85rem, 2.75vw, 1.8rem);
-    margin-top: clamp(1rem, 2.75vw, 2rem);
+    gap: clamp(.4rem, 1.4vw, .85rem);
+    row-gap: clamp(.55rem, 1.5vw, .9rem);
+    margin-top: clamp(.6rem, 1.4vw, 1rem);
   }
   .trial.section { padding-block: clamp(1.2rem, 2.8vw, 2rem); }
-  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1.45rem; }
-  .hero-actions .button { margin-top: 0; }
-  .hero-actions .button, .trial-actions .button {
-    margin-top: 0;
-    padding: 1.05rem 1.9rem;
-    font-size: clamp(1.35rem, 1.2rem + 1.25vw, 2.5rem);
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1.45rem; }
+  .trial-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+  .hero-actions .button, .trial-actions .button { margin-top: 0; line-height: 1.25; white-space: nowrap; }
+  .hero-actions .trial-open, .trial-actions .trial-open {
+    flex: 1 1 22rem;
+    max-width: 34rem;
+    padding: 1.35rem 2.8rem;
+    font-size: clamp(1.5rem, 1.3rem + 1.45vw, 2.75rem);
     font-weight: 800;
-    line-height: 1.25;
+  }
+  .hero-actions .hero-sample, .trial-actions .sample-button {
+    align-self: flex-end;
+    margin-left: auto;
+    padding: .55rem 1.1rem;
+    font-size: clamp(.95rem, .9rem + .35vw, 1.2rem);
+    font-weight: 700;
   }
   .trial-open {
     box-shadow: 0 9px 22px rgba(20, 33, 61, .34), 0 4px 0 #b45309;
@@ -227,7 +236,6 @@
   .trial-open:active { transform: translateY(2px); box-shadow: 0 4px 12px rgba(20, 33, 61, .3), 0 2px 0 #b45309; }
   .hero-sample { background: var(--mint); border-color: var(--teal); }
   .hero-sample:hover { background: var(--teal); }
-  .trial-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
   @media (min-width: 56.25rem) {
     .hero .wrap { width: min(100% - 2rem, 86rem); }
     .hero-layout {
@@ -297,7 +305,7 @@
   .frame-kind .frame-symbol { color: #6D28D9; }
   .frame-symbol-finance { font-size: 1.1em; }
   .frame-kind .frame-symbol-whole-large { font-size: 1.05em; }
-  .frame-guide { margin-top: 1.15rem; }
+  .frame-guide { margin-top: .9rem; }
   .frame-guide > summary {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -316,10 +324,10 @@
     display: inline-block;
     grid-column: 1;
     justify-self: start;
-    padding: .65rem 1.15rem;
+    padding: .5rem .95rem;
     border: 2px solid var(--navy);
     border-radius: .5rem;
-    font-size: 1.45rem;
+    font-size: 1.25rem;
     font-weight: 800;
     line-height: 1.3;
     white-space: nowrap;
@@ -327,7 +335,7 @@
   .frame-guide-hint {
     grid-column: 2;
     justify-self: center;
-    font-size: 1.35rem;
+    font-size: 1.15rem;
     font-weight: 800;
     color: var(--navy);
     line-height: 1.2;
@@ -375,23 +383,29 @@
   @media (max-width: 40rem) {
     .hero { padding-block: 1rem 1.35rem; }
     .hero-copy { margin-top: 1rem; }
-    .hero h1 { font-size: clamp(1.68rem, 6.2vw, 2.1rem); }
-    .hero .subtitle { margin-top: .7rem; font-size: 1.22rem; line-height: 1.45; }
-    .hero .intro-points { margin-top: .7rem; gap: .4rem; font-size: 1.15rem; line-height: 1.5; }
+    .brand { gap: .45rem; font-size: 1.78rem; }
+    .brand-logo { width: 2.45rem; height: 2.45rem; }
+    .brand-description { font-size: 1.2rem; }
+    .hero h1 { font-size: clamp(1.85rem, 7vw, 2.4rem); }
+    .hero .subtitle { margin-top: .7rem; font-size: clamp(1.3rem, 5.1vw, 1.55rem); line-height: 1.45; }
+    .hero .intro-points { margin-top: .7rem; gap: .4rem; font-size: 1.22rem; line-height: 1.55; }
     .member-panel p, .membership aside p, .schema-dialog p { font-size: 1.15rem; }
-    .frame-guide-label { font-size: 1.2rem; padding: .55rem .8rem; }
-    .frame-guide-hint { font-size: 1.15rem; }
-    .schema-choice { font-size: 1.25rem; }
-    .hero .hero-actions { margin-top: .95rem; gap: .5rem; }
-    .hero .hero-actions .button, .trial-actions .button { padding: .8rem 1rem; font-size: 1.35rem; white-space: normal; }
+    .frame-guide-label { font-size: 1.05rem; padding: .4rem .65rem; }
+    .frame-guide-hint { font-size: 1rem; }
+    .schema-choice { min-height: 2.4rem; padding: .35rem .3rem; font-size: 1rem; }
+    .hero .hero-actions { margin-top: .95rem; }
+    .hero .hero-actions, .trial .trial-actions { gap: .5rem; }
+    .hero .hero-actions .trial-open, .trial .trial-actions .trial-open { flex: 1 1 12rem; max-width: none; padding: 1.05rem .9rem; font-size: clamp(1.4rem, 1.1rem + 2.2vw, 1.8rem); }
+    .hero .hero-actions .hero-sample, .trial .trial-actions .sample-button { padding: .55rem .9rem; font-size: clamp(.92rem, .85rem + .4vw, 1.05rem); }
     .kakao-button { padding: .6rem 1.1rem; font-size: 1.05rem; }
     .yt-bottom-btn { padding: .7rem 1.2rem; font-size: 1.1rem; }
     .schema-dialog.policy-dialog { max-height: calc(100dvh - 1.25rem); }
   }
   @media (max-width: 22rem) {
-    .frame-guide-label { font-size: 1.05rem; padding: .45rem .55rem; }
-    .schema-choice { font-size: 1.2rem; }
-    .hero .hero-actions .button, .trial-actions .button { padding: .7rem .75rem; font-size: 1.25rem; }
+    .frame-guide-label { font-size: .95rem; padding: .35rem .5rem; }
+    .schema-choice { min-height: 2.3rem; padding: .3rem .25rem; font-size: 1rem; }
+    .hero .hero-actions .trial-open, .trial .trial-actions .trial-open { padding: .9rem .7rem; font-size: 1.32rem; }
+    .hero .hero-actions .hero-sample, .trial .trial-actions .sample-button { padding: .45rem .7rem; font-size: .88rem; }
   }
 </style>
 </head>
@@ -409,7 +423,7 @@
           <li><strong>추가 8문항 실전 훈련</strong> · 기출에 8문항을 더해 응용력을 키웁니다.</li>
           <li><strong>하루 한 세트 무료 학습</strong> · 공부한 세트를 일주일 동안 다시 볼 수 있습니다.</li>
         </ul>
-        <div class="hero-actions"><button class="button hero-sample" id="hero-sample" type="button" aria-controls="sample-pane" aria-expanded="false">샘플 보기</button><button class="button trial-open" type="button" aria-controls="trial-form" aria-expanded="false">기출 문항 보기</button></div>
+        <div class="hero-actions"><button class="button trial-open" type="button" aria-controls="trial-form" aria-expanded="false">기출 문항 보기</button><button class="button hero-sample" id="hero-sample" type="button" aria-controls="sample-pane" aria-expanded="false">샘플 보기</button></div>
       </div>
       <div class="hero-emblem" aria-hidden="true">
         <img src="assets/gyeolmap-logo-hero.png" alt="" width="640" height="575" />
@@ -453,8 +467,8 @@
   <section class="section trial" id="trial" aria-label="무료 체험">
     <div class="wrap">
       <div class="trial-actions">
-        <button class="button sample-button" id="sample-button" type="button" aria-controls="sample-pane" aria-expanded="false">샘플 보기</button>
         <button class="button trial-open" type="button" aria-controls="trial-form" aria-expanded="false">기출 문항 보기</button>
+        <button class="button sample-button" id="sample-button" type="button" aria-controls="sample-pane" aria-expanded="false">샘플 보기</button>
       </div>
       <div class="exam-search">
         <form class="trial-form" id="trial-form" hidden autocomplete="off">
