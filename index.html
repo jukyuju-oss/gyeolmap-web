@@ -372,12 +372,14 @@
   .footer-links button { background: var(--mint); color: var(--navy); border: 1.5px solid var(--teal); border-radius: .35rem; padding: .45rem .95rem; min-height: 2.75rem; font: inherit; font-size: 1.15rem; font-weight: 800; text-decoration: none; cursor: pointer; }
   .footer-links button:hover { background: var(--teal); }
   .footer-links button:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
-  .policy-list { padding-inline-start: 1.35rem; }
-  .policy-list li + li { margin-top: .75rem; }
+  .policy-list { padding-inline-start: 1.35rem; font-size: 1.025rem; line-height: 1.38; }
+  .policy-list li + li { margin-top: .4375rem; }
+  .policy-dialog h2 { font-size: 1.5rem; margin-bottom: .5625rem; }
   .policy-dialog li strong { display: block; }
-  .policy-dialog form { margin-top: 1rem; }
+  .policy-dialog form { margin-top: .8125rem; }
+  .policy-dialog form .button { margin-top: 0; padding: .525rem 1.25rem; font-size: 1.125rem; line-height: 1.4; }
   .policy-dialog a { overflow-wrap: anywhere; }
-  .schema-dialog.policy-dialog { width: min(42rem, calc(100% - 1.25rem)); overflow: auto; }
+  .schema-dialog.policy-dialog { width: min(55rem, calc(100% - 1.5rem)); max-width: calc(100% - 1.5rem); padding: 1.25rem 1.5625rem; overflow: auto; }
   @media (max-width: 40rem) {
     .hero { padding-block: 1rem 1.35rem; }
     .hero-copy { margin-top: 1rem; }
@@ -398,9 +400,18 @@
     .hero .hero-actions .hero-sample { padding: .55rem .9rem; font-size: clamp(.92rem, .85rem + .4vw, 1.05rem); }
     .kakao-button { padding: .6rem 1.1rem; font-size: 1.05rem; }
     .yt-bottom-btn { padding: .7rem 1.2rem; font-size: 1.1rem; }
-    .schema-dialog.policy-dialog { max-height: calc(100dvh - 1.25rem); }
+    .schema-dialog.policy-dialog { max-height: calc(100dvh - 1.25rem); padding: 1rem 1.1875rem; }
+    .policy-dialog h2 { font-size: 1.35rem; margin-bottom: .5625rem; }
+    .policy-list { font-size: .975rem; line-height: 1.34; }
+    .policy-list li + li { margin-top: .35rem; }
   }
   @media (max-width: 22rem) {
+    .schema-dialog.policy-dialog { padding: .8rem .95rem; }
+    .policy-dialog h2 { font-size: 1.25rem; }
+    .policy-list { padding-inline-start: 1.05rem; font-size: .9rem; line-height: 1.32; }
+    .policy-list li + li { margin-top: .28rem; }
+    .policy-dialog form { margin-top: .65rem; }
+    .policy-dialog form .button { padding: .42rem 1rem; font-size: 1rem; }
     .frame-guide-wrap { --frame-guide-h: 2.81rem; }
     .frame-guide-label { font-size: 1.2rem; padding: .5rem .35rem; }
     .schema-choice { min-height: 2.9rem; padding: .48rem .3rem; font-size: 1.2rem; }
