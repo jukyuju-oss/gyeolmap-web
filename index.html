@@ -212,16 +212,15 @@
   }
   .trial.section { padding-block: clamp(1.2rem, 2.8vw, 2rem); }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1.45rem; }
-  .trial-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
-  .hero-actions .button, .trial-actions .button { margin-top: 0; line-height: 1.25; white-space: nowrap; }
-  .hero-actions .trial-open, .trial-actions .trial-open {
+  .hero-actions .button { margin-top: 0; line-height: 1.25; white-space: nowrap; }
+  .hero-actions .trial-open {
     flex: 1 1 22rem;
     max-width: 34rem;
     padding: 1.35rem 2.8rem;
     font-size: clamp(1.5rem, 1.3rem + 1.45vw, 2.75rem);
     font-weight: 800;
   }
-  .hero-actions .hero-sample, .trial-actions .sample-button {
+  .hero-actions .hero-sample {
     align-self: flex-end;
     margin-left: auto;
     padding: .55rem 1.1rem;
@@ -352,7 +351,6 @@
     .site-footer .disclaimer { font-size: 1rem; }
   }
   .exam-search .trial-form { margin: 1rem 0 0; padding-bottom: 1.2rem; border-bottom: 2px solid var(--teal); }
-  .exam-search label { display: block; margin-bottom: .35rem; font-weight: 700; }
   .exam-search-controls { display: flex; flex-wrap: wrap; align-items: stretch; gap: .6rem; }
   .exam-search input { flex: 1 1 18rem; min-width: 0; width: 100%; padding: .65rem .75rem; border: 2px solid var(--teal); border-radius: .55rem; background: var(--mint); color: var(--navy); font: inherit; }
   .exam-search input::placeholder { color: #57677a; opacity: 1; }
@@ -395,9 +393,9 @@
     .frame-guide-hint { font-size: 1.1rem; }
     .schema-choice { min-height: 3.15rem; padding: .55rem .35rem; font-size: 1.2rem; }
     .hero .hero-actions { margin-top: .95rem; }
-    .hero .hero-actions, .trial .trial-actions { gap: .5rem; }
-    .hero .hero-actions .trial-open, .trial .trial-actions .trial-open { flex: 1 1 12rem; max-width: none; padding: 1.05rem .9rem; font-size: clamp(1.4rem, 1.1rem + 2.2vw, 1.8rem); }
-    .hero .hero-actions .hero-sample, .trial .trial-actions .sample-button { padding: .55rem .9rem; font-size: clamp(.92rem, .85rem + .4vw, 1.05rem); }
+    .hero .hero-actions { gap: .5rem; }
+    .hero .hero-actions .trial-open { flex: 1 1 12rem; max-width: none; padding: 1.05rem .9rem; font-size: clamp(1.4rem, 1.1rem + 2.2vw, 1.8rem); }
+    .hero .hero-actions .hero-sample { padding: .55rem .9rem; font-size: clamp(.92rem, .85rem + .4vw, 1.05rem); }
     .kakao-button { padding: .6rem 1.1rem; font-size: 1.05rem; }
     .yt-bottom-btn { padding: .7rem 1.2rem; font-size: 1.1rem; }
     .schema-dialog.policy-dialog { max-height: calc(100dvh - 1.25rem); }
@@ -406,8 +404,8 @@
     .frame-guide-wrap { --frame-guide-h: 2.81rem; }
     .frame-guide-label { font-size: 1.2rem; padding: .5rem .35rem; }
     .schema-choice { min-height: 2.9rem; padding: .48rem .3rem; font-size: 1.2rem; }
-    .hero .hero-actions .trial-open, .trial .trial-actions .trial-open { padding: .9rem .7rem; font-size: 1.32rem; }
-    .hero .hero-actions .hero-sample, .trial .trial-actions .sample-button { padding: .45rem .7rem; font-size: .88rem; }
+    .hero .hero-actions .trial-open { padding: .9rem .7rem; font-size: 1.32rem; }
+    .hero .hero-actions .hero-sample { padding: .45rem .7rem; font-size: .88rem; }
   }
 </style>
 </head>
@@ -425,7 +423,7 @@
           <li><strong>추가 8문항 실전 훈련</strong> · 기출에 8문항을 더해 응용력을 키웁니다.</li>
           <li><strong>하루 한 세트 무료 학습</strong> · 공부한 세트를 일주일 동안 다시 볼 수 있습니다.</li>
         </ul>
-        <div class="hero-actions"><button class="button trial-open" type="button" aria-controls="trial-form" aria-expanded="false">기출 문항 보기</button><button class="button hero-sample" id="hero-sample" type="button" aria-controls="sample-pane" aria-expanded="false">샘플 보기</button></div>
+        <div class="hero-actions"><button class="button trial-open" type="button" aria-controls="trial-form">기출 문항 보기</button><button class="button hero-sample" id="hero-sample" type="button" aria-controls="sample-pane" aria-expanded="false">샘플 보기</button></div>
       </div>
       <div class="hero-emblem" aria-hidden="true">
         <img src="assets/gyeolmap-logo-hero.png" alt="" width="640" height="575" />
@@ -471,15 +469,10 @@
 
   <section class="section trial" id="trial" aria-label="무료 체험">
     <div class="wrap">
-      <div class="trial-actions">
-        <button class="button trial-open" type="button" aria-controls="trial-form" aria-expanded="false">기출 문항 보기</button>
-        <button class="button sample-button" id="sample-button" type="button" aria-controls="sample-pane" aria-expanded="false">샘플 보기</button>
-      </div>
       <div class="exam-search">
-        <form class="trial-form" id="trial-form" hidden autocomplete="off">
-          <label for="exam-first-line">기출 지문 첫 문장</label>
+        <form class="trial-form" id="trial-form" autocomplete="off">
           <div class="exam-search-controls">
-            <input id="exam-first-line" type="search" placeholder="기출 지문 첫 문장을 입력하세요." required maxlength="300">
+            <input id="exam-first-line" type="search" aria-label="기출 지문 첫 문장" placeholder="기출 지문 첫 문장을 입력하세요." required maxlength="300">
             <button class="button exam-search-submit" type="submit">해설 보기</button>
           </div>
           <p id="exam-search-status" role="status"></p>
@@ -653,10 +646,9 @@
   const samplePane = document.getElementById("sample-pane");
   const result = document.getElementById("sample-result");
   const resultTitle = document.getElementById("sample-result-title");
-  const sampleButton = document.getElementById("sample-button");
   const analyzeButton = document.getElementById("analyze-button");
   const heroSample = document.getElementById("hero-sample");
-  const openButtons = document.querySelectorAll(".trial-open");
+  const trialOpenButtons = document.querySelectorAll(".trial-open");
   const samplePassage = "(1) 생성형 인공지능이 그럴듯한 글과 영상을 대량으로 만들어 내면서 허위 정보의 생산 속도는 크게 빨라졌지만, 진위를 가리는 검증은 여전히 자료 대조와 사람의 판단을 거쳐야 하므로 처리 능력이 그만큼 늘지 않는다. 일정 기간에 들어오는 정보의 양이 같은 기간에 검증할 수 있는 양을 넘으면, 그 차이만큼 검증을 기다리는 정보가 쌓인다. 이 차이가 이어지는 동안 대기 물량은 기간이 지날수록 불어난다. 검증이 게시 뒤에 이루어지고 정보가 검증 전까지 게시 상태로 유지된다면, 대기 물량이 늘수록 검증되지 않은 채 노출되는 정보도 함께 늘어난다. 반대로 유입량이 처리량보다 적어지면 쌓인 물량은 그 차이만큼 줄어들되, 모두 해소되면 더 줄지 않는다.\n\n(2) 이를 막으려 모든 정보를 게시 전에 같은 강도로 검증하는 일률적 사전 검증을 도입하면 미검증 정보의 노출은 줄어든다. 그러나 검증 대상이 모든 정보이므로 검증 비용이 커지고, 처리 능력을 넘는 만큼 정상 정보까지 게시를 기다려야 하는 유통 지연이 생긴다. 이 글에서는 정상 정보를 허위로 판정해 차단하는 오류를 제1종 오류, 허위 정보를 정상으로 판정해 통과시키는 오류를 제2종 오류라 하며, 제1종 오류의 비율은 정상 정보 가운데 잘못 차단된 것의 비율이다. 같은 판정 방식에서 기준을 엄격하게 하면 일반적으로 제2종 오류는 줄지만 제1종 오류는 늘고, 기준을 느슨하게 하면 그 반대가 된다. 특히 정보 대부분이 정상 정보라면, 제1종 오류의 비율이 낮더라도 잘못 차단되는 정상 정보의 수는 많아질 수 있다. 허위 정보를 막으려 강화한 규제가 정상 정보의 유통을 막는 역설이 여기서 생긴다.\n\n(3) 차등 검증은 정보를 위험도에 따라 고위험과 저위험으로 분류해 검증 방식을 달리한다. 피해가 크고 되돌리기 어렵다고 보아 고위험으로 분류된 정보는 게시 전에 검증하고, 저위험으로 분류된 정보는 먼저 게시하되 신고나 표본 점검을 통한 사후 확인의 대상으로 둔다. 표본 점검은 일부만 살피므로 대상이 모두 실제로 확인되지는 않으며, 이 정보들은 확인되기 전까지 미확인 상태로 게시된다. 이처럼 한정된 처리 능력을 고위험으로 분류된 정보에 모아 그 유입량이 처리 능력 안에 들면 사전 검증의 대기 물량은 추가로 증가하지 않고, 나머지 정보는 지연 없이 유통된다. 그러나 이 방식의 성과는 위험도 분류가 정확한지에 달려 있다. 실제로는 위험한 정보가 저위험으로 잘못 분류되면 사전 검증을 거치지 않고 노출되며, 허위 정보를 만드는 쪽이 분류 기준을 알아내면 정보를 저위험처럼 꾸밀 수도 있다.\n\n(4) 검증 수준은 플랫폼의 유인에도 좌우된다. 검증 비용은 플랫폼이 지지만 허위 정보의 피해는 주로 이용자에게 돌아가므로, 플랫폼은 검증에 충분한 비용을 들일 유인이 약할 수 있다. 보완 제도로는 피해를 플랫폼이 배상하는 책임 제도, 정부의 검증 기준에 미달하면 부과하는 과징금, 고위험으로 분류된 정보의 게시자가 검증 비용 일부를 내는 비용 부담 제도가 있다. 앞의 두 제도는 피해나 제재를 플랫폼의 비용으로 바꾸어 검증 유인을 높이고, 비용 부담 제도는 검증 비용을 게시자와 나눈다. 다만 플랫폼이 예상하는 제재 부담은 과징금 액수에 실제 부과 가능성을 곱한 값인데, 같은 기간으로 따져 이 값이 검증을 늘리는 비용보다 작으면 제재를 감수할 수 있다. 또 정부의 개입 기준이 불분명하거나 과징금·배상의 부담이 커지면, 플랫폼은 제재를 피하려고 의심스러운 정보까지 차단해 제1종 오류를 늘릴 수 있다.\n\n(5) 그러므로 규제는 강도가 아니라 실효성으로 평가해야 한다. 첫째, 판정의 정확성이 중요하다. 기준을 엄격하게 하는 것은 한 오류를 줄이는 대신 다른 오류를 늘리기 쉽지만, 판정의 정확성을 높이면 두 오류를 함께 줄일 수 있다. 둘째, 잘못 차단된 정보를 빠르게 되살리는 이의제기 절차가 있어야 한다. 이 절차는 차단 판정에 대해서만 작동하므로 제1종 오류의 피해는 줄이지만, 이미 내려진 통과 판정에 따른 제2종 오류는 바로잡지 못한다. 셋째, 규제 수단은 먼저 피해를 줄인다는 목적을 정해진 수준 이상 달성하는지 확인하고, 그 수준 이상을 달성하는 수단들 가운데 표현과 유통을 덜 제한하는 것을 택해야 한다. 제한이 적더라도 그 수준에 이르지 못하는 수단은 대안이 될 수 없기 때문이다. 이 역설을 피하는 길은 더 많이 막기보다 더 정확히 가려내고 잘못을 빨리 바로잡는 데 있다.";
 
   const sampleText = document.getElementById("sample-text");
@@ -672,13 +664,11 @@
     analyzeButton.textContent = open ? "샘플 해설 닫기" : "샘플 해설 보기";
   }
 
-  let sampleOpener = sampleButton;
-  function setSampleOpen(open, opener = sampleButton) {
+  let sampleOpener = heroSample;
+  function setSampleOpen(open, opener = heroSample) {
     setSampleResultOpen(false);
     samplePane.hidden = !open;
-    sampleButton.setAttribute("aria-expanded", String(open));
     heroSample.setAttribute("aria-expanded", String(open));
-    sampleButton.textContent = open ? "샘플 닫기" : "샘플 보기";
     if (open) {
       sampleOpener = opener;
       preview.scrollTop = 0;
@@ -688,15 +678,12 @@
       sampleOpener.focus();
     }
   }
-  openButtons.forEach((button) => button.addEventListener("click", () => {
-    form.hidden = false;
-    openButtons.forEach((opener) => opener.setAttribute("aria-expanded", "true"));
+  trialOpenButtons.forEach((button) => button.addEventListener("click", () => {
     const input = document.getElementById("exam-first-line");
-    input.focus();
-    input.scrollIntoView({ block: "center" });
+    input.focus({ preventScroll: true });
+    form.scrollIntoView({ behavior: "smooth", block: "center" });
   }));
-  sampleButton.addEventListener("click", () => setSampleOpen(samplePane.hidden, sampleButton));
-  heroSample.addEventListener("click", () => setSampleOpen(true, heroSample));
+  heroSample.addEventListener("click", () => setSampleOpen(samplePane.hidden, heroSample));
   document.getElementById("close-sample").addEventListener("click", () => setSampleOpen(false));
 
   const questionCards = result.querySelectorAll(".quiz");
