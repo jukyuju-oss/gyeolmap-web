@@ -160,14 +160,14 @@
   .frame-table th:first-child { white-space: nowrap; }
   .mind-map .map-box ~ text .map-accent { fill: #1D4ED8; }
   .schema-choice {
-    min-height: 2.75rem;
-    padding: .45rem .5rem;
+    min-height: 3.9rem;
+    padding: .75rem .55rem;
     border: 2px solid var(--teal);
     border-radius: .4rem;
     background: var(--mint);
     color: var(--navy);
     font: inherit;
-    font-size: clamp(1rem, .9rem + .5vw, 1.35rem);
+    font-size: clamp(1.2rem, 1.05rem + .85vw, 1.75rem);
     font-weight: 800;
     line-height: 1.25;
     cursor: pointer;
@@ -305,13 +305,11 @@
   .frame-kind .frame-symbol { color: #6D28D9; }
   .frame-symbol-finance { font-size: 1.1em; }
   .frame-kind .frame-symbol-whole-large { font-size: 1.05em; }
-  .frame-guide { margin-top: .9rem; }
+  .frame-guide-wrap { position: relative; margin-top: .9rem; --frame-guide-h: 3.64rem; }
+  .frame-guide { margin-top: 0; }
   .frame-guide > summary {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-    column-gap: .5rem;
-    width: 100%;
+    display: block;
+    width: fit-content;
     max-width: 100%;
     list-style: none;
     cursor: pointer;
@@ -321,21 +319,23 @@
   .frame-guide > summary::marker { content: ""; }
   .frame-guide > summary:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: .5rem; }
   .frame-guide-label {
-    display: inline-block;
-    grid-column: 1;
-    justify-self: start;
-    padding: .5rem .95rem;
+    display: block;
+    padding: .72rem 1.15rem;
     border: 2px solid var(--navy);
     border-radius: .5rem;
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     font-weight: 800;
     line-height: 1.3;
     white-space: nowrap;
   }
   .frame-guide-hint {
-    grid-column: 2;
-    justify-self: center;
-    font-size: 1.15rem;
+    position: absolute;
+    left: 50%;
+    top: calc(var(--frame-guide-h) / 2);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    cursor: default;
+    font-size: 1.3rem;
     font-weight: 800;
     color: var(--navy);
     line-height: 1.2;
@@ -390,9 +390,10 @@
     .hero .subtitle { margin-top: .7rem; font-size: clamp(1.3rem, 5.1vw, 1.55rem); line-height: 1.45; }
     .hero .intro-points { margin-top: .7rem; gap: .4rem; font-size: 1.22rem; line-height: 1.55; }
     .member-panel p, .membership aside p, .schema-dialog p { font-size: 1.15rem; }
-    .frame-guide-label { font-size: 1.05rem; padding: .4rem .65rem; }
-    .frame-guide-hint { font-size: 1rem; }
-    .schema-choice { min-height: 2.4rem; padding: .35rem .3rem; font-size: 1rem; }
+    .frame-guide-wrap { --frame-guide-h: 2.97rem; }
+    .frame-guide-label { font-size: 1.2rem; padding: .58rem .85rem; }
+    .frame-guide-hint { font-size: 1.1rem; }
+    .schema-choice { min-height: 3.15rem; padding: .55rem .35rem; font-size: 1.2rem; }
     .hero .hero-actions { margin-top: .95rem; }
     .hero .hero-actions, .trial .trial-actions { gap: .5rem; }
     .hero .hero-actions .trial-open, .trial .trial-actions .trial-open { flex: 1 1 12rem; max-width: none; padding: 1.05rem .9rem; font-size: clamp(1.4rem, 1.1rem + 2.2vw, 1.8rem); }
@@ -402,8 +403,9 @@
     .schema-dialog.policy-dialog { max-height: calc(100dvh - 1.25rem); }
   }
   @media (max-width: 22rem) {
-    .frame-guide-label { font-size: .95rem; padding: .35rem .5rem; }
-    .schema-choice { min-height: 2.3rem; padding: .3rem .25rem; font-size: 1rem; }
+    .frame-guide-wrap { --frame-guide-h: 2.81rem; }
+    .frame-guide-label { font-size: 1.2rem; padding: .5rem .35rem; }
+    .schema-choice { min-height: 2.9rem; padding: .48rem .3rem; font-size: 1.2rem; }
     .hero .hero-actions .trial-open, .trial .trial-actions .trial-open { padding: .9rem .7rem; font-size: 1.32rem; }
     .hero .hero-actions .hero-sample, .trial .trial-actions .sample-button { padding: .45rem .7rem; font-size: .88rem; }
   }
@@ -445,9 +447,10 @@
         <button type="button" class="schema-choice" data-frame="6" aria-haspopup="dialog">부분</button>
         <button type="button" class="schema-choice" data-frame="7" aria-haspopup="dialog">전체</button>
       </div>
-      <details class="frame-guide">
-            <summary><span class="frame-guide-label">기호 읽는 법</span><span class="frame-guide-hint">누르세요</span></summary>
-            <table class="frame-table">
+      <div class="frame-guide-wrap">
+        <details class="frame-guide">
+          <summary><span class="frame-guide-label">기호 읽는 법</span></summary>
+          <table class="frame-table">
               <thead><tr><th scope="col">독해 틀</th><th scope="col">뜻</th><th scope="col">읽기 예시</th></tr></thead>
               <tbody>
                 <tr><th scope="row">시간</th><td>먼저와 나중</td><td>먼저 <span class="frame-symbol frame-symbol-time" role="img" aria-label="시간 기호"></span> 나중</td></tr>
@@ -460,7 +463,9 @@
                 <tr><th scope="row">전체</th><td>여러 부분을 하나로 묶음</td><td><span class="frame-symbol">[</span> 바퀴 · 페달 · 안장 <span class="frame-symbol">]</span></td></tr>
               </tbody>
             </table>
-          </details>
+        </details>
+        <span class="frame-guide-hint">누르세요</span>
+      </div>
     </div>
   </section>
 
