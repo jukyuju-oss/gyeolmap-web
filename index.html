@@ -61,7 +61,7 @@
     background: var(--orange);
     color: var(--navy);
     font: inherit;
-    font-size: clamp(1.5rem, 1.3rem + .75vw, 1.9rem);
+    font-size: clamp(1.2rem, 1.05rem + .55vw, 1.55rem);
     text-align: center;
     font-weight: 800;
     text-decoration: none;
@@ -167,7 +167,7 @@
     background: var(--mint);
     color: var(--navy);
     font: inherit;
-    font-size: clamp(1.35rem, 1.05rem + 2.1vw, 2.2rem);
+    font-size: clamp(1.25rem, 1rem + 1.4vw, 2.1rem);
     font-weight: 800;
     cursor: pointer;
     box-shadow: 0 5px 12px rgba(20, 33, 61, .20), 0 3px 0 var(--teal);
@@ -195,12 +195,13 @@
   .text-accent { color: #1D4ED8; font-weight: 800; }
   .sample-result .reading-summary .text-accent { color: #93C5FD; font-weight: 800; }
   .mind-map .map-accent { font-weight: 800; }
-  .schema-section { padding-block: clamp(3.5rem, 8vw, 7rem); }
+  .schema-section { padding-block: clamp(1.5rem, 3.5vw, 2.75rem); }
   .schema-title {
-    padding: clamp(1.35rem, 3.5vw, 2.5rem) .75rem;
+    padding: clamp(.9rem, 2.2vw, 1.4rem) .75rem;
     border: 2px solid var(--teal);
     border-radius: .75rem;
-    font-size: clamp(2rem, 1.5rem + 2.6vw, 3.8rem);
+    font-size: clamp(1.6rem, 1.35rem + 1.1vw, 2.25rem);
+    font-weight: 500;
     text-align: center;
   }
   .schema-section .schema-grid {
@@ -211,11 +212,22 @@
   .trial.section { padding-block: clamp(1.2rem, 2.8vw, 2rem); }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1.45rem; }
   .hero-actions .button { margin-top: 0; }
+  .hero-actions .button, .trial-actions .button {
+    margin-top: 0;
+    padding: 1.05rem 1.9rem;
+    font-size: clamp(1.35rem, 1.2rem + 1.25vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .trial-open {
+    box-shadow: 0 9px 22px rgba(20, 33, 61, .34), 0 4px 0 #b45309;
+    border-color: #b45309;
+  }
+  .trial-open:hover { background: #fbbf24; }
+  .trial-open:active { transform: translateY(2px); box-shadow: 0 4px 12px rgba(20, 33, 61, .3), 0 2px 0 #b45309; }
   .hero-sample { background: var(--mint); border-color: var(--teal); }
   .hero-sample:hover { background: var(--teal); }
   .trial-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
-  .trial-actions .button { margin-top: 0; }
-  .trial-actions .sample-button { font-size: clamp(1.5rem, 1.3rem + .75vw, 1.9rem); }
   @media (min-width: 56.25rem) {
     .hero .wrap { width: min(100% - 2rem, 86rem); }
     .hero-layout {
@@ -227,6 +239,7 @@
     .hero-emblem img { display: block; width: 100%; max-width: 17rem; height: auto; opacity: .9; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .35)); }
   }
   .membership { border-top: 2px solid var(--teal); }
+  #membership-title { font-size: clamp(1.55rem, 1.3rem + .95vw, 2.05rem); }
   .trial-policy { margin-bottom: 1rem; font-size: 1.32rem; font-weight: 600; line-height: 1.65; }
   .membership .trial-policy { margin-top: .8rem; }
   .member-panel, #analytics-controls { margin-top: 1rem; }
@@ -238,7 +251,7 @@
   .consent-link:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: .2rem; }
   .member-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
   .member-actions .button { margin-top: .7rem; }
-  .kakao-button { background: #fee500; border-color: #fee500; color: #191919; margin-top: .25rem; }
+  .kakao-button { background: #fee500; border-color: #fee500; color: #191919; margin-top: .25rem; padding: .7rem 1.35rem; font-size: 1.15rem; }
   .kakao-button:disabled { opacity: .6; cursor: not-allowed; }
   #member-reading { margin-top: 1rem; }
   #member-reading-text { white-space: pre-wrap; }
@@ -263,7 +276,8 @@
     background: #dc2626;
     color: #fff;
     font-weight: 800;
-    font-size: clamp(1.15rem, 1rem + .55vw, 1.4rem);
+    font-size: 1.25rem;
+    padding: .8rem 1.5rem;
     text-decoration: none;
   }
   .yt-bottom-btn:hover { background: #b91c1c; }
@@ -285,10 +299,11 @@
   .frame-kind .frame-symbol-whole-large { font-size: 1.05em; }
   .frame-guide { margin-top: 1.15rem; }
   .frame-guide > summary {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    gap: .7rem;
-    width: fit-content;
+    column-gap: .5rem;
+    width: 100%;
     max-width: 100%;
     list-style: none;
     cursor: pointer;
@@ -299,14 +314,19 @@
   .frame-guide > summary:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: .5rem; }
   .frame-guide-label {
     display: inline-block;
-    padding: .55rem .85rem;
+    grid-column: 1;
+    justify-self: start;
+    padding: .65rem 1.15rem;
     border: 2px solid var(--navy);
     border-radius: .5rem;
-    font-size: 1.2rem;
+    font-size: 1.45rem;
+    font-weight: 800;
     line-height: 1.3;
     white-space: nowrap;
   }
   .frame-guide-hint {
+    grid-column: 2;
+    justify-self: center;
     font-size: 1.35rem;
     font-weight: 800;
     color: var(--navy);
@@ -359,12 +379,19 @@
     .hero .subtitle { margin-top: .7rem; font-size: 1.22rem; line-height: 1.45; }
     .hero .intro-points { margin-top: .7rem; gap: .4rem; font-size: 1.15rem; line-height: 1.5; }
     .member-panel p, .membership aside p, .schema-dialog p { font-size: 1.15rem; }
-    .frame-guide-label { font-size: 1.05rem; padding: .45rem .7rem; }
+    .frame-guide-label { font-size: 1.2rem; padding: .55rem .8rem; }
     .frame-guide-hint { font-size: 1.15rem; }
+    .schema-choice { font-size: 1.25rem; }
     .hero .hero-actions { margin-top: .95rem; gap: .5rem; }
-    .hero .hero-actions .button { padding: .62rem .8rem; font-size: 1.15rem; white-space: normal; }
-    .trial-actions .button { padding: .6rem .72rem; font-size: 1.1rem; white-space: normal; }
+    .hero .hero-actions .button, .trial-actions .button { padding: .8rem 1rem; font-size: 1.35rem; white-space: normal; }
+    .kakao-button { padding: .6rem 1.1rem; font-size: 1.05rem; }
+    .yt-bottom-btn { padding: .7rem 1.2rem; font-size: 1.1rem; }
     .schema-dialog.policy-dialog { max-height: calc(100dvh - 1.25rem); }
+  }
+  @media (max-width: 22rem) {
+    .frame-guide-label { font-size: 1.05rem; padding: .45rem .55rem; }
+    .schema-choice { font-size: 1.2rem; }
+    .hero .hero-actions .button, .trial-actions .button { padding: .7rem .75rem; font-size: 1.25rem; }
   }
 </style>
 </head>
@@ -393,7 +420,7 @@
 
   <section class="section schema-section" aria-labelledby="schema-title">
     <div class="wrap">
-      <h2 class="schema-title" id="schema-title">결맵의 8가지 독해 틀</h2>
+      <h2 class="schema-title" id="schema-title">8가지 독해의 틀</h2>
       <div class="schema-grid" role="group" aria-labelledby="schema-title">
         <button type="button" class="schema-choice" data-frame="0" aria-haspopup="dialog">시간</button>
         <button type="button" class="schema-choice" data-frame="1" aria-haspopup="dialog">공간</button>
