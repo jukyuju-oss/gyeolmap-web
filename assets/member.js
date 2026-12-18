@@ -14,7 +14,9 @@ const searchStatus = byId("exam-search-status");
 const searchReading = byId("exam-reading");
 
 document.querySelectorAll("[data-legal-dialog]").forEach((button) => {
-  button.addEventListener("click", () => {
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
     const dialog = byId(button.dataset.legalDialog);
     dialog.showModal();
     dialog.querySelector("h2").focus();

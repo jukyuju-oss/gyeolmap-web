@@ -79,7 +79,6 @@
     margin: 1.4rem 0 0;
   }
   .card { border: 2px solid var(--teal); border-radius: .85rem; padding: 1.15rem; min-width: 0; }
-  .concern { font-weight: 700; }
   .step-number {
     display: inline-block;
     margin-bottom: .7rem;
@@ -88,8 +87,17 @@
     background: var(--teal);
     font-weight: 800;
   }
+  .steps .grid { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+  .steps .card { display: flex; align-items: center; gap: .7rem; padding-block: .95rem; }
+  .steps .step-number { flex: 0 0 auto; margin-bottom: 0; }
+  .steps h3 { min-width: 0; }
   .card p { margin-top: .5rem; }
   .trial p { margin-top: .75rem; }
+  @media (max-width: 40rem) {
+    .steps .card { gap: .55rem; padding: 1rem; }
+    .steps .step-number { padding: .1rem .45rem; font-size: 1.05rem; }
+    .steps h3 { font-size: 1.08rem; }
+  }
   @media (max-width: 50rem) {
     .grid { grid-template-columns: minmax(0, 1fr); }
   }
@@ -190,8 +198,11 @@
     font-size: clamp(1.25rem, 1rem + 2vw, 2rem);
     font-weight: 800;
     cursor: pointer;
+    box-shadow: 0 4px 10px rgba(20, 33, 61, .12), 0 2px 0 var(--teal);
+    transition: transform .08s ease, box-shadow .08s ease, background .15s ease;
   }
-  .schema-choice:hover { background: var(--teal); }
+  .schema-choice:hover { background: var(--teal); box-shadow: 0 6px 14px rgba(20, 33, 61, .16), 0 2px 0 var(--teal); }
+  .schema-choice:active { transform: translateY(2px); box-shadow: 0 1px 3px rgba(20, 33, 61, .14), 0 0 0 var(--teal); }
   .schema-choice:focus-visible, .schema-dialog summary:focus-visible, .schema-dialog .button:focus-visible {
     outline: 3px solid var(--navy);
     outline-offset: 3px;
@@ -226,42 +237,13 @@
     margin-top: clamp(1rem, 2.75vw, 2rem);
   }
   .trial.section { padding-block: clamp(1.2rem, 2.8vw, 2rem); }
-  .trial .trial-intro { margin-top: 0; }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: 1.45rem; }
   .hero-actions .button { margin-top: 0; }
   .hero-sample { background: var(--mint); border-color: var(--teal); }
   .hero-sample:hover { background: var(--teal); }
-  .yt-hero-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: .45rem;
-    padding: 1.1rem 1rem;
-    background: #dc2626;
-    border-color: #dc2626;
-    color: #fff;
-    font-size: 1.35rem;
-    line-height: 1.7;
-    text-align: left;
-  }
-  .yt-hero-btn:hover { background: #b91c1c; border-color: #b91c1c; color: #fff; }
-  .yt-hero-btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-  .yt-play {
-    flex: 0 0 auto;
-    display: inline-grid;
-    place-items: center;
-    width: 1.6rem;
-    height: 1.6rem;
-    padding-left: .08rem;
-    border-radius: 50%;
-    background: #fff;
-    color: #dc2626;
-    font-size: .8rem;
-    line-height: 1;
-  }
-  @media (max-width: 34rem) {
-    .yt-hero-btn { font-size: 1.1875rem; padding: .85rem .9rem; }
-    .yt-play { width: 1.4rem; height: 1.4rem; font-size: .7rem; }
-  }
+  .trial-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+  .trial-actions .button { margin-top: 0; }
+  .trial-actions .sample-button { font-size: clamp(1.375rem, 1.2rem + .7vw, 1.65rem); }
   @media (min-width: 56.25rem) {
     .hero .wrap { width: min(100% - 2rem, 86rem); }
     .hero-layout {
@@ -279,6 +261,9 @@
   .member-panel p, .membership aside p, .schema-dialog p { margin-top: .65rem; }
   .member-consent { display: flex; align-items: center; gap: .65rem; padding: .6rem 0; cursor: pointer; }
   .member-consent input { flex: 0 0 auto; width: 1.25rem; height: 1.25rem; }
+  .consent-link { padding: 0 .1rem; border: 0; background: none; color: #0b6e66; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; }
+  .consent-link:hover { color: var(--navy); }
+  .consent-link:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: .2rem; }
   .member-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
   .member-actions .button { margin-top: .7rem; }
   .kakao-button { background: #fee500; border-color: #fee500; color: #191919; margin-top: .25rem; }
@@ -286,10 +271,9 @@
   #member-reading { margin-top: 1rem; }
   #member-reading-text { white-space: pre-wrap; }
   .yt-bottom-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    display: flex;
     align-items: center;
-    gap: 1.1rem 1.75rem;
+    justify-content: center;
     margin-top: 1.6rem;
     padding: clamp(1.25rem, 3vw, 2rem);
     border: 3px solid #0d9488;
@@ -297,8 +281,6 @@
     background: linear-gradient(135deg, #14213d, #1d3557);
     color: #fff;
   }
-  .yt-bottom-title { font-size: clamp(1.25rem, 1.05rem + 1vw, 1.8rem); font-weight: 800; line-height: 1.35; letter-spacing: -.02em; }
-  .yt-bottom-desc { margin-top: .6rem; font-size: clamp(1rem, .95rem + .35vw, 1.15rem); color: #d7e3f0; }
   .yt-bottom-btn {
     display: inline-flex;
     align-items: center;
@@ -309,14 +291,13 @@
     background: #dc2626;
     color: #fff;
     font-weight: 800;
-    font-size: clamp(1.05rem, .95rem + .5vw, 1.3rem);
+    font-size: clamp(1.15rem, 1rem + .55vw, 1.4rem);
     text-decoration: none;
   }
   .yt-bottom-btn:hover { background: #b91c1c; }
   .yt-bottom-btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
   @media (max-width: 46rem) {
-    .yt-bottom-card { grid-template-columns: minmax(0, 1fr); }
-    .yt-bottom-btn { justify-self: start; width: 100%; max-width: 26rem; }
+    .yt-bottom-btn { width: 100%; max-width: 26rem; }
   }
   .schema-choice { display: grid; align-content: center; justify-items: center; gap: .15rem; }
   .frame-symbol { display: inline-block; color: #1D4ED8; font-weight: 800; line-height: 1; vertical-align: -.05em; }
@@ -346,12 +327,11 @@
   }
   .site-footer { padding-block: clamp(1.4rem, 3.2vw, 2.2rem); border-top: 1px solid rgba(20, 33, 61, .16); }
   .site-footer .disclaimer { max-width: 56rem; font-size: .9rem; line-height: 1.65; color: var(--navy); opacity: .82; }
+  .site-footer .disclaimer + .disclaimer { margin-top: .55rem; }
   @media (max-width: 34rem) {
     .site-footer .disclaimer { font-size: .85rem; }
   }
-  .exam-search { padding-bottom: 1.2rem; border-bottom: 2px solid var(--teal); }
-  .exam-search .trial-open { margin-top: .75rem; }
-  .exam-search .trial-form { margin-top: 1rem; }
+  .exam-search .trial-form { margin: 1rem 0 0; padding-bottom: 1.2rem; border-bottom: 2px solid var(--teal); }
   .exam-search label { display: block; margin-bottom: .35rem; font-weight: 700; }
   .exam-search-controls { display: flex; flex-wrap: wrap; align-items: stretch; gap: .6rem; }
   .exam-search input { flex: 1 1 18rem; min-width: 0; width: 100%; padding: .65rem .75rem; border: 2px solid var(--teal); border-radius: .55rem; background: var(--mint); color: var(--navy); font: inherit; }
@@ -370,10 +350,10 @@
   .sample-actions .button { margin-top: 0; }
   .membership-note { font-size: .91rem; color: #4b5563; }
   .copyright-warning { color: #e03131; font-weight: 800; }
-  .footer-ip { font-size: .9rem; line-height: 1.65; margin-top: .55rem; overflow-wrap: anywhere; }
-  .footer-ai { font-size: .78rem; line-height: 1.6; margin-top: .4rem; color: var(--navy); opacity: .7; }
-  .footer-links { display: flex; flex-wrap: wrap; gap: .25rem .85rem; margin: .55rem 0; }
-  .footer-links button { background: transparent; color: var(--navy); border: 0; padding: .35rem 0; min-height: 2.75rem; font: inherit; text-decoration: underline; cursor: pointer; }
+  .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; margin: .8rem 0 0; }
+  .footer-links button { background: var(--mint); color: var(--navy); border: 1.5px solid var(--teal); border-radius: .35rem; padding: .45rem .95rem; min-height: 2.75rem; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .footer-links button:hover { background: var(--teal); }
+  .footer-links button:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
   .policy-list { padding-inline-start: 1.35rem; }
   .policy-list li + li { margin-top: .75rem; }
   .policy-dialog li strong { display: block; }
@@ -388,6 +368,7 @@
     .hero .intro-points { margin-top: .65rem; gap: .33rem; font-size: 1rem; line-height: 1.45; }
     .hero .hero-actions { margin-top: .85rem; gap: .45rem; }
     .hero .hero-actions .button { padding: .55rem .65rem; font-size: 1rem; white-space: normal; }
+    .trial-actions .button { padding: .55rem .65rem; font-size: 1rem; white-space: normal; }
     .schema-dialog.policy-dialog { max-height: calc(100dvh - 1.25rem); }
   }
 </style>
@@ -406,23 +387,12 @@
           <li><strong>추가 8문항 실전 훈련</strong> · 기출에 더해 매력적 오답으로 실전력을 키웁니다.</li>
           <li><strong>하루 한 세트 무료 학습</strong> · 카톡 로그인으로 공부한 세트를 일주일 동안 다시 볼 수 있습니다.</li>
         </ul>
-        <div class="hero-actions"><button class="button hero-sample" id="hero-sample" type="button" aria-controls="sample-pane" aria-expanded="false">샘플 바로 풀기</button><button class="button trial-open" type="button" aria-controls="trial-form" aria-expanded="false">기출 지문 무료로 보기</button><a class="button yt-hero-btn" href="https://www.youtube.com/@SQ3R" target="_blank" rel="noopener noreferrer"><span class="yt-play" aria-hidden="true">▶</span> <span>결맵 유튜브 3점 문항 강의 보러 가기</span></a></div>
+        <div class="hero-actions"><button class="button hero-sample" id="hero-sample" type="button" aria-controls="sample-pane" aria-expanded="false">샘플 보기</button><button class="button trial-open" type="button" aria-controls="trial-form" aria-expanded="false">기출 문항 보기</button></div>
       </div>
       <div class="hero-emblem" aria-hidden="true">
         <img src="assets/gyeolmap-logo-hero.png" alt="" width="640" height="575" />
       </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="concerns-title">
-    <div class="wrap">
-      <h2 id="concerns-title">비문학을 읽을 때 이런 고민이 있나요?</h2>
-      <ul class="grid" role="list">
-        <li class="card concern">문장과 문장, 문단과 문단이 서로 어떻게 이어지는지 모르겠어요.</li>
-        <li class="card concern">정답과 오답의 근거를 지문에서 정확히 추론하기 어려워요.</li>
-        <li class="card concern">기출 문항만으로는 아쉬워서, 8문항의 추가 문제로 심화 학습까지 하고 싶어요.</li>
-      </ul>
     </div>
   </section>
 
@@ -433,17 +403,14 @@
         <li class="card">
           <span class="step-number">1단계</span>
           <h3>8가지 독해 틀로 독해</h3>
-          <p>지문 속 흩어진 정보를 시간·공간, 원인·결과, 비교·대조, 부분·전체의 질서로 엮어 글의 결을 보여 줍니다.</p>
         </li>
         <li class="card">
           <span class="step-number">2단계</span>
           <h3>문단 연결과 한 장의 지도</h3>
-          <p>문단과 문단이 이어지는 흐름을 짚어 내고, 글 전체의 핵심을 한눈에 들어오는 ‘한 장의 지도’로 그려 줍니다.</p>
         </li>
         <li class="card">
           <span class="step-number">3단계</span>
-          <h3>매력적 오답을 지닌 추가 8문항 실전 훈련</h3>
-          <p>기출 문항 해설에 더해, 매 세트 매력적인 오답을 지닌 8문항을 추가 출제하여 함정을 꿰뚫는 실전 독해력을 완성합니다.</p>
+          <h3>기출 문항 + 추가 8문항 제공</h3>
         </li>
       </ol>
     </div>
@@ -483,9 +450,11 @@
 
   <section class="section trial" id="trial" aria-label="무료 체험">
     <div class="wrap">
-      <p class="trial-intro">어려운 기출 비문학 지문으로 결맵을 체험해 보세요.</p>
+      <div class="trial-actions">
+        <button class="button sample-button" id="sample-button" type="button" aria-controls="sample-pane" aria-expanded="false">샘플 보기</button>
+        <button class="button trial-open" type="button" aria-controls="trial-form" aria-expanded="false">기출 문항 보기</button>
+      </div>
       <div class="exam-search">
-        <button class="button trial-open" type="button" aria-controls="trial-form" aria-expanded="false">기출 지문 무료로 보기</button>
         <form class="trial-form" id="trial-form" hidden autocomplete="off">
           <label for="exam-first-line">기출 지문 첫 문장</label>
           <div class="exam-search-controls">
@@ -496,19 +465,15 @@
           <article id="exam-reading" hidden><h4 id="exam-reading-title"></h4><p id="exam-reading-text"></p></article>
         </form>
       </div>
-      <div class="sample-area" aria-labelledby="sample-area-title">
-        <h3 id="sample-area-title">로그인 없이 샘플 한 편 맛보기</h3>
-        <button class="button sample-button" id="sample-button" type="button" aria-controls="sample-pane" aria-expanded="false">샘플 지문</button>
-        <div id="sample-pane" hidden>
-          <div class="sample-preview" id="sample-preview" role="region" aria-label="샘플 지문" tabindex="0">
-            <p class="quiz-heading" style="margin:0 0 .6rem">인공지능 시대의 검증 비용과 규제의 역설</p>
-            <div id="sample-text"></div>
-            <p style="margin-top:.6rem">(창작 지문)</p>
-          </div>
-          <div class="sample-actions">
-            <button class="button" type="button" id="analyze-button" aria-controls="sample-result" aria-expanded="false">샘플 해설 보기</button>
-            <button class="button sample-button" type="button" id="close-sample">지문 닫기</button>
-          </div>
+      <div id="sample-pane" class="sample-area" hidden>
+        <div class="sample-preview" id="sample-preview" role="region" aria-label="샘플 지문" tabindex="0">
+          <p class="quiz-heading" style="margin:0 0 .6rem">인공지능 시대의 검증 비용과 규제의 역설</p>
+          <div id="sample-text"></div>
+          <p style="margin-top:.6rem">(창작 지문)</p>
+        </div>
+        <div class="sample-actions">
+          <button class="button" type="button" id="analyze-button" aria-controls="sample-result" aria-expanded="false">샘플 해설 보기</button>
+          <button class="button sample-button" type="button" id="close-sample">지문 닫기</button>
         </div>
       </div>
       <section id="sample-result" class="sample-result" aria-labelledby="sample-result-title" hidden>
@@ -542,11 +507,7 @@
       <div class="card member-panel">
         <p>카카오톡 간편 로그인으로 하루 한 세트(12문항 내외)를 무료로 공부하고, 공부한 세트는 일주일 동안 다시 볼 수 있습니다.</p>
         <div id="member-sign-in">
-          <label class="member-consent"><input type="checkbox" id="member-consent"> <span>만 14세 이상이며 이용약관·개인정보 처리방침에 동의합니다</span></label>
-          <nav class="footer-links" aria-label="가입 약관">
-            <button type="button" data-legal-dialog="terms-dialog">이용약관</button>
-            <button type="button" data-legal-dialog="privacy-dialog">개인정보 처리방침</button>
-          </nav>
+          <label class="member-consent"><input type="checkbox" id="member-consent"> <span>만 14세 이상이며 <button type="button" class="consent-link" data-legal-dialog="terms-dialog">이용약관</button>·<button type="button" class="consent-link" data-legal-dialog="privacy-dialog">개인정보 처리방침</button>에 동의합니다</span></label>
           <button class="button kakao-button" id="kakao-sign-in" type="button" disabled>카카오 로그인</button>
         </div>
         <div id="member-library" hidden>
@@ -570,11 +531,7 @@
       </aside>
 
       <div class="yt-bottom-card">
-        <div>
-          <p class="yt-bottom-title">결맵 3점 문항 핵심 강의, 유튜브에서 만나 보세요</p>
-          <p class="yt-bottom-desc">고난도 3점 문항의 정답·오답 핵심만 짚는 강의를 「결맵 · 국어의 틀」 채널에 모아 두었습니다.</p>
-        </div>
-        <a class="yt-bottom-btn" href="https://www.youtube.com/@SQ3R" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> 유튜브 채널 바로 가기 (@SQ3R)</a>
+        <a class="yt-bottom-btn" href="https://www.youtube.com/@SQ3R" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> 3점 문항 핵심 강의 바로 가기</a>
       </div>
     </div>
   </section>
@@ -650,13 +607,12 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
+    <p class="disclaimer">본 서비스에는 생성형 AI 도구가 보조적으로 활용되었으며, 모든 내용은 자체 독해 기준에 따라 검수·확정됩니다.</p>
     <p class="disclaimer">본 서비스의 해설과 문항은 학습 보조를 위한 참고 자료이며, 한국교육과정평가원의 공식 해설이 아닙니다. 내용의 정확성을 위해 노력하나, 학습 활용에 따른 최종 판단과 책임은 이용자 본인에게 있습니다.</p>
-    <p class="footer-ip">상표 출원 40-2026-0273883 · 특허 출원 10-2026-0260876, 10-2026-0260890. 서비스 구조·독해 틀·해설 콘텐츠의 무단 모방 및 복제를 금지합니다.</p>
     <nav class="footer-links" aria-label="서비스 약관">
       <button type="button" data-legal-dialog="terms-dialog">이용약관</button>
       <button type="button" data-legal-dialog="privacy-dialog">개인정보 처리방침</button>
     </nav>
-    <p class="footer-ai">본 서비스의 일부 문항·해설 제작 과정에는 생성형 AI 도구가 보조적으로 활용되었으며, 모든 내용은 자체 독해 기준에 따라 검수·확정됩니다.</p>
   </div>
 </footer>
 <script>
@@ -695,27 +651,31 @@
     analyzeButton.textContent = open ? "샘플 해설 닫기" : "샘플 해설 보기";
   }
 
-  function setSampleOpen(open) {
+  let sampleOpener = sampleButton;
+  function setSampleOpen(open, opener = sampleButton) {
     setSampleResultOpen(false);
     samplePane.hidden = !open;
     sampleButton.setAttribute("aria-expanded", String(open));
     heroSample.setAttribute("aria-expanded", String(open));
-    sampleButton.textContent = open ? "샘플 지문 닫기" : "샘플 지문";
+    sampleButton.textContent = open ? "샘플 닫기" : "샘플 보기";
     if (open) {
+      sampleOpener = opener;
       preview.scrollTop = 0;
       preview.focus({ preventScroll: true });
       preview.scrollIntoView({ block: "start" });
     } else {
-      sampleButton.focus();
+      sampleOpener.focus();
     }
   }
   openButtons.forEach((button) => button.addEventListener("click", () => {
     form.hidden = false;
     openButtons.forEach((opener) => opener.setAttribute("aria-expanded", "true"));
-    document.getElementById("exam-first-line").focus();
+    const input = document.getElementById("exam-first-line");
+    input.focus();
+    input.scrollIntoView({ block: "center" });
   }));
-  sampleButton.addEventListener("click", () => setSampleOpen(samplePane.hidden));
-  heroSample.addEventListener("click", () => setSampleOpen(true));
+  sampleButton.addEventListener("click", () => setSampleOpen(samplePane.hidden, sampleButton));
+  heroSample.addEventListener("click", () => setSampleOpen(true, heroSample));
   document.getElementById("close-sample").addEventListener("click", () => setSampleOpen(false));
 
   const questionCards = result.querySelectorAll(".quiz");
