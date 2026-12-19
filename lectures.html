@@ -66,7 +66,10 @@
   .levels { padding-block: clamp(1.15rem, 2.6vw, 1.9rem) .3rem; }
   .level-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
   .level-card { min-width: 0; background: #fff; border: 2px solid var(--teal); border-radius: .75rem; padding: .8rem .95rem; }
+  .level-head { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; }
+  .level-title { font-size: clamp(1.08rem, 1rem + .35vw, 1.24rem); font-weight: 800; line-height: 1.35; letter-spacing: -.01em; color: var(--navy); }
   .level-card p { margin-top: .45rem; font-size: clamp(.98rem, .94rem + .2vw, 1.06rem); line-height: 1.6; color: var(--ink); }
+  .level-card .nw { white-space: nowrap; }
   .list-hint { margin-top: .55rem; font-size: .95rem; font-weight: 700; color: var(--teal-deep); }
 
   /* order table */
@@ -187,9 +190,9 @@
   <section class="levels" aria-label="난이도 안내">
     <div class="wrap">
       <div class="level-grid">
-        <div class="level-card"><span class="chip lv-basic">기초</span><p>한 관계를 찾고 두 대상을 기호로 표시한다. 근거가 된 문장을 짚는다.</p></div>
-        <div class="level-card"><span class="chip lv-inter">심화</span><p>다른 틀 하나를 연결한다. 조건을 하나 바꾸고 달라지는 결과를 설명한다.</p></div>
-        <div class="level-card"><span class="chip lv-hard">고난도</span><p>선지에서 바뀐 표현을 찾아 지문이 허용하는 가장 정확한 문장으로 고친다.</p></div>
+        <div class="level-card"><div class="level-head"><span class="chip lv-basic">기초</span><span class="level-title">관계의 파악</span></div><p>독해의 틀을 활용하여 글에 드러난 대상과 대상 사이의 관계를 파악한다.</p></div>
+        <div class="level-card"><div class="level-head"><span class="chip lv-inter">심화</span><span class="level-title">구조의 이해</span></div><p>여러 관계를 연결하여 글의 전체 구조를 이해하고, 복잡한 개념과 논리적 관계를 분석한다.</p></div>
+        <div class="level-card"><div class="level-head"><span class="chip lv-hard">고난도</span><span class="level-title">논리의 판정</span></div><p>복합적인 논리 관계를 분석하고, <span class="nw">양·질·양태의</span> 변화와 논리적 오류를 파악하여 선지의 적절성을 판정한다.</p></div>
       </div>
       <p class="list-hint">제목을 누르면 해당 영상이 열립니다.</p>
     </div>
