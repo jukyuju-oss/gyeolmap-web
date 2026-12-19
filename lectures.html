@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비문학 독서 훈련 58강 로드맵 | 결맵</title>
+<meta name="description" content="결맵 독서연구소 비문학 독서 훈련 58강 로드맵. 기초·심화·고난도 58편을 여덟 독해의 틀로 정리한 수강 배치표입니다.">
+<link rel="icon" type="image/png" href="assets/gyeolmap-logo-badge.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/gyeolmap-logo-badge-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/gyeolmap-logo-badge-192.png">
+<link rel="apple-touch-icon" href="assets/gyeolmap-logo-badge-192.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --navy: #14213D;
+    --teal: #10A596;
+    --teal-deep: #06695f;
+    --orange: #F59E0B;
+    --mint: #E3F6F3;
+    --ink: #2b3a55;
+    --muted: #465366;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--mint);
+    color: var(--navy);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { line-height: 1.3; font-weight: 800; }
+  a { color: inherit; }
+  .wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* header */
+  .top { background: var(--navy); color: var(--mint); border-bottom: .5rem solid var(--teal); padding-block: 1.05rem 1.55rem; }
+  .top-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem .9rem; }
+  .brand { display: inline-flex; align-items: center; gap: .5rem; font-size: 1.6rem; font-weight: 800; line-height: 1.2; text-decoration: none; color: #fff; }
+  .brand-logo { flex: 0 0 auto; display: block; width: 2.4rem; height: 2.4rem; border-radius: 50%; box-shadow: 0 0 0 2px rgba(241, 245, 249, .28); }
+  .brand-sub { font-size: 1.02rem; font-weight: 700; color: #6EE7B7; }
+  .home-link { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 2.75rem; padding: .45rem 1rem; border: 2px solid var(--teal); border-radius: .6rem; background: var(--mint); color: var(--navy); font-size: 1.05rem; font-weight: 800; line-height: 1.25; text-decoration: none; white-space: nowrap; }
+  .home-link:hover { background: var(--teal); }
+  .home-link:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .top-copy { margin-top: 1.1rem; }
+  .top-copy h1 { color: #fff; font-size: clamp(1.8rem, 1.4rem + 2vw, 2.85rem); letter-spacing: -.035em; }
+  .top-lead { margin-top: .55rem; max-width: 56rem; font-size: clamp(1rem, .94rem + .32vw, 1.16rem); font-weight: 500; line-height: 1.7; color: var(--mint); }
+
+  /* shared */
+  .section { padding-block: clamp(1.2rem, 3vw, 2.2rem); }
+  .section-title { font-size: clamp(1.35rem, 1.2rem + .7vw, 1.75rem); letter-spacing: -.02em; }
+  .chip { display: inline-flex; align-items: center; padding: .08rem .55rem; border: 1.5px solid var(--teal); border-radius: 999px; background: var(--mint); color: var(--navy); font-size: .86rem; font-weight: 800; line-height: 1.5; white-space: nowrap; }
+  .lv-basic { background: #D1FAE5; border-color: #0d9488; color: #065f46; }
+  .lv-inter { background: #DBEAFE; border-color: #2563EB; color: #1E3A8A; }
+  .lv-hard { background: #FEF3C7; border-color: #D97706; color: #92400E; }
+
+  /* level guide */
+  .levels { padding-block: clamp(1.15rem, 2.6vw, 1.9rem) .3rem; }
+  .level-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
+  .level-card { min-width: 0; background: #fff; border: 2px solid var(--teal); border-radius: .75rem; padding: .8rem .95rem; }
+  .level-card p { margin-top: .45rem; font-size: clamp(.98rem, .94rem + .2vw, 1.06rem); line-height: 1.6; color: var(--ink); }
+  .list-hint { margin-top: .55rem; font-size: .95rem; font-weight: 700; color: var(--teal-deep); }
+
+  /* order table */
+  .order { padding-block: clamp(1.1rem, 2.6vw, 2rem) .2rem; }
+  .table-scroll { margin-top: .65rem; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 2px solid var(--teal); border-radius: .65rem; background: #fff; }
+  .table-scroll:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+  .order-table { width: 100%; min-width: 42rem; border-collapse: collapse; font-size: .98rem; line-height: 1.55; color: var(--navy); }
+  .order-table th, .order-table td { padding: .55rem .7rem; border-bottom: 1px solid #cfe5e2; text-align: left; vertical-align: top; }
+  .order-table tbody tr:last-child th, .order-table tbody tr:last-child td { border-bottom: 0; }
+  .order-table thead th { background: var(--teal); font-weight: 800; white-space: nowrap; }
+  .order-table tbody th { background: var(--mint); font-weight: 800; white-space: nowrap; }
+  .order-table td { background: #fff; }
+  .frame-sym { margin-left: .2em; color: #1D4ED8; font-weight: 800; }
+
+  /* filter bar */
+  .filter-bar { position: sticky; top: 0; z-index: 20; background: rgba(227, 246, 243, .97); border-top: 2px solid var(--teal); border-bottom: 2px solid var(--teal); box-shadow: 0 4px 14px rgba(20, 33, 61, .08); }
+  .filter-inner { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .6rem; padding-block: .6rem; }
+  .filter-inner select, .filter-inner input { min-width: 0; max-width: 100%; min-height: 2.75rem; border: 2px solid var(--teal); border-radius: .55rem; background: #fff; color: var(--navy); font: inherit; font-size: 1rem; }
+  .filter-inner select { flex: 0 1 9.5rem; padding: .45rem .55rem; font-weight: 800; cursor: pointer; }
+  .filter-inner input[type="search"] { flex: 1 1 13rem; padding: .45rem .7rem; font-weight: 600; }
+  .filter-inner input::placeholder { color: #57677a; opacity: 1; }
+  .filter-inner select:focus-visible, .filter-inner input:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .filter-count { flex: 0 0 auto; margin-left: auto; padding: .2rem .7rem; border-radius: 999px; background: var(--navy); color: #fff; font-size: .95rem; font-weight: 800; line-height: 1.6; white-space: nowrap; }
+
+  /* lecture cards */
+  .list { padding-block: .45rem clamp(1.6rem, 3.5vw, 2.8rem); }
+  .lecture-list { display: grid; gap: .65rem; }
+  .lecture { min-width: 0; background: #fff; border: 2px solid #b5e3dd; border-left: 6px solid var(--teal); border-radius: .8rem; padding: .85rem 1rem .9rem; }
+  .lecture:hover { border-color: var(--teal); }
+  .lecture[hidden] { display: none; }
+  .lecture-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .28rem .4rem; }
+  .lec-no { display: inline-flex; align-items: center; padding: .08rem .5rem; border-radius: .4rem; background: var(--navy); color: #fff; font-size: .88rem; font-weight: 800; line-height: 1.5; white-space: nowrap; }
+  .lec-also { color: var(--muted); font-size: .9rem; font-weight: 700; }
+  .lecture-title { margin: .45rem 0 0; font-size: clamp(1.08rem, 1rem + .4vw, 1.28rem); font-weight: 800; line-height: 1.45; letter-spacing: -.01em; }
+  .lecture-title a { color: var(--navy); text-decoration: none; }
+  .lecture-title a:hover { color: var(--teal-deep); text-decoration: underline; text-underline-offset: .16em; }
+  .lecture-title a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: .25rem; }
+  .yt-mark { display: inline-block; margin-right: .35rem; color: #dc2626; font-size: .82em; vertical-align: .06em; }
+  .lecture-goal { margin-top: .3rem; font-size: clamp(.98rem, .93rem + .22vw, 1.08rem); line-height: 1.65; color: var(--ink); }
+  .empty { margin-top: 1rem; padding: 1rem; border: 2px dashed var(--teal); border-radius: .75rem; background: #fff; text-align: center; font-weight: 700; color: var(--ink); }
+  .empty[hidden] { display: none; }
+
+  /* judge practice */
+  .judge { padding-block: clamp(2rem, 4vw, 3rem) .6rem; }
+  .judge-list { list-style: none; margin: .75rem 0 0; padding: 0; display: grid; gap: .55rem; }
+  .judge-item { display: flex; align-items: baseline; gap: .3rem .55rem; min-width: 0; background: #fff; border: 2px solid var(--teal); border-radius: .75rem; padding: .7rem .95rem; }
+  .judge-type { flex: 0 0 auto; padding: .05rem .55rem; border-radius: .4rem; background: var(--navy); color: #fff; font-size: .86rem; font-weight: 800; line-height: 1.55; white-space: nowrap; }
+  .judge-text { flex: 1 1 16rem; min-width: 0; font-size: clamp(.98rem, .95rem + .2vw, 1.06rem); line-height: 1.6; color: var(--ink); }
+  .judge-text strong { color: var(--navy); font-weight: 800; }
+
+  /* excluded */
+  .excluded { padding-block: .4rem clamp(1.6rem, 3.4vw, 2.6rem); }
+  .excluded-card { background: var(--navy); color: var(--mint); border: 2px solid var(--teal); border-radius: .85rem; padding: .95rem 1.1rem; }
+  .excluded-card h2 { color: #fff; font-size: 1.15rem; letter-spacing: 0; }
+  .excluded-card p { margin-top: .3rem; font-size: clamp(.94rem, .9rem + .2vw, 1.02rem); line-height: 1.65; }
+
+  /* footer (tone-matched with index.html) */
+  .site-footer { padding-block: clamp(1.4rem, 3.2vw, 2.2rem); border-top: 1px solid rgba(20, 33, 61, .16); }
+  .site-footer .footer-heading { margin-bottom: .35rem; font-size: 1.18rem; letter-spacing: 0; color: var(--navy); }
+  .site-footer .disclaimer { max-width: 60rem; font-size: 1.05rem; line-height: 1.65; color: var(--navy); opacity: .85; }
+  .site-footer .disclaimer + .disclaimer { margin-top: .45rem; }
+  .site-footer .footer-block + .footer-block { margin-top: 1.15rem; }
+  .site-footer .footer-ip { margin-bottom: .3rem; font-size: 1rem; font-weight: 600; line-height: 1.55; color: #465366; }
+  .site-footer .ip-no { white-space: nowrap; }
+  .site-footer .footer-note { margin-top: .45rem; font-size: 1rem; line-height: 1.55; color: #465366; }
+  .site-footer .footer-note a { color: var(--navy); font-weight: 700; }
+  .site-footer .footer-copyright { margin-top: 1.15rem; font-size: 1.05rem; font-weight: 700; color: var(--navy); opacity: .85; }
+  .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; margin: .8rem 0 0; }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .45rem .95rem; border: 1.5px solid var(--teal); border-radius: .35rem; background: var(--mint); color: var(--navy); font-size: 1.05rem; font-weight: 800; text-decoration: none; }
+  .footer-links a:hover { background: var(--teal); }
+  .footer-links a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+  @media (max-width: 48rem) {
+    .level-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 44rem) {
+    .filter-inner select { flex: 1 1 6.5rem; width: auto; }
+    .filter-inner input[type="search"] { flex: 1 1 9rem; }
+    .filter-count { margin-left: 0; }
+  }
+  @media (max-width: 40rem) {
+    .top { padding-block: .9rem 1.2rem; }
+    .brand { font-size: 1.42rem; gap: .42rem; }
+    .brand-logo { width: 2.1rem; height: 2.1rem; }
+    .brand-sub { font-size: .92rem; }
+    .home-link { padding: .4rem .8rem; font-size: .98rem; }
+    .top-copy { margin-top: .85rem; }
+    .lecture { padding: .75rem .8rem .8rem; border-left-width: 5px; }
+    .site-footer .footer-heading { font-size: 1.08rem; }
+    .site-footer .disclaimer { font-size: 1rem; }
+    .site-footer .footer-ip, .site-footer .footer-note { font-size: .95rem; }
+    .site-footer .footer-copyright { font-size: .98rem; }
+  }
+  @media (max-width: 22rem) {
+    .filter-inner select { font-size: .92rem; padding: .4rem .35rem; }
+    .filter-inner input[type="search"] { padding-inline: .5rem; }
+    .filter-inner input::placeholder { font-size: .86rem; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="top-bar">
+      <a class="brand" href="index.html"><img class="brand-logo" src="assets/gyeolmap-logo-badge.png" alt="" width="38" height="38" /><span class="brand-sub">결맵 독서연구소</span></a>
+      <a class="home-link" href="index.html"><span aria-hidden="true">←</span> 결맵 홈으로</a>
+    </div>
+    <div class="top-copy">
+      <h1>비문학 독서 훈련 58강</h1>
+      <p class="top-lead">10분 이상 58편 · 각 영상은 주된 틀에 한 번씩 배치했습니다. 번호순으로 들으면 기초 → 심화 → 고난도 순으로 여덟 틀을 세 번 익힙니다. 한 틀을 집중해서 공부할 때는 같은 틀 안에서 번호순으로 들으세요.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="levels" aria-label="난이도 안내">
+    <div class="wrap">
+      <div class="level-grid">
+        <div class="level-card"><span class="chip lv-basic">기초</span><p>한 관계를 찾고 두 대상을 기호로 표시한다. 근거가 된 문장을 짚는다.</p></div>
+        <div class="level-card"><span class="chip lv-inter">심화</span><p>다른 틀 하나를 연결한다. 조건을 하나 바꾸고 달라지는 결과를 설명한다.</p></div>
+        <div class="level-card"><span class="chip lv-hard">고난도</span><p>선지에서 바뀐 표현을 찾아 지문이 허용하는 가장 정확한 문장으로 고친다.</p></div>
+      </div>
+      <p class="list-hint">제목을 누르면 해당 영상이 열립니다.</p>
+    </div>
+  </section>
+
+  <section class="order" aria-labelledby="order-title">
+    <div class="wrap">
+      <h2 class="section-title" id="order-title">틀별 수강 순서</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="틀별 수강 순서 표">
+        <table class="order-table">
+          <thead>
+            <tr><th scope="col">독해의 틀</th><th scope="col">기초</th><th scope="col">심화</th><th scope="col">고난도</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">시간 <span class="frame-sym" aria-hidden="true">▶</span></th><td>01 인터넷 검색 엔진 · 02 계약과 이행</td><td>17 PCR · 18 예약의 법적 성격</td><td>38 베이즈주의 · 39 오버슈팅</td></tr>
+            <tr><th scope="row">공간 <span class="frame-sym" aria-hidden="true">│</span></th><td>03 메타버스 · 04 비타민 K</td><td>19 돌림힘 · 20 모델링과 렌더링 · 21 디지털세</td><td>40 스마트폰 위치 측정 · 41 차량 주위 영상</td></tr>
+            <tr><th scope="row">원인 <span class="frame-sym" aria-hidden="true">→</span></th><td>05 항미생물 화학제 · 06 항암제</td><td>22 CDS 프리미엄 · 23 과정 이론</td><td>42 과학적 지식의 검증 방법 · 43 이중차분법 · 44 반자유의지 논증</td></tr>
+            <tr><th scope="row">결과 <span class="frame-sym" aria-hidden="true">←</span></th><td>07 과거제 · 08 에피쿠로스 사상</td><td>24 광고의 효과 · 25 범죄와 형벌 · 26 자유 낙하 운동</td><td>45 엔트로피 · 46 트리핀 딜레마</td></tr>
+            <tr><th scope="row">비교 <span class="frame-sym" aria-hidden="true">≈</span></th><td>09 세종과 육가 · 10 영화와 역사</td><td>27 예술의 본질과 예술 비평 · 28 최한기의 인체관 · 29 시민 사회론</td><td>47 유추와 동물 실험 · 48 노자의 도 · 49 칸트의 취미 판단</td></tr>
+            <tr><th scope="row">대조 <span class="frame-sym" aria-hidden="true">↔</span></th><td>11 점유와 소유 · 12 생산학파와 소비학파</td><td>30 국가의 계약 개입 · 31 아도르노의 미학</td><td>50 도덕 문장 · 51 법령의 불확정 개념 · 52 가능세계</td></tr>
+            <tr><th scope="row">부분 <span class="frame-sym" aria-hidden="true">⊂</span></th><td>13 미토콘드리아 · 14 조선의 유서</td><td>32 LP · 33 해시 함수 · 34 유류분</td><td>53 인공 신경망 · 54 엔트로피 부호화 · 55 기초 대사량</td></tr>
+            <tr><th scope="row">전체 <span class="frame-sym" aria-hidden="true">[ ]</span></th><td>15 사단법인 · 16 율곡의 수양론과 경세론</td><td>35 비트겐슈타인의 그림 이론 · 36 BIS 비율 · 37 금융감독 정책</td><td>56 헤겔의 미학 · 57 논리실증주의와 콰인 · 58 이식편</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div class="filter-bar" role="search" aria-label="강의 찾기">
+    <div class="wrap filter-inner">
+      <label class="visually-hidden" for="frame-filter">독해의 틀</label>
+      <select id="frame-filter" aria-label="독해의 틀">
+        <option value="">모든 틀</option>
+        <option value="시간">시간</option>
+        <option value="공간">공간</option>
+        <option value="원인">원인</option>
+        <option value="결과">결과</option>
+        <option value="비교">비교</option>
+        <option value="대조">대조</option>
+        <option value="부분">부분</option>
+        <option value="전체">전체</option>
+      </select>
+      <label class="visually-hidden" for="level-filter">난이도</label>
+      <select id="level-filter" aria-label="난이도">
+        <option value="">모든 단계</option>
+        <option value="기초">기초</option>
+        <option value="심화">심화</option>
+        <option value="고난도">고난도</option>
+      </select>
+      <label class="visually-hidden" for="lecture-search">강의 검색</label>
+      <input id="lecture-search" type="search" placeholder="제재·시험명·핵심어 검색" aria-label="강의 검색" autocomplete="off">
+      <span class="filter-count" id="lecture-count" role="status" aria-live="polite">58강</span>
+    </div>
+  </div>
+
+  <section class="list" aria-label="58강 목록">
+    <div class="wrap">
+      <div class="lecture-list" id="lecture-list">
+      <article class="lecture" data-g="시간" data-d="기초">
+        <div class="lecture-meta">
+          <span class="lec-no">01강</span>
+          <span class="chip chip-frame">시간</span>
+          <span class="chip lv-basic">기초</span>
+          <span class="lec-also">함께 볼 틀 부분</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=8H-V0n-uXCI" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>인터넷 검색 엔진｜검색어를 입력하기 전에 끝나는 일 (9월 모평)</a></h3>
+        <p class="lecture-goal">수집과 색인은 검색 요청보다 앞선다. 검색어를 입력할 때마다 웹 전체를 새로 수집한다는 설명을 고쳐 보자.</p>
+      </article>
+      <article class="lecture" data-g="시간" data-d="기초">
+        <div class="lecture-meta">
+          <span class="lec-no">02강</span>
+          <span class="chip chip-frame">시간</span>
+          <span class="chip lv-basic">기초</span>
+          <span class="lec-also">함께 볼 틀 결과</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=CSk-aZQzFtM" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>계약과 이행｜약속한 때와 약속을 지킨 때 (수능)</a></h3>
+        <p class="lecture-goal">계약 성립과 의무 이행을 나누면 권리와 의무가 언제 생기는지 확인할 수 있다.</p>
+      </article>
+      <article class="lecture" data-g="공간" data-d="기초">
+        <div class="lecture-meta">
+          <span class="lec-no">03강</span>
+          <span class="chip chip-frame">공간</span>
+          <span class="chip lv-basic">기초</span>
+          <span class="lec-also">함께 볼 틀 대조</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=QJHpNhyZvU8" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>메타버스｜현실 위에 겹친 공간과 가상 공간 (9월 모평)</a></h3>
+        <p class="lecture-goal">사용자가 보는 현실 배경과 가상 대상이 어디에 놓이는지 나누어 그린다.</p>
+      </article>
+      <article class="lecture" data-g="공간" data-d="기초">
+        <div class="lecture-meta">
+          <span class="lec-no">04강</span>
+          <span class="chip chip-frame">공간</span>
+          <span class="chip lv-basic">기초</span>
+          <span class="lec-also">함께 볼 틀 결과</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=E3Hxumz2AwY" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>비타민 K｜혈액은 어디에서 굳었을까? (6월 모평)</a></h3>
+        <p class="lecture-goal">손상 부위와 혈관 안을 나누고 혈병과 혈전의 위치를 바꾼 선지를 고친다.</p>
+      </article>
+      <article class="lecture" data-g="원인" data-d="기초">
+        <div class="lecture-meta">
+          <span class="lec-no">05강</span>
+          <span class="chip chip-frame">원인</span>
+          <span class="chip lv-basic">기초</span>
+          <span class="lec-also">함께 볼 틀 부분</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=sgsAe45C75c" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>항미생물 화학제｜무엇을 막아 세균의 증식을 억제할까? (9월 모평)</a></h3>
+        <p class="lecture-goal">작용 대상과 억제된 기능을 연결한다. 서로 다른 약제의 표적을 바꿔 쓴 선지를 가린다.</p>
+      </article>
+      <article class="lecture" data-g="원인" data-d="기초">
+        <div class="lecture-meta">
+          <span class="lec-no">06강</span>
+          <span class="chip chip-frame">원인</span>
+          <span class="chip lv-basic">기초</span>
+          <span class="lec-also">함께 볼 틀 대조</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=Gp3UjmUurJQ" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>항암제｜암세포를 겨냥하는 단서는 무엇일까? (9월 모평)</a></h3>
+        <p class="lecture-goal">표적을 선택하는 근거를 찾고 선택성이 정상 세포에 대한 영향의 완전한 부재를 뜻하는지 따진다.</p>
+      </article>
+      <article class="lecture" data-g="결과" data-d="기초">
+        <div class="lecture-meta">
+          <span class="lec-no">07강</span>
+          <span class="chip chip-frame">결과</span>
+          <span class="chip lv-basic">기초</span>
+          <span class="lec-also">함께 볼 틀 대조</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=ZfDGzJoE38w" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>과거제｜인재를 뽑는 방식이 사회를 어떻게 바꿨나? (6월 모평)</a></h3>
+        <p class="lecture-goal">선발 제도의 도입 목적과 실제 영향을 두 칸에 적고 예상 밖의 결과를 찾는다.</p>
+      </article>
+      <article class="lecture" data-g="결과" data-d="기초">
+        <div class="lecture-meta">
+          <span class="lec-no">08강</span>
+          <span class="chip chip-frame">결과</span>
+          <span class="chip lv-basic">기초</span>
+          <span class="lec-also">함께 볼 틀 원인</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=ABFTzym9t9U" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>에피쿠로스 사상｜죽음에 대한 생각이 바뀌면 무엇이 달라질까? (6월 모평)</a></h3>
+        <p class="lecture-goal">사후 감각에 관한 설명에서 두려움에 관한 결론까지 따라간다. 논증의 결론과 심리적 효과를 구분한다.</p>
+      </article>
+      <article class="lecture" data-g="비교" data-d="기초">
+        <div class="lecture-meta">
+          <span class="lec-no">09강</span>
+          <span class="chip chip-frame">비교</span>
+          <span class="chip lv-basic">기초</span>
+          <span class="lec-also">함께 볼 틀 대조</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=G7ChuQbrScI" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>세종과 육가｜두 사람이 역사에서 함께 찾은 것은? (6월 모평)</a></h3>
+        <p class="lecture-goal">과거 사례를 현실 정치에 활용하는 공통점을 각 인물의 근거 문장으로 확인한다.</p>
+      </article>
+      <article class="lecture" data-g="비교" data-d="기초">
+        <div class="lecture-meta">
+          <span class="lec-no">10강</span>
+          <span class="chip chip-frame">비교</span>
+          <span class="chip lv-basic">기초</span>
+          <span class="lec-also">함께 볼 틀 전체</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=_LHLtGolcxU" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>영화와 역사｜영화와 역사 서술은 과거를 어떻게 재구성할까? (9월 모평)</a></h3>
+        <p class="lecture-goal">과거의 사건을 선택하고 배열하는 공통 작업을 찾고 두 매체의 차이도 한 가지 남긴다.</p>
+      </article>
+      <article class="lecture" data-g="대조" data-d="기초">
+        <div class="lecture-meta">
+          <span class="lec-no">11강</span>
+          <span class="chip chip-frame">대조</span>
+          <span class="chip lv-basic">기초</span>
+          <span class="lec-also">함께 볼 틀 부분</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=90eoQwaMw9k" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>점유와 소유｜물건을 가진 사람이 곧 주인일까? (9월 모평)</a></h3>
+        <p class="lecture-goal">빌린 물건을 예로 들어 사실상 지배하는 사람과 소유권자를 나눈다.</p>
+      </article>
+      <article class="lecture" data-g="대조" data-d="기초">
+        <div class="lecture-meta">
+          <span class="lec-no">12강</span>
+          <span class="chip chip-frame">대조</span>
+          <span class="chip lv-basic">기초</span>
+          <span class="lec-also">함께 볼 틀 비교</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=sEMt20WzloU" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>생산학파와 소비학파｜생산과 소비 중 어디에 주목할까? (9월 모평)</a></h3>
+        <p class="lecture-goal">같은 문화 현상을 설명할 때 생산자와 수용자 중 누구의 역할을 앞세우는지 표시한다.</p>
+      </article>
+      <article class="lecture" data-g="부분" data-d="기초">
+        <div class="lecture-meta">
+          <span class="lec-no">13강</span>
+          <span class="chip chip-frame">부분</span>
+          <span class="chip lv-basic">기초</span>
+          <span class="lec-also">함께 볼 틀 전체</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=T4yV5mF8d4k" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>미토콘드리아｜세포 안에서 에너지 생산을 맡는 곳 (6월 모평)</a></h3>
+        <p class="lecture-goal">진핵세포 안에서 미토콘드리아의 위치와 기능을 확인한다. 세포 전체의 기능을 한 소기관에 몰아준 선지를 찾는다.</p>
+      </article>
+      <article class="lecture" data-g="부분" data-d="기초">
+        <div class="lecture-meta">
+          <span class="lec-no">14강</span>
+          <span class="chip chip-frame">부분</span>
+          <span class="chip lv-basic">기초</span>
+          <span class="lec-also">함께 볼 틀 비교</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=kdxzjsXahwA" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>조선의 유서｜수많은 지식을 항목별로 묶는 기준 (수능)</a></h3>
+        <p class="lecture-goal">유서에 실린 개별 항목과 그 항목이 속한 분류를 짝지어 분류 원칙을 확인한다.</p>
+      </article>
+      <article class="lecture" data-g="전체" data-d="기초">
+        <div class="lecture-meta">
+          <span class="lec-no">15강</span>
+          <span class="chip chip-frame">전체</span>
+          <span class="chip lv-basic">기초</span>
+          <span class="lec-also">함께 볼 틀 부분</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=a-da4FV8TcA" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>사단법인｜회원과 법인 중 누가 권리를 가질까? (9월 모평)</a></h3>
+        <p class="lecture-goal">구성원과 법인을 따로 표시하고 단체의 권리와 의무가 누구에게 귀속되는지 확인한다.</p>
+      </article>
+      <article class="lecture" data-g="전체" data-d="기초">
+        <div class="lecture-meta">
+          <span class="lec-no">16강</span>
+          <span class="chip chip-frame">전체</span>
+          <span class="chip lv-basic">기초</span>
+          <span class="lec-also">함께 볼 틀 비교</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=M1HMWqy5QGI" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>율곡의 수양론과 경세론｜자신을 닦는 일과 나라를 다스리는 일을 잇는 원리 (6월 모평)</a></h3>
+        <p class="lecture-goal">수양과 경세에 공통으로 적용되는 원리를 찾고 두 논의를 한 문장으로 묶는다.</p>
+      </article>
+      <article class="lecture" data-g="시간" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">17강</span>
+          <span class="chip chip-frame">시간</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 결과</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=E1csYvl-gXM" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>PCR｜반복되는 세 단계와 늘어나는 양 (6월 모평)</a></h3>
+        <p class="lecture-goal">변성·결합·신장을 한 주기로 묶고, 단계 수와 반복 횟수를 혼동한 선지를 찾는다.</p>
+      </article>
+      <article class="lecture" data-g="시간" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">18강</span>
+          <span class="chip chip-frame">시간</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 대조</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=0r5FYWfLcJ8" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>예약의 법적 성격｜예약이 성립하면 본계약도 성립할까? (수능)</a></h3>
+        <p class="lecture-goal">예약과 본계약 사이에 필요한 행위를 유형별로 찾아 사건 순서와 법적 효과를 연결한다.</p>
+      </article>
+      <article class="lecture" data-g="공간" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">19강</span>
+          <span class="chip chip-frame">공간</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 원인</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=x0DKZGKtgZ0" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>돌림힘｜힘이 같아도 회전 효과가 달라지는 자리 (수능)</a></h3>
+        <p class="lecture-goal">회전축과 힘의 작용선을 표시한다. 단순 거리와 수직 거리를 구별한다.</p>
+      </article>
+      <article class="lecture" data-g="공간" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">20강</span>
+          <span class="chip chip-frame">공간</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 시간</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=73uJwPmAkCw" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>모델링과 렌더링｜입체가 화면에 나타나기까지 (수능)</a></h3>
+        <p class="lecture-goal">물체를 구성하는 점의 위치와 관찰 시점에 따라 화면에 보이는 부분을 구별한다.</p>
+      </article>
+      <article class="lecture" data-g="공간" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">21강</span>
+          <span class="chip chip-frame">공간</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 대조</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=qQ5Ny-P8wCA" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>디지털세｜기업과 이용자가 서로 다른 나라에 있다면? (6월 모평)</a></h3>
+        <p class="lecture-goal">기업 소재지와 이용자가 있는 국가를 분리하고, 각각에 적용되는 과세 기준을 찾는다.</p>
+      </article>
+      <article class="lecture" data-g="원인" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">22강</span>
+          <span class="chip chip-frame">원인</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 결과</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=BX4s_CrYPaI" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>CDS 프리미엄｜위험의 가격을 움직이는 조건 (9월 모평)</a></h3>
+        <p class="lecture-goal">다른 요인을 고정하고 한 요인의 효과를 확인한다. 가격에서 원인을 하나로 단정할 수 있는지 묻는다.</p>
+      </article>
+      <article class="lecture" data-g="원인" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">23강</span>
+          <span class="chip chip-frame">원인</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 시간</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=lMlLw8bUjG0" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>과정 이론｜앞서 일어난 일이 곧 원인일까? (6월 모평)</a></h3>
+        <p class="lecture-goal">표지가 생기는 사건과 표지를 전달하는 과정을 구별한다. 단순 선행만으로 인과가 성립하는지 검토한다.</p>
+      </article>
+      <article class="lecture" data-g="결과" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">24강</span>
+          <span class="chip chip-frame">결과</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 비교</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=T-ar5WC7LK8" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>광고의 효과｜광고가 늘면 가격은 꼭 오를까? (9월 모평)</a></h3>
+        <p class="lecture-goal">광고비와 소비자의 정보가 각각 어떤 경로로 가격에 영향을 미칠지 구별한다.</p>
+      </article>
+      <article class="lecture" data-g="결과" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">25강</span>
+          <span class="chip chip-frame">결과</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 원인</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=obaZ8km6GHI" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>범죄와 형벌｜형벌을 무겁게 하면 범죄가 더 줄어들까? (6월 모평)</a></h3>
+        <p class="lecture-goal">처벌의 강도와 확실성을 따로 바꾸어 보고 각 조건에서 기대한 예방 효과를 찾는다.</p>
+      </article>
+      <article class="lecture" data-g="결과" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">26강</span>
+          <span class="chip chip-frame">결과</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 대조</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=ZOocrKOHAy8" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>자유 낙하 운동｜두 물체를 묶으면 어떤 예측이 충돌할까? (수능)</a></h3>
+        <p class="lecture-goal">한 가정에서 서로 양립하기 어려운 예측이 나오는 과정을 따라가고 버려야 할 가정을 찾는다.</p>
+      </article>
+      <article class="lecture" data-g="비교" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">27강</span>
+          <span class="chip chip-frame">비교</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 대조</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=lWOwsqIUge4" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>예술의 본질과 예술 비평｜서로 다른 예술 이론이 함께 던진 질문 (9월 모평)</a></h3>
+        <p class="lecture-goal">여러 이론이 예술의 성립 조건을 묻는다는 점을 찾고 답까지 같다고 해석한 선지를 고친다.</p>
+      </article>
+      <article class="lecture" data-g="비교" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">28강</span>
+          <span class="chip chip-frame">비교</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 부분</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=wFj120NW5fM" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>최한기의 인체관｜인체를 기계에 빗댄 두 설명은 어디까지 같을까? (6월 모평)</a></h3>
+        <p class="lecture-goal">기계에 대응하는 신체 기능을 찾은 뒤 작동의 근원을 설명하는 대목에서 비유의 한계를 짚는다.</p>
+      </article>
+      <article class="lecture" data-g="비교" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">29강</span>
+          <span class="chip chip-frame">비교</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 전체</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=zuHL0p2b--0" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>시민 사회론｜두 사상가에게 같은 질문을 던져 읽는 법 (수능)</a></h3>
+        <p class="lecture-goal">개인과 공동체의 관계를 공통 질문으로 세우고 각 설명에서 답을 찾아 나란히 쓴다.</p>
+      </article>
+      <article class="lecture" data-g="대조" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">30강</span>
+          <span class="chip chip-frame">대조</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 결과</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=yYxemR1QTN4" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>국가의 계약 개입｜계약의 자유는 어디에서 제한될까? (6월 모평)</a></h3>
+        <p class="lecture-goal">당사자의 합의가 그대로 인정되는 경우와 제한되는 경우를 나누고 효력을 비교한다.</p>
+      </article>
+      <article class="lecture" data-g="대조" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">31강</span>
+          <span class="chip chip-frame">대조</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 비교</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=jpmhxA8lKFM" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>아도르노의 미학｜예술과 문화 산업을 가르는 기준 (9월 모평)</a></h3>
+        <p class="lecture-goal">작품의 개별성과 표준화에 주목해 두 설명을 나눈 뒤 평가의 근거가 바뀐 선지를 찾는다.</p>
+      </article>
+      <article class="lecture" data-g="부분" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">32강</span>
+          <span class="chip chip-frame">부분</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 시간</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=FVl1gVmflsg" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>LP｜레코드의 홈과 바늘은 각각 무슨 일을 할까? (9월 모평)</a></h3>
+        <p class="lecture-goal">소리의 기록과 재생 과정에서 각 부품이 담당하는 일을 적고 순서대로 연결한다.</p>
+      </article>
+      <article class="lecture" data-g="부분" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">33강</span>
+          <span class="chip chip-frame">부분</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 대조</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=ejvc2cY4Isw" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>해시 함수｜원래 정보와 요약값의 역할 구별하기 (9월 모평)</a></h3>
+        <p class="lecture-goal">정보를 확인하는 절차에서 입력과 출력이 각각 쓰이는 자리를 찾는다.</p>
+      </article>
+      <article class="lecture" data-g="부분" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">34강</span>
+          <span class="chip chip-frame">부분</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 전체</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=zAH4KEU2ghY" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>유류분｜누구의 몫을 어떤 재산에서 계산할까? (9월 모평)</a></h3>
+        <p class="lecture-goal">계산의 기준이 되는 재산과 개인의 비율을 구분한다. 기준액이 달라지면 어느 값이 바뀌는지 살핀다.</p>
+      </article>
+      <article class="lecture" data-g="전체" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">35강</span>
+          <span class="chip chip-frame">전체</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 부분</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=cGv92Vu5UY8" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>비트겐슈타인의 그림 이론｜낱말을 모으면 곧바로 세계의 그림이 될까? (수능)</a></h3>
+        <p class="lecture-goal">요소 하나하나의 대응에 더해 요소들의 배열이 사태와 어떻게 대응하는지 설명한다.</p>
+      </article>
+      <article class="lecture" data-g="전체" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">36강</span>
+          <span class="chip chip-frame">전체</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 부분</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=isP2yMwiugw" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>BIS 비율｜자기자본이 늘어도 비율이 낮아지는 경우 (수능)</a></h3>
+        <p class="lecture-goal">분자와 분모의 증가율을 비교한다. 한 항목의 변화만으로 비율의 방향을 정한 선지를 고친다.</p>
+      </article>
+      <article class="lecture" data-g="전체" data-d="심화">
+        <div class="lecture-meta">
+          <span class="lec-no">37강</span>
+          <span class="chip chip-frame">전체</span>
+          <span class="chip lv-inter">심화</span>
+          <span class="lec-also">함께 볼 틀 결과</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=7QxpyduSF4Q" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>금융감독 정책｜은행마다 건전하면 금융 시스템도 안전할까? (6월 모평)</a></h3>
+        <p class="lecture-goal">개별 은행의 선택이 동시에 일어났을 때 금융 시스템에 미치는 영향을 찾아 구성의 오류를 판정한다.</p>
+      </article>
+      <article class="lecture" data-g="시간" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">38강</span>
+          <span class="chip chip-frame">시간</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 비교</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=y8Hl5vNgwNQ" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>베이즈주의｜새 증거가 들어오면 믿음은 반드시 커질까? (수능)</a></h3>
+        <p class="lecture-goal">증거를 얻기 전후의 믿음의 정도를 비교한다. 갱신이 곧 증가라는 단정을 검토한다.</p>
+      </article>
+      <article class="lecture" data-g="시간" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">39강</span>
+          <span class="chip chip-frame">시간</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 결과</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=FvW2uuektuk" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>오버슈팅｜단기 환율과 장기 균형을 바꿔 읽지 않는 법 (수능)</a></h3>
+        <p class="lecture-goal">변화 직전·직후·조정 이후의 기준값을 구별한다. 장기 균형으로 접근하는 것과 원래 값으로 복귀하는 것을 구별한다.</p>
+      </article>
+      <article class="lecture" data-g="공간" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">40강</span>
+          <span class="chip chip-frame">공간</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 비교</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=d8hYocKMQe4" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>스마트폰 위치 측정｜기준점이 달라지면 내 위치도 달라질까? (9월 모평)</a></h3>
+        <p class="lecture-goal">실제 위치와 측정된 위치를 구별하고 기준점과 측정 오차가 각각 무엇을 바꾸는지 설명한다.</p>
+      </article>
+      <article class="lecture" data-g="공간" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">41강</span>
+          <span class="chip chip-frame">공간</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 전체</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=eSaz2721L-Y" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>차량 주위 영상｜카메라가 본 장면을 위에서 본 모습으로 (수능)</a></h3>
+        <p class="lecture-goal">실제 공간·촬영 영상·변환 영상을 구분한다. 화면에서 거리가 달라져도 실제 물체가 이동한 것은 아니다.</p>
+      </article>
+      <article class="lecture" data-g="원인" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">42강</span>
+          <span class="chip chip-frame">원인</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 결과</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=kZRDDGNNt_w" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>과학적 지식의 검증 방법｜예측이 맞으면 가설도 참일까? (수능)</a></h3>
+        <p class="lecture-goal">다른 가설에서도 같은 관찰이 나올 수 있는지 살핀다. 결과에서 원인을 확정하는 오류를 찾는다.</p>
+      </article>
+      <article class="lecture" data-g="원인" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">43강</span>
+          <span class="chip chip-frame">원인</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 비교</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=mro01BUio4I" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>이중차분법｜정책 시행 뒤의 변화가 모두 정책 효과일까? (6월 모평)</a></h3>
+        <p class="lecture-goal">두 집단의 전후 변화량을 비교하고, 정책이 없었다면 두 집단의 추세가 어떠했을지 전제를 복원한다.</p>
+      </article>
+      <article class="lecture" data-g="원인" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">44강</span>
+          <span class="chip chip-frame">원인</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 대조</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=YoR_jaQ2aec" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>반자유의지 논증｜두 갈래 논증의 어느 전제를 반박했나? (9월 모평)</a></h3>
+        <p class="lecture-goal">결정론의 참과 거짓 각각에서 결론을 지지하는 근거를 분리한다. 한 갈래의 반박이 무엇까지 보이는지 판단한다.</p>
+      </article>
+      <article class="lecture" data-g="결과" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">45강</span>
+          <span class="chip chip-frame">결과</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 전체</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=rILt4hgdd7k" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>엔트로피｜일부분의 감소로 전체의 변화를 판단할 수 있을까? (9월 모평)</a></h3>
+        <p class="lecture-goal">계의 경계를 표시하고 주변의 변화까지 포함해 증가와 감소를 판정한다.</p>
+      </article>
+      <article class="lecture" data-g="결과" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">46강</span>
+          <span class="chip chip-frame">결과</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 원인</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=IzQxj-iIzw4" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>트리핀 딜레마｜달러 공급을 늘려도 줄여도 문제가 생기는 이유 (수능)</a></h3>
+        <p class="lecture-goal">달러 공급이 부족할 때의 유동성 문제와 지나칠 때의 신뢰 문제를 조건별로 연결한다.</p>
+      </article>
+      <article class="lecture" data-g="비교" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">47강</span>
+          <span class="chip chip-frame">비교</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 원인</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=_QdgBdZ7yQY" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>유추와 동물 실험｜닮은 점이 많으면 결론도 강해질까? (6월 모평)</a></h3>
+        <p class="lecture-goal">결론에 직접 관련된 유사점과 무관한 유사점을 가려 추론의 강도를 판정한다.</p>
+      </article>
+      <article class="lecture" data-g="비교" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">48강</span>
+          <span class="chip chip-frame">비교</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 대조</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=RI2rlgMXCLo" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>노자의 도｜같은 ‘도’를 읽은 주석가들은 어디까지 동의할까? (수능)</a></h3>
+        <p class="lecture-goal">왕안석·오징·왕부지의 해석을 같은 질문으로 대조한다. 둘만의 공통점을 셋 모두에게 넓힌 선지를 고친다.</p>
+      </article>
+      <article class="lecture" data-g="비교" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">49강</span>
+          <span class="chip chip-frame">비교</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 대조</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=VADv9IdP0fI" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>칸트의 취미 판단｜아름답다는 판단은 무엇과 어떤 점에서 닮았나? (수능)</a></h3>
+        <p class="lecture-goal">주관적 감정과 보편적 동의라는 두 기준을 차례로 적용한다. 동의를 요구하는 것과 실제로 동의하는 것을 가른다.</p>
+      </article>
+      <article class="lecture" data-g="대조" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">50강</span>
+          <span class="chip chip-frame">대조</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 부분</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=RpnLSbd-eNk" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>도덕 문장｜같은 문장이 조건문 안에 들어가면? (6월 모평)</a></h3>
+        <p class="lecture-goal">단독으로 말할 때와 조건문의 일부로 쓸 때를 구별하고 같은 태도를 표현한다고 볼 근거를 따진다.</p>
+      </article>
+      <article class="lecture" data-g="대조" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">51강</span>
+          <span class="chip chip-frame">대조</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 결과</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=dNkGGB8D6SQ" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>법령의 불확정 개념｜판단의 여지와 선택의 여지는 어떻게 다를까? (수능)</a></h3>
+        <p class="lecture-goal">법적 요건을 해석하는 단계와 효과를 선택하는 단계를 나누고 재량을 과도하게 인정한 선지를 고친다.</p>
+      </article>
+      <article class="lecture" data-g="대조" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">52강</span>
+          <span class="chip chip-frame">대조</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 전체</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=oSGgWLr-n6s" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>가능세계｜‘가능하다’와 ‘반드시 그렇다’를 가르는 한 사례 (수능)</a></h3>
+        <p class="lecture-goal">어떤 세계에서 참인 경우와 모든 세계에서 참인 경우를 구분한다. 반례 하나로 어느 주장을 기각할 수 있는지 설명한다.</p>
+      </article>
+      <article class="lecture" data-g="부분" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">53강</span>
+          <span class="chip chip-frame">부분</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 결과</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=Fy4-VYaVSXQ" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>인공 신경망｜가중치 하나가 바뀌면 최종 출력도 바뀔까? (6월 모평)</a></h3>
+        <p class="lecture-goal">한 입력의 영향이 다음 단계로 전달되는 조건을 추적하고 중간값의 변화와 최종 판정을 구별한다.</p>
+      </article>
+      <article class="lecture" data-g="부분" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">54강</span>
+          <span class="chip chip-frame">부분</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 전체</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=hqELaB1DqNc" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>엔트로피 부호화｜한 기호의 길이와 평균 길이는 함께 줄어들까? (수능)</a></h3>
+        <p class="lecture-goal">기호별 길이에 출현 빈도를 반영한다. 한 기호가 짧아졌다는 사실로 전체 효율을 단정한 선지를 고친다.</p>
+      </article>
+      <article class="lecture" data-g="부분" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">55강</span>
+          <span class="chip chip-frame">부분</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 비교</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=mF95qLBiFmg" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>기초 대사량｜몸 전체와 체중당 대사량은 왜 다르게 변할까? (수능)</a></h3>
+        <p class="lecture-goal">단위 체중당 값의 분모를 확인한다. 몸 전체의 증가를 단위당 증가로 옮겨 적은 선지를 판정한다.</p>
+      </article>
+      <article class="lecture" data-g="전체" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">56강</span>
+          <span class="chip chip-frame">전체</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 대조</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=RfAxOILwxd4" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>헤겔의 미학｜예술의 자리는 철학 체계와 맞아떨어질까? (수능)</a></h3>
+        <p class="lecture-goal">체계가 요구하는 전개 순서를 복원하고 예술에 관한 개별 설명이 그 순서와 일치하는지 판단한다.</p>
+      </article>
+      <article class="lecture" data-g="전체" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">57강</span>
+          <span class="chip chip-frame">전체</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 원인</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=KjHtKxeIxfE" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>논리실증주의와 콰인｜예측이 틀리면 어떤 믿음을 고쳐야 할까? (수능)</a></h3>
+        <p class="lecture-goal">가설과 보조 전제를 묶어 예측의 근거를 복원한다. 반례가 특정 가설 하나만을 겨냥하는지 검토한다.</p>
+      </article>
+      <article class="lecture" data-g="전체" data-d="고난도">
+        <div class="lecture-meta">
+          <span class="lec-no">58강</span>
+          <span class="chip chip-frame">전체</span>
+          <span class="chip lv-hard">고난도</span>
+          <span class="lec-also">함께 볼 틀 결과</span>
+        </div>
+        <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=qxRYBu_caeE" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>이식편｜한 가지 거부 반응을 막으면 이식은 성공할까? (수능)</a></h3>
+        <p class="lecture-goal">이식 성공에 관여하는 조건을 모아 한 장애의 제거와 모든 조건의 충족을 구별한다.</p>
+      </article>
+      </div>
+      <p class="empty" id="empty-state" hidden>조건에 맞는 강의가 없습니다. 필터나 검색어를 바꿔 보세요.</p>
+    </div>
+  </section>
+
+  <section class="judge" aria-labelledby="judge-title">
+    <div class="wrap">
+      <h2 class="section-title" id="judge-title">고난도 선지 판정 연습</h2>
+      <ul class="judge-list">
+        <li class="judge-item"><span class="judge-type">양</span><span class="judge-text"><strong>기초 대사량</strong> — 총량이 늘었다는 근거로 단위당 값도 늘었다고 할 수 있는가? 분모를 표시한다.</span></li>
+        <li class="judge-item"><span class="judge-type">질</span><span class="judge-text"><strong>예약의 법적 성격</strong> — 예약이 성립한 시점에 본계약도 생겼다고 단정할 수 있는가? 권리가 생기거나 사라지는 시점을 표시한다.</span></li>
+        <li class="judge-item"><span class="judge-type">양태</span><span class="judge-text"><strong>가능세계</strong> — ‘그럴 수 있다’를 ‘반드시 그렇다’로 바꾸면 어떤 근거가 더 필요한가? 반례를 하나 가정한다.</span></li>
+        <li class="judge-item"><span class="judge-type">논리적 오류</span><span class="judge-text"><strong>이식편</strong> — 한 장애가 사라지면 성공이 보장되는가? 남은 조건을 적는다.</span></li>
+        <li class="judge-item"><span class="judge-type">종합</span><span class="judge-text"><strong>금융감독 정책</strong> — 각 은행의 위험이 줄면 시스템 전체의 위험도 반드시 사라진다는 선지를 검토한다. ‘각 은행 → 전체’의 범위 이동, ‘감소 → 소멸’의 변화, ‘반드시’의 근거를 따로 검토한다.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="excluded" aria-labelledby="excluded-title">
+    <div class="wrap">
+      <div class="excluded-card">
+        <h2 id="excluded-title">10분 미만 제외</h2>
+        <p>인적분할과 물적분할(3분 37초), 확률과 통계의 과학(2분 32초), 포스트모더니즘(1분 3초), 지구과학 빅토리아 폭포(34초)</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-block">
+      <h2 class="footer-heading">콘텐츠 제작 및 검수</h2>
+      <p class="disclaimer">채널의 영상 제목·부제·표시 길이와 일부 설명 및 자막을 바탕으로 편성했습니다. 각 제목은 개편 제안이며 질문과 과제는 새로 만들었습니다. 난이도는 이 훈련에 필요한 사고 수준의 추정치입니다. 전편의 음성이나 개별 문항의 정답률을 검증하지 않았습니다. 시험명은 채널 표기를 따랐습니다.</p>
+      <p class="footer-note"><a href="https://www.youtube.com/@SQ3R/videos" target="_blank" rel="noopener noreferrer">채널 영상 목록</a></p>
+    </div>
+    <div class="footer-block">
+      <h2 class="footer-heading">지식재산권 안내</h2>
+      <p class="footer-ip">• 상표 출원 <span class="ip-no">제40-2026-0273883호</span> · 특허 출원 <span class="ip-no">제10-2026-0260876호</span>, <span class="ip-no">제10-2026-0260890호</span></p>
+      <p class="disclaimer">결맵이 직접 제작한 해설, 문항 및 독해 지도 등은 관련 법령에 따라 보호됩니다. 법령상 허용되는 경우를 제외하고 무단 복제·배포 및 상업적 이용을 금지합니다. 자동 수집(크롤링)에 관한 제한은 이용약관에 따릅니다.</p>
+    </div>
+    <p class="footer-copyright">© 2026 결맵. All rights reserved.</p>
+    <nav class="footer-links" aria-label="바로가기">
+      <a href="index.html">← 결맵 홈으로</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var frame = document.getElementById("frame-filter");
+    var level = document.getElementById("level-filter");
+    var query = document.getElementById("lecture-search");
+    var count = document.getElementById("lecture-count");
+    var empty = document.getElementById("empty-state");
+    var cards = Array.prototype.slice.call(document.querySelectorAll("article.lecture"));
+    function applyFilter() {
+      var f = frame.value;
+      var l = level.value;
+      var q = query.value.trim().toLowerCase();
+      var shown = 0;
+      cards.forEach(function (card) {
+        var visible = !((f && card.dataset.g !== f) || (l && card.dataset.d !== l) || (q && card.textContent.toLowerCase().indexOf(q) === -1));
+        card.hidden = !visible;
+        if (visible) shown += 1;
+      });
+      count.textContent = shown + "강";
+      empty.hidden = shown !== 0;
+    }
+    frame.addEventListener("change", applyFilter);
+    level.addEventListener("change", applyFilter);
+    query.addEventListener("input", applyFilter);
+    applyFilter();
+  })();
+</script>
+</body>
+</html>

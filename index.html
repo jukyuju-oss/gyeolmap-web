@@ -284,8 +284,10 @@
   #member-reading-text { white-space: pre-wrap; }
   .yt-bottom-card {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
+    gap: .85rem;
     margin-top: 1.6rem;
     padding: clamp(1.25rem, 3vw, 2rem);
     border: 3px solid #0d9488;
@@ -309,8 +311,24 @@
   }
   .yt-bottom-btn:hover { background: #b91c1c; }
   .yt-bottom-btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .yt-roadmap-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .8rem 1.5rem;
+    border: 2px solid #6EE7B7;
+    border-radius: .65rem;
+    background: var(--mint);
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 1.25rem;
+    text-decoration: none;
+  }
+  .yt-roadmap-btn:hover { background: var(--teal); }
+  .yt-roadmap-btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
   @media (max-width: 46rem) {
-    .yt-bottom-btn { width: 100%; max-width: 26rem; }
+    .yt-bottom-btn, .yt-roadmap-btn { width: 100%; max-width: 26rem; }
   }
   .schema-choice { display: grid; align-content: center; justify-items: center; gap: .15rem; }
   .frame-symbol { display: inline-block; color: #1D4ED8; font-weight: 800; line-height: 1; vertical-align: -.05em; }
@@ -435,6 +453,7 @@
     .hero .hero-actions .button { padding-block: .88rem; padding-inline: .55rem; font-size: clamp(1.08rem, .52rem + 3.1vw, 1.45rem); }
     .kakao-button { padding: .6rem 1.1rem; font-size: 1.05rem; }
     .yt-bottom-btn { padding: .7rem 1.2rem; font-size: 1.1rem; }
+    .yt-roadmap-btn { padding: .7rem 1.2rem; font-size: 1.1rem; }
     .schema-dialog.policy-dialog { max-height: calc(100dvh - 1.25rem); padding: 1rem 1.1875rem; }
     .policy-dialog h2 { font-size: 1.35rem; margin-bottom: .5625rem; }
     .policy-list { font-size: .975rem; line-height: 1.34; }
@@ -602,6 +621,7 @@
 
       <div class="yt-bottom-card">
         <a class="yt-bottom-btn" href="https://www.youtube.com/@SQ3R" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> 수능 독서 3점 문항 핵심 강의 보기</a>
+        <a class="yt-roadmap-btn" href="lectures.html"><span aria-hidden="true">📚</span> 비문학 독서 훈련 58강 로드맵</a>
       </div>
     </div>
   </section>
