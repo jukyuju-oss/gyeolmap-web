@@ -401,9 +401,11 @@
     .hero .subtitle { margin-top: .7rem; font-size: clamp(1.3rem, 5.1vw, 1.55rem); line-height: 1.45; }
     .hero .intro-points { margin-top: .7rem; gap: .4rem; font-size: 1.22rem; line-height: 1.55; }
     .member-panel p, .membership aside p, .schema-dialog p { font-size: 1.15rem; }
-    .frame-guide-wrap { --frame-guide-h: 2.97rem; }
+    .frame-guide-wrap { --frame-guide-h: 2.97rem; display: flex; align-items: flex-start; gap: .85rem; }
+    .frame-guide { flex: 0 1 auto; min-width: 0; }
     .frame-guide-label { font-size: 1.2rem; padding: .58rem .85rem; }
-    .frame-guide-hint { font-size: 1.1rem; }
+    .frame-guide-hint { position: static; transform: none; flex: 0 0 auto; margin-inline: auto; display: flex; align-items: center; justify-content: center; height: var(--frame-guide-h); font-size: 1.1rem; }
+    .frame-guide[open] ~ .frame-guide-hint { display: none; }
     .schema-choice { min-height: 3.15rem; padding: .55rem .35rem; font-size: 1.2rem; }
     .hero .hero-actions { margin-top: .95rem; }
     .hero .hero-actions .button { padding-block: .88rem; padding-inline: .55rem; font-size: clamp(1.08rem, .52rem + 3.1vw, 1.45rem); }
@@ -438,9 +440,9 @@
         <h1 id="main-title"><span class="hero-title-accent">결맵</span>을 따라가면 수능 비문학의 길이 보입니다.</h1>
         <p class="subtitle">6월 · 9월 모의평가 · 수능 비문학 문항을 읽는 8가지 사고 지도, 결맵</p>
         <ul class="intro-points">
-          <li><strong>8가지 틀로 구조 독해</strong> · 지문의 흐름을 한 장의 지도로 정리합니다.</li>
-          <li><strong>추가 8문항 실전 훈련</strong> · 기출에 8문항을 더해 응용력을 키웁니다.</li>
-          <li><strong>하루 한 세트 무료 학습</strong> · 공부한 세트를 일주일 동안 다시 볼 수 있습니다.</li>
+          <li><strong>8가지 틀로 구조 독해</strong></li>
+          <li><strong>추가 8문항 실전 훈련</strong></li>
+          <li><strong>하루 한 세트 무료 학습</strong></li>
         </ul>
         <div class="hero-actions"><button class="button trial-open" type="button" aria-controls="trial-form">기출 문항 보기</button><button class="button hero-sample" id="hero-sample" type="button" aria-controls="sample-pane" aria-expanded="false">샘플 보기</button></div>
       </div>
