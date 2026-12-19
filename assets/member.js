@@ -127,7 +127,7 @@ searchForm.addEventListener("submit", async (event) => {
     if (error) throw error;
     if (library.hidden) return;
     if (data.status !== "ok") {
-      searchStatus.textContent = unavailableMessage(data, "해당 지문의 해설을 찾지 못했습니다. 첫 문장을 확인해 주세요.");
+      searchStatus.textContent = unavailableMessage(data, "일치하는 기출 지문을 찾지 못했습니다. 첫 문장과 지원 학년도(2020~2027학년도)를 확인해 주세요.");
       return;
     }
     searchStatus.textContent = reviewNotice(data);
