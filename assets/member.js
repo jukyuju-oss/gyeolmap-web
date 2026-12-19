@@ -23,7 +23,7 @@ document.querySelectorAll("[data-legal-dialog]").forEach((button) => {
   });
 });
 configureAnalytics();
-byId("hero-sample").addEventListener("click", () => track("sample_open"));
+byId("hero-trial")?.addEventListener("click", () => track("sample_open"));
 
 // 다시 보기 기간은 DB가 정한다(열람한 다음 주 같은 요일 23:59, 한국 시간). 여기서는 표시만 한다.
 const reviewRule = "본 지문은 열람한 다음 주 같은 요일 밤 11시 59분까지 다시 볼 수 있습니다.";
@@ -110,7 +110,7 @@ searchForm.addEventListener("submit", async (event) => {
     return;
   }
   if (!memberLoginAvailable) {
-    searchStatus.textContent = "기출 해설 검색은 연결 준비 중입니다. 아래 샘플은 바로 볼 수 있습니다.";
+    searchStatus.textContent = "기출 해설 서비스 준비 중입니다. 무료 체험하기를 누르면 샘플을 바로 볼 수 있습니다.";
     return;
   }
   if (!client || library.hidden) {
