@@ -211,8 +211,11 @@
     margin-top: clamp(.6rem, 1.4vw, 1rem);
   }
   .trial.section { padding-block: clamp(1.2rem, 2.8vw, 2rem); }
-  .hero-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: .6rem 1rem; margin-top: 1.45rem; }
+  .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 0; width: 100%; margin-top: 1.45rem; }
   .hero-actions .button {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -225,12 +228,15 @@
     white-space: nowrap;
   }
   .hero-actions .trial-open {
-    flex: 1 1 18rem;
-    max-width: 26rem;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
   }
   .hero-actions .hero-sample {
-    flex: 0 0 auto;
-    margin-left: auto;
+    margin-left: 0;
+    border-left-width: 0;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    box-shadow: 0 9px 22px rgba(20, 33, 61, .34), 0 4px 0 #0b7c71;
   }
   .trial-open {
     box-shadow: 0 9px 22px rgba(20, 33, 61, .34), 0 4px 0 #b45309;
@@ -399,10 +405,8 @@
     .frame-guide-label { font-size: 1.2rem; padding: .58rem .85rem; }
     .frame-guide-hint { font-size: 1.1rem; }
     .schema-choice { min-height: 3.15rem; padding: .55rem .35rem; font-size: 1.2rem; }
-    .hero .hero-actions { margin-top: .95rem; gap: .5rem; }
+    .hero .hero-actions { margin-top: .95rem; }
     .hero .hero-actions .button { padding-block: .88rem; padding-inline: .55rem; font-size: clamp(1.08rem, .52rem + 3.1vw, 1.45rem); }
-    .hero .hero-actions .trial-open { flex: 1 1 auto; max-width: none; }
-    .hero .hero-actions .hero-sample { flex: 0 0 auto; }
     .kakao-button { padding: .6rem 1.1rem; font-size: 1.05rem; }
     .yt-bottom-btn { padding: .7rem 1.2rem; font-size: 1.1rem; }
     .schema-dialog.policy-dialog { max-height: calc(100dvh - 1.25rem); padding: 1rem 1.1875rem; }
@@ -420,7 +424,7 @@
     .frame-guide-wrap { --frame-guide-h: 2.81rem; }
     .frame-guide-label { font-size: 1.2rem; padding: .5rem .35rem; }
     .schema-choice { min-height: 2.9rem; padding: .48rem .3rem; font-size: 1.2rem; }
-    .hero .hero-actions .button { padding-inline: .45rem; }
+    .hero .hero-actions .button { padding-inline: .25rem; }
   }
 </style>
 </head>
