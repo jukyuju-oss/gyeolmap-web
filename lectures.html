@@ -60,6 +60,7 @@
   .lv-basic { background: #D1FAE5; border-color: #0d9488; color: #065f46; }
   .lv-inter { background: #DBEAFE; border-color: #2563EB; color: #1E3A8A; }
   .lv-hard { background: #FEF3C7; border-color: #D97706; color: #92400E; }
+  .chip-area { background: #fff; border-color: var(--teal-deep); color: var(--teal-deep); }
 
   /* level guide */
   .levels { padding-block: clamp(1.15rem, 2.6vw, 1.9rem) .3rem; }
@@ -80,6 +81,18 @@
   .order-table td { background: #fff; }
   .frame-sym { margin-left: .2em; color: #1D4ED8; font-weight: 800; }
 
+  /* area routes */
+  .areas { padding-block: clamp(1.1rem, 2.6vw, 2rem) .5rem; }
+  .area-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); gap: .65rem; margin-top: .65rem; }
+  .area-card { min-width: 0; background: #fff; border: 2px solid var(--teal); border-radius: .75rem; padding: .7rem .9rem .8rem; }
+  .area-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: clamp(1.05rem, 1rem + .3vw, 1.18rem); letter-spacing: -.01em; }
+  .area-count { flex: 0 0 auto; padding: .05rem .55rem; border-radius: 999px; background: var(--navy); color: #fff; font-size: .88rem; font-weight: 800; line-height: 1.5; white-space: nowrap; }
+  .area-route { margin-top: .4rem; font-size: clamp(.96rem, .93rem + .15vw, 1.04rem); line-height: 1.75; color: var(--ink); }
+  .area-route a { color: var(--navy); font-weight: 800; text-decoration: none; }
+  .area-route a:hover { color: var(--teal-deep); text-decoration: underline; text-underline-offset: .16em; }
+  .area-route a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; border-radius: .2rem; }
+  .area-arrow { margin-inline: .12rem; color: var(--teal-deep); font-weight: 800; }
+
   /* filter bar */
   .filter-bar { position: sticky; top: 0; z-index: 20; background: rgba(227, 246, 243, .97); border-top: 2px solid var(--teal); border-bottom: 2px solid var(--teal); box-shadow: 0 4px 14px rgba(20, 33, 61, .08); }
   .filter-inner { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .6rem; padding-block: .6rem; }
@@ -89,6 +102,8 @@
   .filter-inner input::placeholder { color: #57677a; opacity: 1; }
   .filter-inner select:focus-visible, .filter-inner input:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
   .filter-count { flex: 0 0 auto; margin-left: auto; padding: .2rem .7rem; border-radius: 999px; background: var(--navy); color: #fff; font-size: .95rem; font-weight: 800; line-height: 1.6; white-space: nowrap; }
+  .subarea-toggle { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding: .35rem .7rem; border: 2px solid var(--teal); border-radius: .55rem; background: #fff; color: var(--navy); font-size: .98rem; font-weight: 800; line-height: 1.3; cursor: pointer; white-space: nowrap; }
+  .filter-inner input[type="checkbox"] { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: .2rem; background: transparent; accent-color: var(--teal-deep); cursor: pointer; }
 
   /* lecture cards */
   .list { padding-block: .45rem clamp(1.6rem, 3.5vw, 2.8rem); }
@@ -99,6 +114,7 @@
   .lecture-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .28rem .4rem; }
   .lec-no { display: inline-flex; align-items: center; padding: .08rem .5rem; border-radius: .4rem; background: var(--navy); color: #fff; font-size: .88rem; font-weight: 800; line-height: 1.5; white-space: nowrap; }
   .lec-also { color: var(--muted); font-size: .9rem; font-weight: 700; }
+  .lec-subarea { color: var(--teal-deep); font-size: .9rem; font-weight: 700; }
   .lecture-title { margin: .45rem 0 0; font-size: clamp(1.08rem, 1rem + .4vw, 1.28rem); font-weight: 800; line-height: 1.45; letter-spacing: -.01em; }
   .lecture-title a { color: var(--navy); text-decoration: none; }
   .lecture-title a:hover { color: var(--teal-deep); text-decoration: underline; text-underline-offset: .16em; }
@@ -128,7 +144,8 @@
     .level-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 44rem) {
-    .filter-inner select { flex: 1 1 6.5rem; width: auto; }
+    .filter-bar { position: static; }
+    .filter-inner select { flex: 1 1 8rem; width: auto; }
     .filter-inner input[type="search"] { flex: 1 1 9rem; }
     .filter-count { margin-left: 0; }
   }
@@ -201,6 +218,47 @@
     </div>
   </section>
 
+  <section class="areas" aria-labelledby="areas-title">
+    <div class="wrap">
+      <h2 class="section-title" id="areas-title">제재별 추천 순서 (각 3강)</h2>
+      <p class="list-hint">경영·경제는 24강 광고의 효과부터 권합니다.</p>
+      <div class="area-grid">
+        <div class="area-card">
+          <h3 class="area-head"><span>인문·예술</span><span class="area-count">8강</span></h3>
+          <p class="area-route"><a href="https://www.youtube.com/watch?v=_LHLtGolcxU" target="_blank" rel="noopener">10 영화와 역사</a><span class="area-arrow" aria-hidden="true">→</span><a href="https://www.youtube.com/watch?v=lWOwsqIUge4" target="_blank" rel="noopener">27 예술의 본질과 예술 비평</a><span class="area-arrow" aria-hidden="true">→</span><a href="https://www.youtube.com/watch?v=VADv9IdP0fI" target="_blank" rel="noopener">48 칸트의 취미 판단</a></p>
+        </div>
+        <div class="area-card">
+          <h3 class="area-head"><span>철학·논리</span><span class="area-count">8강</span></h3>
+          <p class="area-route"><a href="https://www.youtube.com/watch?v=ABFTzym9t9U" target="_blank" rel="noopener">08 에피쿠로스의 자연학과 행복</a><span class="area-arrow" aria-hidden="true">→</span><a href="https://www.youtube.com/watch?v=cGv92Vu5UY8" target="_blank" rel="noopener">34 비트겐슈타인의 그림 이론</a><span class="area-arrow" aria-hidden="true">→</span><a href="https://www.youtube.com/watch?v=oSGgWLr-n6s" target="_blank" rel="noopener">51 가능세계</a></p>
+        </div>
+        <div class="area-card">
+          <h3 class="area-head"><span>법·사회</span><span class="area-count">8강</span></h3>
+          <p class="area-route"><a href="https://www.youtube.com/watch?v=90eoQwaMw9k" target="_blank" rel="noopener">11 점유와 소유</a><span class="area-arrow" aria-hidden="true">→</span><a href="https://www.youtube.com/watch?v=0r5FYWfLcJ8" target="_blank" rel="noopener">18 예약의 법적 성격</a><span class="area-arrow" aria-hidden="true">→</span><a href="https://www.youtube.com/watch?v=dNkGGB8D6SQ" target="_blank" rel="noopener">50 법령의 불확정 개념</a></p>
+        </div>
+        <div class="area-card">
+          <h3 class="area-head"><span>경영·경제</span><span class="area-count">7강</span></h3>
+          <p class="area-route"><a href="https://www.youtube.com/watch?v=T-ar5WC7LK8" target="_blank" rel="noopener">24 광고의 효과</a><span class="area-arrow" aria-hidden="true">→</span><a href="https://www.youtube.com/watch?v=7QxpyduSF4Q" target="_blank" rel="noopener">36 통화 정책과 거시 건전성 정책</a><span class="area-arrow" aria-hidden="true">→</span><a href="https://www.youtube.com/watch?v=IzQxj-iIzw4" target="_blank" rel="noopener">45 트리핀 딜레마</a></p>
+        </div>
+        <div class="area-card">
+          <h3 class="area-head"><span>수학·과학</span><span class="area-count">7강</span></h3>
+          <p class="area-route"><a href="https://www.youtube.com/watch?v=E3Hxumz2AwY" target="_blank" rel="noopener">04 비타민 K</a><span class="area-arrow" aria-hidden="true">→</span><a href="https://www.youtube.com/watch?v=x0DKZGKtgZ0" target="_blank" rel="noopener">19 돌림힘</a><span class="area-arrow" aria-hidden="true">→</span><a href="https://www.youtube.com/watch?v=mF95qLBiFmg" target="_blank" rel="noopener">55 기초 대사량과 클라이버 법칙</a></p>
+        </div>
+        <div class="area-card">
+          <h3 class="area-head"><span>기술</span><span class="area-count">6강</span></h3>
+          <p class="area-route"><a href="https://www.youtube.com/watch?v=8H-V0n-uXCI" target="_blank" rel="noopener">01 검색 엔진</a><span class="area-arrow" aria-hidden="true">→</span><a href="https://www.youtube.com/watch?v=73uJwPmAkCw" target="_blank" rel="noopener">20 모델링과 렌더링</a><span class="area-arrow" aria-hidden="true">→</span><a href="https://www.youtube.com/watch?v=Fy4-VYaVSXQ" target="_blank" rel="noopener">53 인공 신경망</a></p>
+        </div>
+        <div class="area-card">
+          <h3 class="area-head"><span>과학기술</span><span class="area-count">6강</span></h3>
+          <p class="area-route"><a href="https://www.youtube.com/watch?v=sgsAe45C75c" target="_blank" rel="noopener">05 항미생물 화학제</a><span class="area-arrow" aria-hidden="true">→</span><a href="https://www.youtube.com/watch?v=E1csYvl-gXM" target="_blank" rel="noopener">17 PCR와 실시간 PCR</a><span class="area-arrow" aria-hidden="true">→</span><a href="https://www.youtube.com/watch?v=qxRYBu_caeE" target="_blank" rel="noopener">58 이식편과 면역 반응</a></p>
+        </div>
+        <div class="area-card">
+          <h3 class="area-head"><span>융합</span><span class="area-count">8강</span></h3>
+          <p class="area-route"><a href="https://www.youtube.com/watch?v=sEMt20WzloU" target="_blank" rel="noopener">12 근대 도시와 영화</a><span class="area-arrow" aria-hidden="true">→</span><a href="https://www.youtube.com/watch?v=wFj120NW5fM" target="_blank" rel="noopener">28 최한기의 인체관과 서양 의학</a><span class="area-arrow" aria-hidden="true">→</span><a href="https://www.youtube.com/watch?v=FVl1gVmflsg" target="_blank" rel="noopener">52 양자 역학과 비고전 논리 LP</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div class="filter-bar" role="search" aria-label="강의 찾기">
     <div class="wrap filter-inner">
       <label class="visually-hidden" for="frame-filter">독해의 틀</label>
@@ -222,8 +280,21 @@
         <option value="심화">심화</option>
         <option value="고난도">고난도</option>
       </select>
+      <label class="visually-hidden" for="area-filter">제재</label>
+      <select id="area-filter" aria-label="제재">
+        <option value="">모든 제재</option>
+        <option value="인문·예술">인문·예술 (8)</option>
+        <option value="철학·논리">철학·논리 (8)</option>
+        <option value="법·사회">법·사회 (8)</option>
+        <option value="경영·경제">경영·경제 (7)</option>
+        <option value="수학·과학">수학·과학 (7)</option>
+        <option value="기술">기술 (6)</option>
+        <option value="과학기술">과학기술 (6)</option>
+        <option value="융합">융합 (8)</option>
+      </select>
       <label class="visually-hidden" for="lecture-search">강의 검색</label>
       <input id="lecture-search" type="search" placeholder="제재·시험명·핵심어 검색" aria-label="강의 검색" autocomplete="off">
+      <label class="subarea-toggle"><input id="subarea-toggle" type="checkbox"> 보조 제재 포함</label>
       <span class="filter-count" id="lecture-count" role="status" aria-live="polite">58강</span>
     </div>
   </div>
@@ -231,9 +302,10 @@
   <section class="list" aria-label="58강 목록">
     <div class="wrap">
       <div class="lecture-list" id="lecture-list">
-      <article class="lecture" data-g="시간" data-d="기초">
+      <article class="lecture" data-g="시간" data-d="기초" data-area="기술" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">01강</span>
+          <span class="chip chip-area">기술</span>
           <span class="chip chip-frame">시간</span>
           <span class="chip lv-basic">기초</span>
           <span class="lec-also">함께 볼 틀 부분</span>
@@ -241,9 +313,10 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=8H-V0n-uXCI" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>인터넷 검색 엔진｜검색어를 입력하기 전에 끝나는 일 (9월 모평)</a></h3>
         <p class="lecture-goal">수집과 색인은 검색 요청보다 앞선다. 검색어를 입력할 때마다 웹 전체를 새로 수집한다는 설명을 고쳐 보자.</p>
       </article>
-      <article class="lecture" data-g="시간" data-d="기초">
+      <article class="lecture" data-g="시간" data-d="기초" data-area="법·사회" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">02강</span>
+          <span class="chip chip-area">법·사회</span>
           <span class="chip chip-frame">시간</span>
           <span class="chip lv-basic">기초</span>
           <span class="lec-also">함께 볼 틀 결과</span>
@@ -251,19 +324,22 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=CSk-aZQzFtM" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>계약과 이행｜약속한 때와 약속을 지킨 때 (수능)</a></h3>
         <p class="lecture-goal">계약 성립과 의무 이행을 나누면 권리와 의무가 언제 생기는지 확인할 수 있다.</p>
       </article>
-      <article class="lecture" data-g="공간" data-d="기초">
+      <article class="lecture" data-g="공간" data-d="기초" data-area="기술" data-subarea="과학기술">
         <div class="lecture-meta">
           <span class="lec-no">03강</span>
+          <span class="chip chip-area">기술</span>
           <span class="chip chip-frame">공간</span>
           <span class="chip lv-basic">기초</span>
           <span class="lec-also">함께 볼 틀 대조</span>
+          <span class="lec-subarea">보조 제재: 과학기술</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=QJHpNhyZvU8" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>메타버스｜현실 위에 겹친 공간과 가상 공간 (9월 모평)</a></h3>
         <p class="lecture-goal">사용자가 보는 현실 배경과 가상 대상이 어디에 놓이는지 나누어 그린다.</p>
       </article>
-      <article class="lecture" data-g="공간" data-d="기초">
+      <article class="lecture" data-g="공간" data-d="기초" data-area="수학·과학" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">04강</span>
+          <span class="chip chip-area">수학·과학</span>
           <span class="chip chip-frame">공간</span>
           <span class="chip lv-basic">기초</span>
           <span class="lec-also">함께 볼 틀 결과</span>
@@ -271,39 +347,46 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=E3Hxumz2AwY" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>비타민 K｜혈액은 어디에서 굳었을까? (6월 모평)</a></h3>
         <p class="lecture-goal">손상 부위와 혈관 안을 나누고 혈병과 혈전의 위치를 바꾼 선지를 고친다.</p>
       </article>
-      <article class="lecture" data-g="원인" data-d="기초">
+      <article class="lecture" data-g="원인" data-d="기초" data-area="과학기술" data-subarea="수학·과학">
         <div class="lecture-meta">
           <span class="lec-no">05강</span>
+          <span class="chip chip-area">과학기술</span>
           <span class="chip chip-frame">원인</span>
           <span class="chip lv-basic">기초</span>
           <span class="lec-also">함께 볼 틀 부분</span>
+          <span class="lec-subarea">보조 제재: 수학·과학</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=sgsAe45C75c" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>항미생물 화학제｜무엇을 막아 세균의 증식을 억제할까? (9월 모평)</a></h3>
         <p class="lecture-goal">작용 대상과 억제된 기능을 연결한다. 서로 다른 약제의 표적을 바꿔 쓴 선지를 가린다.</p>
       </article>
-      <article class="lecture" data-g="원인" data-d="기초">
+      <article class="lecture" data-g="원인" data-d="기초" data-area="과학기술" data-subarea="수학·과학">
         <div class="lecture-meta">
           <span class="lec-no">06강</span>
+          <span class="chip chip-area">과학기술</span>
           <span class="chip chip-frame">원인</span>
           <span class="chip lv-basic">기초</span>
           <span class="lec-also">함께 볼 틀 대조</span>
+          <span class="lec-subarea">보조 제재: 수학·과학</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=Gp3UjmUurJQ" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>항암제｜암세포를 겨냥하는 단서는 무엇일까? (9월 모평)</a></h3>
         <p class="lecture-goal">표적을 선택하는 근거를 찾고 선택성이 정상 세포에 대한 영향의 완전한 부재를 뜻하는지 따진다.</p>
       </article>
-      <article class="lecture" data-g="결과" data-d="기초">
+      <article class="lecture" data-g="결과" data-d="기초" data-area="인문·예술" data-subarea="법·사회">
         <div class="lecture-meta">
           <span class="lec-no">07강</span>
+          <span class="chip chip-area">인문·예술</span>
           <span class="chip chip-frame">결과</span>
           <span class="chip lv-basic">기초</span>
           <span class="lec-also">함께 볼 틀 대조</span>
+          <span class="lec-subarea">보조 제재: 법·사회</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=ZfDGzJoE38w" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>과거제｜인재를 뽑는 방식이 사회를 어떻게 바꿨나? (6월 모평)</a></h3>
         <p class="lecture-goal">선발 제도의 도입 목적과 실제 영향을 두 칸에 적고 예상 밖의 결과를 찾는다.</p>
       </article>
-      <article class="lecture" data-g="결과" data-d="기초">
+      <article class="lecture" data-g="결과" data-d="기초" data-area="철학·논리" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">08강</span>
+          <span class="chip chip-area">철학·논리</span>
           <span class="chip chip-frame">결과</span>
           <span class="chip lv-basic">기초</span>
           <span class="lec-also">함께 볼 틀 원인</span>
@@ -311,19 +394,22 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=ABFTzym9t9U" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>에피쿠로스 사상｜죽음에 대한 생각이 바뀌면 무엇이 달라질까? (6월 모평)</a></h3>
         <p class="lecture-goal">사후 감각에 관한 설명에서 두려움에 관한 결론까지 따라간다. 논증의 결론과 심리적 효과를 구분한다.</p>
       </article>
-      <article class="lecture" data-g="비교" data-d="기초">
+      <article class="lecture" data-g="비교" data-d="기초" data-area="인문·예술" data-subarea="철학·논리">
         <div class="lecture-meta">
           <span class="lec-no">09강</span>
+          <span class="chip chip-area">인문·예술</span>
           <span class="chip chip-frame">비교</span>
           <span class="chip lv-basic">기초</span>
           <span class="lec-also">함께 볼 틀 대조</span>
+          <span class="lec-subarea">보조 제재: 철학·논리</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=G7ChuQbrScI" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>세종과 육가｜두 사람이 역사에서 함께 찾은 것은? (6월 모평)</a></h3>
         <p class="lecture-goal">과거 사례를 현실 정치에 활용하는 공통점을 각 인물의 근거 문장으로 확인한다.</p>
       </article>
-      <article class="lecture" data-g="비교" data-d="기초">
+      <article class="lecture" data-g="비교" data-d="기초" data-area="인문·예술" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">10강</span>
+          <span class="chip chip-area">인문·예술</span>
           <span class="chip chip-frame">비교</span>
           <span class="chip lv-basic">기초</span>
           <span class="lec-also">함께 볼 틀 전체</span>
@@ -331,9 +417,10 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=_LHLtGolcxU" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>영화와 역사｜영화와 역사 서술은 과거를 어떻게 재구성할까? (9월 모평)</a></h3>
         <p class="lecture-goal">과거의 사건을 선택하고 배열하는 공통 작업을 찾고 두 매체의 차이도 한 가지 남긴다.</p>
       </article>
-      <article class="lecture" data-g="대조" data-d="기초">
+      <article class="lecture" data-g="대조" data-d="기초" data-area="법·사회" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">11강</span>
+          <span class="chip chip-area">법·사회</span>
           <span class="chip chip-frame">대조</span>
           <span class="chip lv-basic">기초</span>
           <span class="lec-also">함께 볼 틀 부분</span>
@@ -341,29 +428,34 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=90eoQwaMw9k" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>점유와 소유｜물건을 가진 사람이 곧 주인일까? (9월 모평)</a></h3>
         <p class="lecture-goal">빌린 물건을 예로 들어 사실상 지배하는 사람과 소유권자를 나눈다.</p>
       </article>
-      <article class="lecture" data-g="대조" data-d="기초">
+      <article class="lecture" data-g="대조" data-d="기초" data-area="융합" data-subarea="법·사회 · 인문·예술">
         <div class="lecture-meta">
           <span class="lec-no">12강</span>
+          <span class="chip chip-area">융합</span>
           <span class="chip chip-frame">대조</span>
           <span class="chip lv-basic">기초</span>
           <span class="lec-also">함께 볼 틀 비교</span>
+          <span class="lec-subarea">보조 제재: 법·사회 · 인문·예술</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=sEMt20WzloU" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>생산학파와 소비학파｜생산과 소비 중 어디에 주목할까? (9월 모평)</a></h3>
         <p class="lecture-goal">같은 문화 현상을 설명할 때 생산자와 수용자 중 누구의 역할을 앞세우는지 표시한다.</p>
       </article>
-      <article class="lecture" data-g="부분" data-d="기초">
+      <article class="lecture" data-g="부분" data-d="기초" data-area="수학·과학" data-subarea="융합 · 철학·논리">
         <div class="lecture-meta">
           <span class="lec-no">13강</span>
+          <span class="chip chip-area">수학·과학</span>
           <span class="chip chip-frame">부분</span>
           <span class="chip lv-basic">기초</span>
           <span class="lec-also">함께 볼 틀 전체</span>
+          <span class="lec-subarea">보조 제재: 융합 · 철학·논리</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=T4yV5mF8d4k" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>미토콘드리아｜세포 안에서 에너지 생산을 맡는 곳 (6월 모평)</a></h3>
         <p class="lecture-goal">진핵세포 안에서 미토콘드리아의 위치와 기능을 확인한다. 세포 전체의 기능을 한 소기관에 몰아준 선지를 찾는다.</p>
       </article>
-      <article class="lecture" data-g="부분" data-d="기초">
+      <article class="lecture" data-g="부분" data-d="기초" data-area="인문·예술" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">14강</span>
+          <span class="chip chip-area">인문·예술</span>
           <span class="chip chip-frame">부분</span>
           <span class="chip lv-basic">기초</span>
           <span class="lec-also">함께 볼 틀 비교</span>
@@ -371,9 +463,10 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=kdxzjsXahwA" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>조선의 유서｜수많은 지식을 항목별로 묶는 기준 (수능)</a></h3>
         <p class="lecture-goal">유서에 실린 개별 항목과 그 항목이 속한 분류를 짝지어 분류 원칙을 확인한다.</p>
       </article>
-      <article class="lecture" data-g="전체" data-d="기초">
+      <article class="lecture" data-g="전체" data-d="기초" data-area="법·사회" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">15강</span>
+          <span class="chip chip-area">법·사회</span>
           <span class="chip chip-frame">전체</span>
           <span class="chip lv-basic">기초</span>
           <span class="lec-also">함께 볼 틀 부분</span>
@@ -381,29 +474,34 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=a-da4FV8TcA" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>사단법인｜회원과 법인 중 누가 권리를 가질까? (9월 모평)</a></h3>
         <p class="lecture-goal">구성원과 법인을 따로 표시하고 단체의 권리와 의무가 누구에게 귀속되는지 확인한다.</p>
       </article>
-      <article class="lecture" data-g="전체" data-d="기초">
+      <article class="lecture" data-g="전체" data-d="기초" data-area="융합" data-subarea="철학·논리 · 법·사회">
         <div class="lecture-meta">
           <span class="lec-no">16강</span>
+          <span class="chip chip-area">융합</span>
           <span class="chip chip-frame">전체</span>
           <span class="chip lv-basic">기초</span>
           <span class="lec-also">함께 볼 틀 비교</span>
+          <span class="lec-subarea">보조 제재: 철학·논리 · 법·사회</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=M1HMWqy5QGI" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>율곡의 수양론과 경세론｜자신을 닦는 일과 나라를 다스리는 일을 잇는 원리 (6월 모평)</a></h3>
         <p class="lecture-goal">수양과 경세에 공통으로 적용되는 원리를 찾고 두 논의를 한 문장으로 묶는다.</p>
       </article>
-      <article class="lecture" data-g="시간" data-d="심화">
+      <article class="lecture" data-g="시간" data-d="심화" data-area="과학기술" data-subarea="수학·과학">
         <div class="lecture-meta">
           <span class="lec-no">17강</span>
+          <span class="chip chip-area">과학기술</span>
           <span class="chip chip-frame">시간</span>
           <span class="chip lv-inter">심화</span>
           <span class="lec-also">함께 볼 틀 결과</span>
+          <span class="lec-subarea">보조 제재: 수학·과학</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=E1csYvl-gXM" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>PCR｜반복되는 세 단계와 늘어나는 양 (6월 모평)</a></h3>
         <p class="lecture-goal">변성·결합·신장을 한 주기로 묶고, 단계 수와 반복 횟수를 혼동한 선지를 찾는다.</p>
       </article>
-      <article class="lecture" data-g="시간" data-d="심화">
+      <article class="lecture" data-g="시간" data-d="심화" data-area="법·사회" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">18강</span>
+          <span class="chip chip-area">법·사회</span>
           <span class="chip chip-frame">시간</span>
           <span class="chip lv-inter">심화</span>
           <span class="lec-also">함께 볼 틀 대조</span>
@@ -411,9 +509,10 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=0r5FYWfLcJ8" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>예약의 법적 성격｜예약이 성립하면 본계약도 성립할까? (수능)</a></h3>
         <p class="lecture-goal">예약과 본계약 사이에 필요한 행위를 유형별로 찾아 사건 순서와 법적 효과를 연결한다.</p>
       </article>
-      <article class="lecture" data-g="공간" data-d="심화">
+      <article class="lecture" data-g="공간" data-d="심화" data-area="수학·과학" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">19강</span>
+          <span class="chip chip-area">수학·과학</span>
           <span class="chip chip-frame">공간</span>
           <span class="chip lv-inter">심화</span>
           <span class="lec-also">함께 볼 틀 원인</span>
@@ -421,9 +520,10 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=x0DKZGKtgZ0" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>돌림힘｜힘이 같아도 회전 효과가 달라지는 자리 (수능)</a></h3>
         <p class="lecture-goal">회전축과 힘의 작용선을 표시한다. 단순 거리와 수직 거리를 구별한다.</p>
       </article>
-      <article class="lecture" data-g="공간" data-d="심화">
+      <article class="lecture" data-g="공간" data-d="심화" data-area="기술" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">20강</span>
+          <span class="chip chip-area">기술</span>
           <span class="chip chip-frame">공간</span>
           <span class="chip lv-inter">심화</span>
           <span class="lec-also">함께 볼 틀 시간</span>
@@ -431,19 +531,22 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=73uJwPmAkCw" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>모델링과 렌더링｜입체가 화면에 나타나기까지 (수능)</a></h3>
         <p class="lecture-goal">물체를 구성하는 점의 위치와 관찰 시점에 따라 화면에 보이는 부분을 구별한다.</p>
       </article>
-      <article class="lecture" data-g="공간" data-d="심화">
+      <article class="lecture" data-g="공간" data-d="심화" data-area="경영·경제" data-subarea="법·사회">
         <div class="lecture-meta">
           <span class="lec-no">21강</span>
+          <span class="chip chip-area">경영·경제</span>
           <span class="chip chip-frame">공간</span>
           <span class="chip lv-inter">심화</span>
           <span class="lec-also">함께 볼 틀 대조</span>
+          <span class="lec-subarea">보조 제재: 법·사회</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=qQ5Ny-P8wCA" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>디지털세｜기업과 이용자가 서로 다른 나라에 있다면? (6월 모평)</a></h3>
         <p class="lecture-goal">기업 소재지와 이용자가 있는 국가를 분리하고, 각각에 적용되는 과세 기준을 찾는다.</p>
       </article>
-      <article class="lecture" data-g="원인" data-d="심화">
+      <article class="lecture" data-g="원인" data-d="심화" data-area="경영·경제" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">22강</span>
+          <span class="chip chip-area">경영·경제</span>
           <span class="chip chip-frame">원인</span>
           <span class="chip lv-inter">심화</span>
           <span class="lec-also">함께 볼 틀 결과</span>
@@ -451,19 +554,22 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=BX4s_CrYPaI" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>CDS 프리미엄｜위험의 가격을 움직이는 조건 (9월 모평)</a></h3>
         <p class="lecture-goal">다른 요인을 고정하고 한 요인의 효과를 확인한다. 가격에서 원인을 하나로 단정할 수 있는지 묻는다.</p>
       </article>
-      <article class="lecture" data-g="원인" data-d="심화">
+      <article class="lecture" data-g="원인" data-d="심화" data-area="융합" data-subarea="철학·논리 · 인문·예술">
         <div class="lecture-meta">
           <span class="lec-no">23강</span>
+          <span class="chip chip-area">융합</span>
           <span class="chip chip-frame">원인</span>
           <span class="chip lv-inter">심화</span>
           <span class="lec-also">함께 볼 틀 시간</span>
+          <span class="lec-subarea">보조 제재: 철학·논리 · 인문·예술</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=lMlLw8bUjG0" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>과정 이론｜앞서 일어난 일이 곧 원인일까? (6월 모평)</a></h3>
         <p class="lecture-goal">표지가 생기는 사건과 표지를 전달하는 과정을 구별한다. 단순 선행만으로 인과가 성립하는지 검토한다.</p>
       </article>
-      <article class="lecture" data-g="결과" data-d="심화">
+      <article class="lecture" data-g="결과" data-d="심화" data-area="경영·경제" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">24강</span>
+          <span class="chip chip-area">경영·경제</span>
           <span class="chip chip-frame">결과</span>
           <span class="chip lv-inter">심화</span>
           <span class="lec-also">함께 볼 틀 비교</span>
@@ -471,19 +577,22 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=T-ar5WC7LK8" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>광고의 효과｜광고가 늘면 가격은 꼭 오를까? (9월 모평)</a></h3>
         <p class="lecture-goal">광고비와 소비자의 정보가 각각 어떤 경로로 가격에 영향을 미칠지 구별한다.</p>
       </article>
-      <article class="lecture" data-g="결과" data-d="심화">
+      <article class="lecture" data-g="결과" data-d="심화" data-area="법·사회" data-subarea="철학·논리">
         <div class="lecture-meta">
           <span class="lec-no">25강</span>
+          <span class="chip chip-area">법·사회</span>
           <span class="chip chip-frame">결과</span>
           <span class="chip lv-inter">심화</span>
           <span class="lec-also">함께 볼 틀 원인</span>
+          <span class="lec-subarea">보조 제재: 철학·논리</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=obaZ8km6GHI" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>범죄와 형벌｜형벌을 무겁게 하면 범죄가 더 줄어들까? (6월 모평)</a></h3>
         <p class="lecture-goal">처벌의 강도와 확실성을 따로 바꾸어 보고 각 조건에서 기대한 예방 효과를 찾는다.</p>
       </article>
-      <article class="lecture" data-g="결과" data-d="심화">
+      <article class="lecture" data-g="결과" data-d="심화" data-area="수학·과학" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">26강</span>
+          <span class="chip chip-area">수학·과학</span>
           <span class="chip chip-frame">결과</span>
           <span class="chip lv-inter">심화</span>
           <span class="lec-also">함께 볼 틀 대조</span>
@@ -491,39 +600,46 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=ZOocrKOHAy8" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>자유 낙하 운동｜두 물체를 묶으면 어떤 예측이 충돌할까? (수능)</a></h3>
         <p class="lecture-goal">한 가정에서 서로 양립하기 어려운 예측이 나오는 과정을 따라가고 버려야 할 가정을 찾는다.</p>
       </article>
-      <article class="lecture" data-g="비교" data-d="심화">
+      <article class="lecture" data-g="비교" data-d="심화" data-area="인문·예술" data-subarea="철학·논리">
         <div class="lecture-meta">
           <span class="lec-no">27강</span>
+          <span class="chip chip-area">인문·예술</span>
           <span class="chip chip-frame">비교</span>
           <span class="chip lv-inter">심화</span>
           <span class="lec-also">함께 볼 틀 대조</span>
+          <span class="lec-subarea">보조 제재: 철학·논리</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=lWOwsqIUge4" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>예술의 본질과 예술 비평｜서로 다른 예술 이론이 함께 던진 질문 (9월 모평)</a></h3>
         <p class="lecture-goal">여러 이론이 예술의 성립 조건을 묻는다는 점을 찾고 답까지 같다고 해석한 선지를 고친다.</p>
       </article>
-      <article class="lecture" data-g="비교" data-d="심화">
+      <article class="lecture" data-g="비교" data-d="심화" data-area="융합" data-subarea="인문·예술 · 수학·과학">
         <div class="lecture-meta">
           <span class="lec-no">28강</span>
+          <span class="chip chip-area">융합</span>
           <span class="chip chip-frame">비교</span>
           <span class="chip lv-inter">심화</span>
           <span class="lec-also">함께 볼 틀 부분</span>
+          <span class="lec-subarea">보조 제재: 인문·예술 · 수학·과학</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=wFj120NW5fM" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>최한기의 인체관｜인체를 기계에 빗댄 두 설명은 어디까지 같을까? (6월 모평)</a></h3>
         <p class="lecture-goal">기계에 대응하는 신체 기능을 찾은 뒤 작동의 근원을 설명하는 대목에서 비유의 한계를 짚는다.</p>
       </article>
-      <article class="lecture" data-g="비교" data-d="심화">
+      <article class="lecture" data-g="비교" data-d="심화" data-area="융합" data-subarea="법·사회 · 철학·논리">
         <div class="lecture-meta">
           <span class="lec-no">29강</span>
+          <span class="chip chip-area">융합</span>
           <span class="chip chip-frame">비교</span>
           <span class="chip lv-inter">심화</span>
           <span class="lec-also">함께 볼 틀 전체</span>
+          <span class="lec-subarea">보조 제재: 법·사회 · 철학·논리</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=zuHL0p2b--0" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>시민 사회론｜두 사상가에게 같은 질문을 던져 읽는 법 (수능)</a></h3>
         <p class="lecture-goal">개인과 공동체의 관계를 공통 질문으로 세우고 각 설명에서 답을 찾아 나란히 쓴다.</p>
       </article>
-      <article class="lecture" data-g="대조" data-d="심화">
+      <article class="lecture" data-g="대조" data-d="심화" data-area="법·사회" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">30강</span>
+          <span class="chip chip-area">법·사회</span>
           <span class="chip chip-frame">대조</span>
           <span class="chip lv-inter">심화</span>
           <span class="lec-also">함께 볼 틀 결과</span>
@@ -531,19 +647,22 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=yYxemR1QTN4" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>국가의 계약 개입｜계약의 자유는 어디에서 제한될까? (6월 모평)</a></h3>
         <p class="lecture-goal">당사자의 합의가 그대로 인정되는 경우와 제한되는 경우를 나누고 효력을 비교한다.</p>
       </article>
-      <article class="lecture" data-g="대조" data-d="심화">
+      <article class="lecture" data-g="대조" data-d="심화" data-area="인문·예술" data-subarea="철학·논리">
         <div class="lecture-meta">
           <span class="lec-no">31강</span>
+          <span class="chip chip-area">인문·예술</span>
           <span class="chip chip-frame">대조</span>
           <span class="chip lv-inter">심화</span>
           <span class="lec-also">함께 볼 틀 비교</span>
+          <span class="lec-subarea">보조 제재: 철학·논리</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=jpmhxA8lKFM" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>아도르노의 미학｜예술과 문화 산업을 가르는 기준 (9월 모평)</a></h3>
         <p class="lecture-goal">작품의 개별성과 표준화에 주목해 두 설명을 나눈 뒤 평가의 근거가 바뀐 선지를 찾는다.</p>
       </article>
-      <article class="lecture" data-g="부분" data-d="심화">
+      <article class="lecture" data-g="부분" data-d="심화" data-area="기술" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">32강</span>
+          <span class="chip chip-area">기술</span>
           <span class="chip chip-frame">부분</span>
           <span class="chip lv-inter">심화</span>
           <span class="lec-also">함께 볼 틀 대조</span>
@@ -551,9 +670,10 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=ejvc2cY4Isw" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>해시 함수｜원래 정보와 요약값의 역할 구별하기 (9월 모평)</a></h3>
         <p class="lecture-goal">정보를 확인하는 절차에서 입력과 출력이 각각 쓰이는 자리를 찾는다.</p>
       </article>
-      <article class="lecture" data-g="부분" data-d="심화">
+      <article class="lecture" data-g="부분" data-d="심화" data-area="법·사회" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">33강</span>
+          <span class="chip chip-area">법·사회</span>
           <span class="chip chip-frame">부분</span>
           <span class="chip lv-inter">심화</span>
           <span class="lec-also">함께 볼 틀 전체</span>
@@ -561,9 +681,10 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=zAH4KEU2ghY" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>유류분｜누구의 몫을 어떤 재산에서 계산할까? (9월 모평)</a></h3>
         <p class="lecture-goal">계산의 기준이 되는 재산과 개인의 비율을 구분한다. 기준액이 달라지면 어느 값이 바뀌는지 살핀다.</p>
       </article>
-      <article class="lecture" data-g="전체" data-d="심화">
+      <article class="lecture" data-g="전체" data-d="심화" data-area="철학·논리" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">34강</span>
+          <span class="chip chip-area">철학·논리</span>
           <span class="chip chip-frame">전체</span>
           <span class="chip lv-inter">심화</span>
           <span class="lec-also">함께 볼 틀 부분</span>
@@ -571,39 +692,46 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=cGv92Vu5UY8" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>비트겐슈타인의 그림 이론｜낱말을 모으면 곧바로 세계의 그림이 될까? (수능)</a></h3>
         <p class="lecture-goal">요소 하나하나의 대응에 더해 요소들의 배열이 사태와 어떻게 대응하는지 설명한다.</p>
       </article>
-      <article class="lecture" data-g="전체" data-d="심화">
+      <article class="lecture" data-g="전체" data-d="심화" data-area="경영·경제" data-subarea="법·사회">
         <div class="lecture-meta">
           <span class="lec-no">35강</span>
+          <span class="chip chip-area">경영·경제</span>
           <span class="chip chip-frame">전체</span>
           <span class="chip lv-inter">심화</span>
           <span class="lec-also">함께 볼 틀 부분</span>
+          <span class="lec-subarea">보조 제재: 법·사회</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=isP2yMwiugw" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>BIS 비율｜자기자본이 늘어도 비율이 낮아지는 경우 (수능)</a></h3>
         <p class="lecture-goal">분자와 분모의 증가율을 비교한다. 한 항목의 변화만으로 비율의 방향을 정한 선지를 고친다.</p>
       </article>
-      <article class="lecture" data-g="전체" data-d="심화">
+      <article class="lecture" data-g="전체" data-d="심화" data-area="경영·경제" data-subarea="법·사회">
         <div class="lecture-meta">
           <span class="lec-no">36강</span>
+          <span class="chip chip-area">경영·경제</span>
           <span class="chip chip-frame">전체</span>
           <span class="chip lv-inter">심화</span>
           <span class="lec-also">함께 볼 틀 결과</span>
+          <span class="lec-subarea">보조 제재: 법·사회</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=7QxpyduSF4Q" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>금융감독 정책｜은행마다 건전하면 금융 시스템도 안전할까? (6월 모평)</a></h3>
         <p class="lecture-goal">개별 은행의 선택이 동시에 일어났을 때 금융 시스템에 미치는 영향을 찾아 구성의 오류를 판정한다.</p>
       </article>
-      <article class="lecture" data-g="시간" data-d="고난도">
+      <article class="lecture" data-g="시간" data-d="고난도" data-area="융합" data-subarea="철학·논리 · 수학·과학">
         <div class="lecture-meta">
           <span class="lec-no">37강</span>
+          <span class="chip chip-area">융합</span>
           <span class="chip chip-frame">시간</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 비교</span>
+          <span class="lec-subarea">보조 제재: 철학·논리 · 수학·과학</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=y8Hl5vNgwNQ" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>베이즈주의｜새 증거가 들어오면 믿음은 반드시 커질까? (수능)</a></h3>
         <p class="lecture-goal">증거를 얻기 전후의 믿음의 정도를 비교한다. 갱신이 곧 증가라는 단정을 검토한다.</p>
       </article>
-      <article class="lecture" data-g="시간" data-d="고난도">
+      <article class="lecture" data-g="시간" data-d="고난도" data-area="경영·경제" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">38강</span>
+          <span class="chip chip-area">경영·경제</span>
           <span class="chip chip-frame">시간</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 결과</span>
@@ -611,49 +739,58 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=FvW2uuektuk" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>오버슈팅｜단기 환율과 장기 균형을 바꿔 읽지 않는 법 (수능)</a></h3>
         <p class="lecture-goal">변화 직전·직후·조정 이후의 기준값을 구별한다. 장기 균형으로 접근하는 것과 원래 값으로 복귀하는 것을 구별한다.</p>
       </article>
-      <article class="lecture" data-g="공간" data-d="고난도">
+      <article class="lecture" data-g="공간" data-d="고난도" data-area="기술" data-subarea="과학기술 · 수학·과학">
         <div class="lecture-meta">
           <span class="lec-no">39강</span>
+          <span class="chip chip-area">기술</span>
           <span class="chip chip-frame">공간</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 비교</span>
+          <span class="lec-subarea">보조 제재: 과학기술 · 수학·과학</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=d8hYocKMQe4" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>스마트폰 위치 측정｜기준점이 달라지면 내 위치도 달라질까? (9월 모평)</a></h3>
         <p class="lecture-goal">실제 위치와 측정된 위치를 구별하고 기준점과 측정 오차가 각각 무엇을 바꾸는지 설명한다.</p>
       </article>
-      <article class="lecture" data-g="공간" data-d="고난도">
+      <article class="lecture" data-g="공간" data-d="고난도" data-area="과학기술" data-subarea="기술">
         <div class="lecture-meta">
           <span class="lec-no">40강</span>
+          <span class="chip chip-area">과학기술</span>
           <span class="chip chip-frame">공간</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 전체</span>
+          <span class="lec-subarea">보조 제재: 기술</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=eSaz2721L-Y" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>차량 주위 영상｜카메라가 본 장면을 위에서 본 모습으로 (수능)</a></h3>
         <p class="lecture-goal">실제 공간·촬영 영상·변환 영상을 구분한다. 화면에서 거리가 달라져도 실제 물체가 이동한 것은 아니다.</p>
       </article>
-      <article class="lecture" data-g="원인" data-d="고난도">
+      <article class="lecture" data-g="원인" data-d="고난도" data-area="철학·논리" data-subarea="수학·과학">
         <div class="lecture-meta">
           <span class="lec-no">41강</span>
+          <span class="chip chip-area">철학·논리</span>
           <span class="chip chip-frame">원인</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 결과</span>
+          <span class="lec-subarea">보조 제재: 수학·과학</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=kZRDDGNNt_w" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>과학적 지식의 검증 방법｜예측이 맞으면 가설도 참일까? (수능)</a></h3>
         <p class="lecture-goal">다른 가설에서도 같은 관찰이 나올 수 있는지 살핀다. 결과에서 원인을 확정하는 오류를 찾는다.</p>
       </article>
-      <article class="lecture" data-g="원인" data-d="고난도">
+      <article class="lecture" data-g="원인" data-d="고난도" data-area="수학·과학" data-subarea="경영·경제">
         <div class="lecture-meta">
           <span class="lec-no">42강</span>
+          <span class="chip chip-area">수학·과학</span>
           <span class="chip chip-frame">원인</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 비교</span>
+          <span class="lec-subarea">보조 제재: 경영·경제</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=mro01BUio4I" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>이중차분법｜정책 시행 뒤의 변화가 모두 정책 효과일까? (6월 모평)</a></h3>
         <p class="lecture-goal">두 집단의 전후 변화량을 비교하고, 정책이 없었다면 두 집단의 추세가 어떠했을지 전제를 복원한다.</p>
       </article>
-      <article class="lecture" data-g="원인" data-d="고난도">
+      <article class="lecture" data-g="원인" data-d="고난도" data-area="철학·논리" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">43강</span>
+          <span class="chip chip-area">철학·논리</span>
           <span class="chip chip-frame">원인</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 대조</span>
@@ -661,19 +798,22 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=YoR_jaQ2aec" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>반자유의지 논증｜두 갈래 논증의 어느 전제를 반박했나? (9월 모평)</a></h3>
         <p class="lecture-goal">결정론의 참과 거짓 각각에서 결론을 지지하는 근거를 분리한다. 한 갈래의 반박이 무엇까지 보이는지 판단한다.</p>
       </article>
-      <article class="lecture" data-g="결과" data-d="고난도">
+      <article class="lecture" data-g="결과" data-d="고난도" data-area="과학기술" data-subarea="수학·과학">
         <div class="lecture-meta">
           <span class="lec-no">44강</span>
+          <span class="chip chip-area">과학기술</span>
           <span class="chip chip-frame">결과</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 전체</span>
+          <span class="lec-subarea">보조 제재: 수학·과학</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=rILt4hgdd7k" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>엔트로피｜일부분의 감소로 전체의 변화를 판단할 수 있을까? (9월 모평)</a></h3>
         <p class="lecture-goal">계의 경계를 표시하고 주변의 변화까지 포함해 증가와 감소를 판정한다.</p>
       </article>
-      <article class="lecture" data-g="결과" data-d="고난도">
+      <article class="lecture" data-g="결과" data-d="고난도" data-area="경영·경제" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">45강</span>
+          <span class="chip chip-area">경영·경제</span>
           <span class="chip chip-frame">결과</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 원인</span>
@@ -681,39 +821,46 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=IzQxj-iIzw4" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>트리핀 딜레마｜달러 공급을 늘려도 줄여도 문제가 생기는 이유 (수능)</a></h3>
         <p class="lecture-goal">달러 공급이 부족할 때의 유동성 문제와 지나칠 때의 신뢰 문제를 조건별로 연결한다.</p>
       </article>
-      <article class="lecture" data-g="비교" data-d="고난도">
+      <article class="lecture" data-g="비교" data-d="고난도" data-area="융합" data-subarea="철학·논리 · 수학·과학">
         <div class="lecture-meta">
           <span class="lec-no">46강</span>
+          <span class="chip chip-area">융합</span>
           <span class="chip chip-frame">비교</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 원인</span>
+          <span class="lec-subarea">보조 제재: 철학·논리 · 수학·과학</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=_QdgBdZ7yQY" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>유추와 동물 실험｜닮은 점이 많으면 결론도 강해질까? (6월 모평)</a></h3>
         <p class="lecture-goal">결론에 직접 관련된 유사점과 무관한 유사점을 가려 추론의 강도를 판정한다.</p>
       </article>
-      <article class="lecture" data-g="비교" data-d="고난도">
+      <article class="lecture" data-g="비교" data-d="고난도" data-area="철학·논리" data-subarea="인문·예술">
         <div class="lecture-meta">
           <span class="lec-no">47강</span>
+          <span class="chip chip-area">철학·논리</span>
           <span class="chip chip-frame">비교</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 대조</span>
+          <span class="lec-subarea">보조 제재: 인문·예술</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=RI2rlgMXCLo" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>노자의 도｜같은 ‘도’를 읽은 주석가들은 어디까지 동의할까? (수능)</a></h3>
         <p class="lecture-goal">왕안석·오징·왕부지의 해석을 같은 질문으로 대조한다. 둘만의 공통점을 셋 모두에게 넓힌 선지를 고친다.</p>
       </article>
-      <article class="lecture" data-g="비교" data-d="고난도">
+      <article class="lecture" data-g="비교" data-d="고난도" data-area="인문·예술" data-subarea="철학·논리">
         <div class="lecture-meta">
           <span class="lec-no">48강</span>
+          <span class="chip chip-area">인문·예술</span>
           <span class="chip chip-frame">비교</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 대조</span>
+          <span class="lec-subarea">보조 제재: 철학·논리</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=VADv9IdP0fI" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>칸트의 취미 판단｜아름답다는 판단은 무엇과 어떤 점에서 닮았나? (수능)</a></h3>
         <p class="lecture-goal">주관적 감정과 보편적 동의라는 두 기준을 차례로 적용한다. 동의를 요구하는 것과 실제로 동의하는 것을 가른다.</p>
       </article>
-      <article class="lecture" data-g="대조" data-d="고난도">
+      <article class="lecture" data-g="대조" data-d="고난도" data-area="철학·논리" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">49강</span>
+          <span class="chip chip-area">철학·논리</span>
           <span class="chip chip-frame">대조</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 부분</span>
@@ -721,9 +868,10 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=RpnLSbd-eNk" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>도덕 문장｜같은 문장이 조건문 안에 들어가면? (6월 모평)</a></h3>
         <p class="lecture-goal">단독으로 말할 때와 조건문의 일부로 쓸 때를 구별하고 같은 태도를 표현한다고 볼 근거를 따진다.</p>
       </article>
-      <article class="lecture" data-g="대조" data-d="고난도">
+      <article class="lecture" data-g="대조" data-d="고난도" data-area="법·사회" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">50강</span>
+          <span class="chip chip-area">법·사회</span>
           <span class="chip chip-frame">대조</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 결과</span>
@@ -731,9 +879,10 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=dNkGGB8D6SQ" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>법령의 불확정 개념｜판단의 여지와 선택의 여지는 어떻게 다를까? (수능)</a></h3>
         <p class="lecture-goal">법적 요건을 해석하는 단계와 효과를 선택하는 단계를 나누고 재량을 과도하게 인정한 선지를 고친다.</p>
       </article>
-      <article class="lecture" data-g="대조" data-d="고난도">
+      <article class="lecture" data-g="대조" data-d="고난도" data-area="철학·논리" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">51강</span>
+          <span class="chip chip-area">철학·논리</span>
           <span class="chip chip-frame">대조</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 전체</span>
@@ -741,39 +890,46 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=oSGgWLr-n6s" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>가능세계｜‘가능하다’와 ‘반드시 그렇다’를 가르는 한 사례 (수능)</a></h3>
         <p class="lecture-goal">어떤 세계에서 참인 경우와 모든 세계에서 참인 경우를 구분한다. 반례 하나로 어느 주장을 기각할 수 있는지 설명한다.</p>
       </article>
-      <article class="lecture" data-g="대조" data-d="고난도">
+      <article class="lecture" data-g="대조" data-d="고난도" data-area="융합" data-subarea="수학·과학 · 철학·논리">
         <div class="lecture-meta">
           <span class="lec-no">52강</span>
+          <span class="chip chip-area">융합</span>
           <span class="chip chip-frame">대조</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 비교</span>
+          <span class="lec-subarea">보조 제재: 수학·과학 · 철학·논리</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=FVl1gVmflsg" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>고전 논리와 LP｜참이면서 거짓일 수도 있을까? (9월 모평)</a></h3>
         <p class="lecture-goal">고전 논리와 LP에서 진릿값을 판단하는 기준의 차이를 파악한다. 전건 긍정 규칙이 성립하지 않는 사례를 통해 논리적 오류를 판정한다.</p>
       </article>
-      <article class="lecture" data-g="부분" data-d="고난도">
+      <article class="lecture" data-g="부분" data-d="고난도" data-area="기술" data-subarea="수학·과학">
         <div class="lecture-meta">
           <span class="lec-no">53강</span>
+          <span class="chip chip-area">기술</span>
           <span class="chip chip-frame">부분</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 결과</span>
+          <span class="lec-subarea">보조 제재: 수학·과학</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=Fy4-VYaVSXQ" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>인공 신경망｜가중치 하나가 바뀌면 최종 출력도 바뀔까? (6월 모평)</a></h3>
         <p class="lecture-goal">한 입력의 영향이 다음 단계로 전달되는 조건을 추적하고 중간값의 변화와 최종 판정을 구별한다.</p>
       </article>
-      <article class="lecture" data-g="부분" data-d="고난도">
+      <article class="lecture" data-g="부분" data-d="고난도" data-area="수학·과학" data-subarea="기술">
         <div class="lecture-meta">
           <span class="lec-no">54강</span>
+          <span class="chip chip-area">수학·과학</span>
           <span class="chip chip-frame">부분</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 전체</span>
+          <span class="lec-subarea">보조 제재: 기술</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=hqELaB1DqNc" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>엔트로피 부호화｜한 기호의 길이와 평균 길이는 함께 줄어들까? (수능)</a></h3>
         <p class="lecture-goal">기호별 길이에 출현 빈도를 반영한다. 한 기호가 짧아졌다는 사실로 전체 효율을 단정한 선지를 고친다.</p>
       </article>
-      <article class="lecture" data-g="부분" data-d="고난도">
+      <article class="lecture" data-g="부분" data-d="고난도" data-area="수학·과학" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">55강</span>
+          <span class="chip chip-area">수학·과학</span>
           <span class="chip chip-frame">부분</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 비교</span>
@@ -781,19 +937,22 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=mF95qLBiFmg" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>기초 대사량｜몸 전체와 체중당 대사량은 왜 다르게 변할까? (수능)</a></h3>
         <p class="lecture-goal">단위 체중당 값의 분모를 확인한다. 몸 전체의 증가를 단위당 증가로 옮겨 적은 선지를 판정한다.</p>
       </article>
-      <article class="lecture" data-g="전체" data-d="고난도">
+      <article class="lecture" data-g="전체" data-d="고난도" data-area="인문·예술" data-subarea="철학·논리">
         <div class="lecture-meta">
           <span class="lec-no">56강</span>
+          <span class="chip chip-area">인문·예술</span>
           <span class="chip chip-frame">전체</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 대조</span>
+          <span class="lec-subarea">보조 제재: 철학·논리</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=RfAxOILwxd4" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>헤겔의 미학｜예술의 자리는 철학 체계와 맞아떨어질까? (수능)</a></h3>
         <p class="lecture-goal">체계가 요구하는 전개 순서를 복원하고 예술에 관한 개별 설명이 그 순서와 일치하는지 판단한다.</p>
       </article>
-      <article class="lecture" data-g="전체" data-d="고난도">
+      <article class="lecture" data-g="전체" data-d="고난도" data-area="철학·논리" data-subarea="">
         <div class="lecture-meta">
           <span class="lec-no">57강</span>
+          <span class="chip chip-area">철학·논리</span>
           <span class="chip chip-frame">전체</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 원인</span>
@@ -801,12 +960,14 @@
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=KjHtKxeIxfE" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>논리실증주의와 콰인｜예측이 틀리면 어떤 믿음을 고쳐야 할까? (수능)</a></h3>
         <p class="lecture-goal">가설과 보조 전제를 묶어 예측의 근거를 복원한다. 반례가 특정 가설 하나만을 겨냥하는지 검토한다.</p>
       </article>
-      <article class="lecture" data-g="전체" data-d="고난도">
+      <article class="lecture" data-g="전체" data-d="고난도" data-area="과학기술" data-subarea="수학·과학">
         <div class="lecture-meta">
           <span class="lec-no">58강</span>
+          <span class="chip chip-area">과학기술</span>
           <span class="chip chip-frame">전체</span>
           <span class="chip lv-hard">고난도</span>
           <span class="lec-also">함께 볼 틀 결과</span>
+          <span class="lec-subarea">보조 제재: 수학·과학</span>
         </div>
         <h3 class="lecture-title"><a href="https://www.youtube.com/watch?v=qxRYBu_caeE" target="_blank" rel="noopener"><span class="yt-mark" aria-hidden="true">▶</span>이식편｜한 가지 거부 반응을 막으면 이식은 성공할까? (수능)</a></h3>
         <p class="lecture-goal">이식 성공에 관여하는 조건을 모아 한 장애의 제거와 모든 조건의 충족을 구별한다.</p>
@@ -841,17 +1002,25 @@
   (function () {
     var frame = document.getElementById("frame-filter");
     var level = document.getElementById("level-filter");
+    var area = document.getElementById("area-filter");
+    var subarea = document.getElementById("subarea-toggle");
     var query = document.getElementById("lecture-search");
     var count = document.getElementById("lecture-count");
     var empty = document.getElementById("empty-state");
     var cards = Array.prototype.slice.call(document.querySelectorAll("article.lecture"));
+    function inSubarea(card, a) {
+      return (card.dataset.subarea || "").split(" · ").some(function (part) { return part.trim() === a; });
+    }
     function applyFilter() {
       var f = frame.value;
       var l = level.value;
+      var a = area.value;
+      var withSub = subarea.checked;
       var q = query.value.trim().toLowerCase();
       var shown = 0;
       cards.forEach(function (card) {
-        var visible = !((f && card.dataset.g !== f) || (l && card.dataset.d !== l) || (q && card.textContent.toLowerCase().indexOf(q) === -1));
+        var areaOk = !a || card.dataset.area === a || (withSub && inSubarea(card, a));
+        var visible = areaOk && !((f && card.dataset.g !== f) || (l && card.dataset.d !== l) || (q && card.textContent.toLowerCase().indexOf(q) === -1));
         card.hidden = !visible;
         if (visible) shown += 1;
       });
@@ -864,6 +1033,8 @@
     }
     frame.addEventListener("change", applyFilter);
     level.addEventListener("change", applyFilter);
+    area.addEventListener("change", applyFilter);
+    subarea.addEventListener("change", applyFilter);
     query.addEventListener("input", applyFilter);
     applyFilter();
   })();
