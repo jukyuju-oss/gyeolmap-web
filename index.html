@@ -202,7 +202,7 @@
   .sample-result .reading-summary .text-accent { color: #93C5FD; font-weight: 800; }
   .mind-map .map-accent { font-weight: 800; }
   .schema-section { padding-block: clamp(1.1rem, 2.4vw, 1.9rem); }
-  .schema-title, .criteria-title {
+  .schema-title {
     padding: clamp(.55rem, 1.3vw, .85rem) .75rem;
     border: 2px solid var(--teal);
     border-radius: .65rem;
@@ -214,72 +214,6 @@
     gap: clamp(.4rem, 1.4vw, .85rem);
     row-gap: clamp(.55rem, 1.5vw, .9rem);
     margin-top: clamp(.6rem, 1.4vw, 1rem);
-  }
-  /* 4가지 선지 판정 기준 */
-  .criteria-section { padding-block: 0 clamp(1.1rem, 2.4vw, 1.9rem); }
-  .criteria-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(.4rem, 1.4vw, .85rem);
-    margin: clamp(.6rem, 1.4vw, 1rem) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .criteria-card {
-    display: grid;
-    align-content: start;
-    justify-items: center;
-    gap: clamp(.25rem, .8vw, .45rem);
-    min-width: 0;
-    padding: clamp(.7rem, 1.5vw, 1.05rem) clamp(.4rem, 1.2vw, .85rem);
-    border: 2px solid var(--teal);
-    border-radius: .65rem;
-    background: #fff;
-    text-align: center;
-  }
-  .criteria-name {
-    font-size: clamp(1.5rem, 1.2rem + .85vw, 1.85rem);
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -.03em;
-    color: var(--navy);
-  }
-  .criteria-question {
-    margin: 0;
-    font-size: clamp(1.02rem, .92rem + .42vw, 1.3rem);
-    font-weight: 700;
-    line-height: 1.4;
-    color: #0b6e66;
-    text-wrap: balance;
-  }
-  .criteria-elements {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: .3rem .32rem;
-    margin: .05rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .criteria-elements li {
-    padding: .02rem .5rem;
-    border: 1.5px solid rgba(16, 165, 150, .5);
-    border-radius: 999px;
-    background: var(--mint);
-    color: #465366;
-    font-size: clamp(.86rem, .8rem + .25vw, 1rem);
-    font-weight: 600;
-    line-height: 1.55;
-    white-space: nowrap;
-  }
-  @media (max-width: 46rem) {
-    .criteria-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .criteria-elements {
-      display: grid;
-      grid-template-columns: repeat(2, auto);
-      justify-content: center;
-      justify-items: center;
-    }
   }
   .trial.section { padding-block: clamp(1.2rem, 2.8vw, 2rem); }
   .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 0; width: 100%; margin-top: 1.45rem; }
@@ -658,52 +592,6 @@
         </details>
         <span class="frame-guide-hint">누르세요</span>
       </div>
-    </div>
-  </section>
-
-  <section class="section schema-section criteria-section" aria-labelledby="criteria-title">
-    <div class="wrap">
-      <h2 class="criteria-title" id="criteria-title">4가지 선지 판정 기준</h2>
-      <ul class="criteria-grid" aria-labelledby="criteria-title">
-        <li class="criteria-card">
-          <h3 class="criteria-name">대상</h3>
-          <p class="criteria-question">누구의 무엇인가?</p>
-          <ul class="criteria-elements" aria-label="대상 세부 판정 요소">
-            <li>주체</li>
-            <li>객체</li>
-            <li>개념</li>
-            <li>관점</li>
-          </ul>
-        </li>
-        <li class="criteria-card">
-          <h3 class="criteria-name">속성</h3>
-          <p class="criteria-question">어떠한 성질을 지니는가?</p>
-          <ul class="criteria-elements" aria-label="속성 세부 판정 요소">
-            <li>양</li>
-            <li>질</li>
-          </ul>
-        </li>
-        <li class="criteria-card">
-          <h3 class="criteria-name">양태</h3>
-          <p class="criteria-question">어떤 양태로 성립하는가?</p>
-          <ul class="criteria-elements" aria-label="양태 세부 판정 요소">
-            <li>가능</li>
-            <li>필연</li>
-            <li>허용</li>
-            <li>의무</li>
-          </ul>
-        </li>
-        <li class="criteria-card">
-          <h3 class="criteria-name">논리</h3>
-          <p class="criteria-question">논리적으로 타당한가?</p>
-          <ul class="criteria-elements" aria-label="논리 세부 판정 요소">
-            <li>조건</li>
-            <li>전제</li>
-            <li>결론</li>
-            <li>논리적 오류</li>
-          </ul>
-        </li>
-      </ul>
     </div>
   </section>
 
