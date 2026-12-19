@@ -526,11 +526,14 @@
   .result-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.1rem; }
   .result-actions .button { margin-top: 0; }
   .result-summary .result-note { margin-top: .65rem; font-size: .95rem; line-height: 1.5; color: #465366; }
-  /* 기출 해설 서비스 준비 중 안내 */
-  .exam-search .exam-search-ready { margin: 0 0 .5rem; }
+  /* 기출 해설 제목·안내 */
+  .exam-search .exam-search-ready { margin: 0 0 .55rem; }
   .exam-search-badge { display: inline-block; padding: .2rem .7rem; border: 1.5px solid var(--orange); border-radius: 999px; color: #FCD34D; font-size: 1.02rem; font-weight: 800; line-height: 1.5; }
+  .exam-search .exam-search-title { margin: 0; color: #fff; font-size: clamp(1.65rem, 1.3rem + 1.3vw, 2.4rem); font-weight: 800; line-height: 1.28; letter-spacing: -.035em; text-wrap: balance; }
+  .exam-search .exam-search-lead { margin: .45rem 0 0; color: var(--mint); font-size: clamp(1.1rem, 1rem + .45vw, 1.4rem); font-weight: 700; line-height: 1.5; }
   @media (max-width: 40rem) {
     .exam-search-badge { font-size: .98rem; }
+    .exam-search .exam-search-lead { margin-top: .4rem; }
   }
 </style>
 </head>
@@ -592,11 +595,13 @@
     </div>
   </section>
 
-  <section class="section trial" id="trial" aria-label="무료 체험">
+  <section class="section trial" id="trial" aria-labelledby="exam-search-title">
     <div class="wrap">
       <div class="exam-search">
+        <p class="exam-search-ready" id="exam-search-ready"><span class="exam-search-badge">1월 정식 오픈 예정 · 준비 중</span></p>
+        <h2 class="exam-search-title" id="exam-search-title">수능 비문학 기출 해설</h2>
+        <p class="exam-search-lead">지문 구조 분석부터 문항별 해설, 자체 출제 8문항까지</p>
         <form class="trial-form" id="trial-form" autocomplete="off" aria-describedby="exam-search-ready exam-search-note">
-          <p class="exam-search-ready" id="exam-search-ready"><span class="exam-search-badge">기출 해설 서비스 준비 중</span></p>
           <p class="trial-note exam-search-note" id="exam-search-note">2020~2027학년도 6월·9월 모의평가 · 수능 비문학(독서) 지문 (첫 문장 일부만 입력해도 됩니다)</p>
           <div class="exam-search-controls">
             <input id="exam-first-line" type="search" aria-label="기출 지문 첫 문장" placeholder="기출 지문 첫 문장을 입력하세요." required maxlength="300">
