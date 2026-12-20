@@ -385,7 +385,9 @@
   @media (max-width: 31rem) {
     .frame-guide th, .frame-guide td { padding: .4rem .35rem; }
   }
-  .site-footer { padding-block: clamp(1.4rem, 3.2vw, 2.2rem); border-top: 1px solid rgba(20, 33, 61, .16); }
+  /* 푸터 하단 여백: 모바일 브라우저(삼성 인터넷 등)의 '맨 위로 이동' 플로팅 버튼(약 3.5rem + 여백)이
+     '이용약관·개인정보 처리방침' 링크를 가리지 않도록 버튼 높이만큼 아래를 비워 둔다. */
+  .site-footer { --footer-pad: clamp(1.4rem, 3.2vw, 2.2rem); padding-block: var(--footer-pad); padding-bottom: calc(var(--footer-pad) + 5rem); border-top: 1px solid rgba(20, 33, 61, .16); }
   .site-footer .footer-heading { margin-bottom: .35rem; font-size: 1.18rem; letter-spacing: 0; color: var(--navy); }
   .site-footer .disclaimer { max-width: 60rem; font-size: 1.12rem; line-height: 1.65; color: var(--navy); opacity: .85; }
   .site-footer .disclaimer + .disclaimer { margin-top: .45rem; }
