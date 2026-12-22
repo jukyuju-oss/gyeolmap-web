@@ -14,6 +14,7 @@
 <meta property="og:url" content="https://gyeolmap.kr/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14213D">
+<meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -24,12 +25,16 @@
     --mint: #E3F6F3;
     --mint-accent: #6EE7B7;
     --ivory: #F5F0E6;
+    --navy-deep: #0E1A33;
+    color-scheme: dark;
     font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
   }
   * { box-sizing: border-box; }
+  img, svg { max-width: 100%; }
+  img { height: auto; }
   body {
     margin: 0;
-    background: var(--mint);
+    background: var(--navy-deep);
     color: var(--navy);
     font-size: 1.25rem;
     font-weight: 500;
@@ -39,7 +44,7 @@
   }
   h1, h2, h3, p { margin: 0; }
   h1, h2, h3 { line-height: 1.3; font-weight: 800; }
-  h1 { font-size: clamp(1.85rem, 1.5rem + 2.3vw, 3.7rem); letter-spacing: -.045em; text-wrap: balance; }
+  h1 { font-size: clamp(1.75rem, 6.2vw, 3.5rem); letter-spacing: -.045em; text-wrap: balance; }
   h2 { font-size: clamp(1.95rem, 1.45rem + 1.7vw, 3rem); letter-spacing: -.04em; text-wrap: balance; }
   h3 { font-size: 1.45rem; }
   .wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
@@ -227,11 +232,12 @@
     margin-top: clamp(.6rem, 1.4vw, 1rem);
   }
   .trial.section { padding-block: clamp(1.2rem, 2.8vw, 2rem); }
-  .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 0; width: 100%; margin-top: 1.45rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: .6rem; width: 100%; margin-top: 1.45rem; }
   .hero-actions .button {
-    width: 100%;
+    flex: 1 1 9rem;
+    width: auto;
     min-width: 0;
-    max-width: none;
+    max-width: 100%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -241,29 +247,14 @@
     font-size: clamp(1.1rem, .95rem + 1.15vw, 2.35rem);
     font-weight: 800;
     line-height: 1.25;
-    white-space: nowrap;
   }
-  .hero-actions .trial-open {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-  }
-  .hero-actions .hero-sample {
-    margin-left: 0;
-    border-left-width: 0;
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-    box-shadow: 0 9px 22px rgba(20, 33, 61, .34), 0 4px 0 #0b7c71;
-    column-gap: .24em;
-  }
+  .hero-actions .hero-sample { column-gap: .24em; }
   .hero-sample .play-icon { flex: 0 0 auto; display: block; width: .6em; height: .68em; }
-  .trial-open {
-    box-shadow: 0 9px 22px rgba(20, 33, 61, .34), 0 4px 0 #b45309;
-    border-color: #b45309;
-  }
+  .trial-open { box-shadow: 0 9px 22px rgba(14, 26, 51, .34), 0 4px 0 #D97706; }
   .trial-open:hover { background: #fbbf24; }
-  .trial-open:active { transform: translateY(2px); box-shadow: 0 4px 12px rgba(20, 33, 61, .3), 0 2px 0 #b45309; }
-  .hero-sample { background: var(--mint); border-color: var(--teal); }
-  .hero-sample:hover { background: var(--teal); }
+  .trial-open:active { transform: translateY(2px); box-shadow: 0 4px 12px rgba(14, 26, 51, .3), 0 2px 0 #D97706; }
+  .hero-sample { background: transparent; border-color: var(--mint-accent); color: #fff; }
+  .hero-sample:hover { background: rgba(110, 231, 183, .16); }
   @media (min-width: 56.25rem) {
     .hero .wrap { width: min(100% - 2rem, 86rem); }
     .hero-layout {
@@ -292,8 +283,8 @@
   .consent-link:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; border-radius: .2rem; }
   .member-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
   .member-actions .button { margin-top: .7rem; }
-  .kakao-button { background: #fee500; border-color: #fee500; color: #191919; margin-top: .25rem; padding: .7rem 1.35rem; font-size: 1.15rem; }
-  .kakao-button:disabled { opacity: .6; cursor: not-allowed; }
+  .kakao-button { margin-top: .25rem; padding: .7rem 1.35rem; font-size: 1.15rem; }
+  .kakao-button:disabled { background: transparent; border-color: rgba(245, 240, 230, .5); color: var(--ivory); cursor: not-allowed; }
   #member-reading { margin-top: 1rem; }
   #member-reading-text { white-space: pre-wrap; }
   .yt-bottom-card {
@@ -304,9 +295,9 @@
     gap: .85rem;
     margin-top: 1.6rem;
     padding: clamp(1.25rem, 3vw, 2rem);
-    border: 3px solid #0d9488;
+    border: 2px solid var(--teal);
     border-radius: 1rem;
-    background: linear-gradient(135deg, #14213d, #1d3557);
+    background: var(--navy);
     color: #fff;
   }
   .yt-bottom-btn {
@@ -316,14 +307,15 @@
     gap: .5rem;
     padding: .9rem 1.4rem;
     border-radius: .65rem;
-    background: #dc2626;
-    color: #fff;
+    border: 2px solid var(--orange);
+    background: var(--orange);
+    color: var(--navy);
     font-weight: 800;
     font-size: 1.25rem;
     padding: .8rem 1.5rem;
     text-decoration: none;
   }
-  .yt-bottom-btn:hover { background: #b91c1c; }
+  .yt-bottom-btn:hover { background: #fbbf24; }
   .yt-bottom-btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
   .yt-roadmap-btn {
     display: inline-flex;
@@ -331,15 +323,15 @@
     justify-content: center;
     gap: .5rem;
     padding: .8rem 1.5rem;
-    border: 2px solid #6EE7B7;
+    border: 2px solid var(--mint-accent);
     border-radius: .65rem;
-    background: var(--mint);
-    color: var(--navy);
+    background: transparent;
+    color: #fff;
     font-weight: 800;
     font-size: 1.25rem;
     text-decoration: none;
   }
-  .yt-roadmap-btn:hover { background: var(--teal); }
+  .yt-roadmap-btn:hover { background: rgba(110, 231, 183, .16); }
   .yt-roadmap-btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
   @media (max-width: 46rem) {
     .yt-bottom-btn, .yt-roadmap-btn { width: 100%; max-width: 26rem; }
@@ -450,7 +442,6 @@
     .hero { padding-block: 1rem 1.35rem; }
     .hero-copy { margin-top: 1rem; }
     .brand-lockup { width: min(100%, 15.5rem); }
-    .hero h1 { font-size: clamp(1.85rem, 7vw, 2.4rem); }
     .hero .subtitle { margin-top: .7rem; font-size: clamp(1.3rem, 5.1vw, 1.55rem); line-height: 1.45; }
     .hero .intro-points { margin-top: .7rem; gap: .4rem; font-size: 1.22rem; line-height: 1.55; }
     .member-panel p, .membership aside p, .schema-dialog p { font-size: 1.15rem; }
@@ -465,7 +456,7 @@
     .frame-guide[open] ~ .frame-guide-hint { display: none; }
     .schema-choice { min-height: 3.15rem; padding: .55rem .35rem; font-size: 1.2rem; }
     .hero .hero-actions { margin-top: .95rem; }
-    .hero .hero-actions .button { padding-block: .88rem; padding-inline: .55rem; font-size: clamp(1.08rem, .52rem + 3.1vw, 1.45rem); }
+    .hero .hero-actions .button { padding-block: .88rem; padding-inline: .75rem; font-size: clamp(1.08rem, .52rem + 3.1vw, 1.45rem); }
     .kakao-button { padding: .6rem 1.1rem; font-size: 1.05rem; }
     .yt-bottom-btn { padding: .7rem 1.2rem; font-size: 1.1rem; }
     .yt-roadmap-btn { padding: .7rem 1.2rem; font-size: 1.1rem; }
@@ -484,7 +475,6 @@
     .frame-guide-wrap { --frame-guide-h: 2.81rem; }
     .frame-guide-label { font-size: 1.2rem; padding: .5rem .35rem; }
     .schema-choice { min-height: 2.9rem; padding: .48rem .3rem; font-size: 1.2rem; }
-    .hero .hero-actions .button { padding-inline: .25rem; }
   }
   /* 8가지 틀 팝업: 관련 독서 훈련 */
   .frame-lectures { margin-top: 1rem; padding-top: .9rem; border-top: 2px solid var(--teal); }
@@ -562,6 +552,37 @@
   .study-block .study-summary { margin-top: .75rem; padding: .55rem .75rem; border-left: 4px solid var(--teal); border-radius: .5rem; background: #fff; }
   .study-block .frame-table { background: #fff; }
   .study-block .frame-table th, .study-block .frame-table td { padding: .45rem .6rem; font-size: 1.05rem; line-height: 1.55; }
+  /* 남색 두 톤(#14213D · #0E1A33) 바탕: 틀 선택 · 회원 혜택 · 푸터 */
+  .schema-section, .membership { background: var(--navy-deep); color: #fff; }
+  .schema-choice { background: transparent; border-color: var(--mint-accent); color: #fff; box-shadow: 0 3px 0 rgba(16, 165, 150, .7); }
+  .schema-choice:hover { background: rgba(110, 231, 183, .16); box-shadow: 0 3px 0 rgba(16, 165, 150, .7); }
+  .schema-choice:active { box-shadow: none; }
+  .schema-section .schema-choice:focus-visible, .schema-section .frame-guide > summary:focus-visible, .membership .button:focus-visible, .membership .consent-link:focus-visible, .site-footer button:focus-visible, .site-footer summary:focus-visible { outline-color: var(--mint-accent); }
+  .frame-guide-label { border-color: var(--mint-accent); color: #fff; }
+  .frame-guide-hint { color: var(--ivory); }
+  .membership { border-top: 0; }
+  .member-panel { background: var(--navy); }
+  .benefit-check, .consent-link { color: var(--mint-accent); }
+  .consent-link:hover { color: #fff; }
+  .member-prep { border-top-color: rgba(245, 240, 230, .2); }
+  .member-panel .member-prep p, .membership-note, .member-panel .membership-note { color: #C5CEDD; }
+  .member-panel .member-prep .member-prep-title { color: #fff; }
+  .member-trial { margin-top: 1rem; padding: .9rem 1rem 1rem; border: 2px solid var(--orange); border-radius: .75rem; background: var(--navy-deep); }
+  .member-panel .member-trial p { margin-top: 0; font-weight: 700; }
+  .member-trial .button { margin-top: .7rem; }
+  .membership .sample-button { background: transparent; border-color: var(--mint-accent); color: #fff; }
+  .membership .sample-button:hover { background: rgba(110, 231, 183, .16); }
+  .site-footer { background: var(--navy); border-top: 2px solid var(--teal); color: #fff; }
+  .site-footer .footer-heading, .site-footer .footer-credo, .site-footer .footer-copyright { color: #fff; }
+  .site-footer .disclaimer { color: var(--ivory); }
+  .site-footer .footer-ip, .site-footer .footer-note { color: #C5CEDD; }
+  .site-footer details.footer-block > summary { cursor: pointer; width: fit-content; max-width: 100%; padding-block: .3rem; }
+  .site-footer details.footer-block > summary .footer-heading { display: inline; margin: 0; }
+  .site-footer details.footer-block[open] > summary { margin-bottom: .35rem; }
+  .footer-links button { background: transparent; border: 2px solid var(--mint-accent); color: #fff; }
+  .footer-links button:hover { background: rgba(110, 231, 183, .16); }
+  .hero-emblem-mobile { display: block; width: 70%; max-width: 20rem; margin: 1rem auto 0; }
+  @media (min-width: 56.25rem) { .hero-emblem-mobile { display: none; } }
 </style>
 </head>
 <body>
@@ -572,6 +593,7 @@
       <div class="hero-layout">
       <div class="hero-copy">
         <h1 id="main-title"><span class="hero-title-accent">결맵</span>을 따라가면 수능 비문학의 길이 보입니다.</h1>
+        <img class="hero-emblem-mobile" src="/gyeolmap-hero-illustration.svg" alt="" width="480" height="384" aria-hidden="true" />
         <p class="subtitle">8가지 독해의 틀로 지문의 구조를 읽고, 출제 원리로 정답과 오답을 가려냅니다.</p>
         <ul class="intro-points">
           <li><strong>6월·9월 모의평가 및 수능 기출 분석</strong></li>
@@ -970,9 +992,13 @@
           <p class="member-prep-title"><strong>학습 전 준비해 주세요.</strong></p>
           <p>저작권 보호를 위해 기출 지문과 문항의 원문은 제공하지 않습니다. 해당 시험지를 펼쳐 놓고 결맵과 함께 공부하세요.</p>
         </div>
+        <div class="member-trial">
+          <p>로그인 없이 샘플 한 세트를 지금 바로 풀어 볼 수 있습니다.</p>
+          <button class="button trial-open" id="member-trial" type="button" aria-controls="sample-pane">체험하기</button>
+        </div>
         <div id="member-sign-in">
           <label class="member-consent"><input type="checkbox" id="member-consent"> <span>만 14세 이상이며 <button type="button" class="consent-link" data-legal-dialog="terms-dialog">이용약관</button>·<button type="button" class="consent-link" data-legal-dialog="privacy-dialog">개인정보 처리방침</button>에 동의합니다</span></label>
-          <button class="button kakao-button" id="kakao-sign-in" type="button" disabled>카카오로 무료 시작하기</button>
+          <button class="button kakao-button" id="kakao-sign-in" type="button" disabled>1월 초 오픈 예정</button>
         </div>
         <div id="member-library" hidden>
           <p id="member-session">카카오 로그인 중</p>
@@ -984,7 +1010,7 @@
           <ul id="member-history-list" hidden></ul>
           <article id="member-reading" hidden><h4 id="member-reading-title"></h4><p id="member-reading-text"></p></article>
         </div>
-        <p id="member-status" role="status">카카오 로그인은 연결 준비 중입니다.</p>
+        <p id="member-status" role="status">카카오 로그인은 1월 초에 열립니다.</p>
         <p class="membership-note">※ 무료 학습 범위와 운영 정책은 추후 변경될 수 있습니다.</p>
       </div>
       <aside id="analytics-controls" hidden aria-label="선택적 방문 통계">
@@ -996,7 +1022,7 @@
 
       <div class="yt-bottom-card">
         <a class="yt-bottom-btn" href="https://www.youtube.com/@SQ3R" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> 수능 독서 3점 문항 핵심 강의 보기</a>
-        <a class="yt-roadmap-btn" href="lectures.html"><span aria-hidden="true">📚</span> 비문학 독서 훈련 58강 로드맵</a>
+        <a class="yt-roadmap-btn" href="lectures.html"><span aria-hidden="true">▶</span> 비문학 독서 훈련 58강 로드맵</a>
       </div>
     </div>
   </section>
@@ -1146,18 +1172,18 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-block">
-      <h2 class="footer-heading">콘텐츠 제작 및 검수</h2>
+    <details class="footer-block">
+      <summary><h2 class="footer-heading">콘텐츠 제작 및 검수</h2></summary>
       <p class="footer-credo">독해에는 틀이 있고, 출제에는 원리가 있으며, 해설에는 근거가 있습니다.</p>
       <p class="disclaimer">결맵의 모든 지문 분석과 문항 출제, 해설은 결맵이 독자적으로 정립한 독해·출제·해설 원리에 기반합니다. 인공지능은 이러한 원리를 구현하는 도구로 활용되며, 모든 콘텐츠는 자체 검수 절차를 거쳐 확정됩니다.</p>
       <p class="disclaimer">결맵의 해설과 자체 출제 문항은 독해력 향상을 위한 학습 자료이며, 한국교육과정평가원의 공식 해설이 아닙니다.</p>
       <p class="footer-note">※ 본 자료는 학습 참고용이며, 실제 시험 채점 기준과는 다를 수 있습니다.</p>
-    </div>
-    <div class="footer-block">
-      <h2 class="footer-heading">지식재산권 안내</h2>
+    </details>
+    <details class="footer-block">
+      <summary><h2 class="footer-heading">지식재산권 안내</h2></summary>
       <p class="footer-ip">• 상표 출원 <span class="ip-no">제40-2026-0273883호</span> · 특허 출원 <span class="ip-no">제10-2026-0260876호</span>, <span class="ip-no">제10-2026-0260890호</span></p>
       <p class="disclaimer">결맵이 직접 제작한 해설, 문항 및 독해 지도 등은 관련 법령에 따라 보호됩니다. 법령상 허용되는 경우를 제외하고, 권리자의 사전 허락 없는 무단 복제·배포·전송·자동 수집(크롤링) 및 상업적 이용을 금지합니다. 인공지능 학습 및 데이터베이스 구축을 위한 무단 수집·이용도 금지합니다.</p>
-    </div>
+    </details>
     <p class="footer-copyright">© 2026 결맵. All rights reserved.</p>
     <nav class="footer-links" aria-label="서비스 약관">
       <button type="button" data-legal-dialog="terms-dialog">이용약관</button>
@@ -1222,6 +1248,8 @@
     }
   }
   heroTrial.addEventListener("click", () => setSampleOpen(true, heroTrial));
+  const memberTrial = document.getElementById("member-trial");
+  memberTrial.addEventListener("click", () => setSampleOpen(true, memberTrial));
   document.getElementById("close-sample").addEventListener("click", () => setSampleOpen(false));
 
   const questionCards = [...result.querySelectorAll(".quiz")];
