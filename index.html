@@ -4,10 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>결맵 | 국어 비문학 독해 도우미</title>
-<link rel="icon" type="image/png" href="assets/gyeolmap-logo-badge.png">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/gyeolmap-logo-badge-64.png">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/gyeolmap-logo-badge-192.png">
-<link rel="apple-touch-icon" href="assets/gyeolmap-logo-badge-192.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="결맵 · 수능 비문학 독해 훈련">
+<meta property="og:description" content="결맵을 따라가면 수능 비문학의 길이 보입니다.">
+<meta property="og:image" content="https://gyeolmap.kr/og-image-1200x630.png">
+<meta property="og:url" content="https://gyeolmap.kr/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14213D">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -16,6 +22,8 @@
     --teal: #10A596;
     --orange: #F59E0B;
     --mint: #E3F6F3;
+    --mint-accent: #6EE7B7;
+    --ivory: #F5F0E6;
     font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
   }
   * { box-sizing: border-box; }
@@ -37,8 +45,9 @@
   .wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
   .hero, .trial { background: var(--navy); color: var(--mint); }
   .hero { border-bottom: .5rem solid var(--teal); padding-block: 1.4rem clamp(3rem, 8vw, 7rem); }
-  .brand { display: flex; align-items: center; gap: .5rem; font-size: 1.95rem; font-weight: 800; }
-  .brand-logo { flex: 0 0 auto; display: block; width: 2.8rem; height: 2.8rem; border-radius: 50%; box-shadow: 0 0 0 2px rgba(241, 245, 249, .28); }
+  .brand { display: flex; align-items: center; margin: 0; line-height: 1; }
+  .brand a { display: inline-block; max-width: 100%; border-radius: .25rem; }
+  .brand-lockup { display: block; width: min(100%, 18.5rem); height: auto; }
   .hero-copy { margin-top: clamp(2rem, 7vw, 5rem); }
   .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr); }
   .hero-emblem { display: none; }
@@ -48,8 +57,10 @@
   .intro-points li { position: relative; padding-left: 1.35rem; }
   .intro-points li::before { content: ""; position: absolute; left: .1rem; top: .62em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--teal); }
   .hero h1, .hero .intro-points { color: #fff; }
-  .hero-title-accent { color: #FCD34D; }
-  .hero .intro-points strong { color: #6EE7B7; font-weight: 800; }
+  .hero .subtitle { color: var(--ivory); }
+  .hero-title-accent { color: var(--orange); }
+  .hero .intro-points li::before { background: var(--mint-accent); }
+  .hero .intro-points strong { color: var(--mint-accent); font-weight: 800; }
   .button {
     display: inline-block;
     margin-top: 1.6rem;
@@ -256,12 +267,12 @@
   @media (min-width: 56.25rem) {
     .hero .wrap { width: min(100% - 2rem, 86rem); }
     .hero-layout {
-      grid-template-columns: minmax(0, 1fr) clamp(15.5rem, 15vw, 17rem);
+      grid-template-columns: minmax(0, 1fr) clamp(17rem, 27vw, 30rem);
       align-items: center;
       gap: clamp(1.25rem, 2.2vw, 2.5rem);
     }
     .hero-emblem { display: flex; align-items: center; justify-content: center; margin: 0; }
-    .hero-emblem img { display: block; width: 100%; max-width: 17rem; height: auto; opacity: .9; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .35)); }
+    .hero-emblem img { display: block; width: 100%; max-width: 30rem; height: auto; }
   }
   .membership { border-top: 2px solid var(--teal); }
   #membership-title { font-size: clamp(1.55rem, 1.3rem + .95vw, 2.05rem); }
@@ -438,8 +449,7 @@
   @media (max-width: 40rem) {
     .hero { padding-block: 1rem 1.35rem; }
     .hero-copy { margin-top: 1rem; }
-    .brand { gap: .45rem; font-size: 1.78rem; }
-    .brand-logo { width: 2.45rem; height: 2.45rem; }
+    .brand-lockup { width: min(100%, 15.5rem); }
     .hero h1 { font-size: clamp(1.85rem, 7vw, 2.4rem); }
     .hero .subtitle { margin-top: .7rem; font-size: clamp(1.3rem, 5.1vw, 1.55rem); line-height: 1.45; }
     .hero .intro-points { margin-top: .7rem; gap: .4rem; font-size: 1.22rem; line-height: 1.55; }
@@ -532,7 +542,7 @@
   .result-summary .result-note { margin-top: .65rem; font-size: .95rem; line-height: 1.5; color: #465366; }
   /* 기출 해설 제목·안내 */
   .exam-search .exam-search-ready { margin: 0 0 .55rem; }
-  .exam-search-badge { display: inline-block; padding: .2rem .7rem; border: 1.5px solid var(--orange); border-radius: 999px; color: #FCD34D; font-size: 1.02rem; font-weight: 800; line-height: 1.5; }
+  .exam-search-badge { display: inline-block; padding: .2rem .7rem; border: 1.5px solid var(--orange); border-radius: 999px; color: var(--orange); font-size: 1.02rem; font-weight: 800; line-height: 1.5; }
   .exam-search .exam-search-title { margin: 0; color: #fff; font-size: clamp(1.65rem, 1.3rem + 1.3vw, 2.4rem); font-weight: 800; line-height: 1.28; letter-spacing: -.035em; text-wrap: balance; }
   .exam-search .exam-search-lead { margin: .45rem 0 0; color: var(--mint); font-size: clamp(1.1rem, 1rem + .45vw, 1.4rem); font-weight: 700; line-height: 1.5; }
   @media (max-width: 40rem) {
@@ -558,7 +568,7 @@
 <main>
   <section class="hero" aria-labelledby="main-title">
     <div class="wrap">
-      <p class="brand"><img class="brand-logo" src="assets/gyeolmap-logo-badge.png" alt="" width="36" height="36" /> 결맵</p>
+      <p class="brand"><a href="/"><img class="brand-lockup" src="/gyeolmap-lockup-horizontal-dark.svg" alt="GYEOLMAP 결맵" width="256" height="28" /></a></p>
       <div class="hero-layout">
       <div class="hero-copy">
         <h1 id="main-title"><span class="hero-title-accent">결맵</span>을 따라가면 수능 비문학의 길이 보입니다.</h1>
@@ -571,7 +581,7 @@
         <div class="hero-actions"><button class="button trial-open" id="hero-trial" type="button" aria-controls="sample-pane" aria-expanded="false">체험하기</button><a class="button hero-sample" id="hero-lectures" href="lectures.html">독서 훈련 58강<svg class="play-icon" viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M2.1 1.9 10.5 7 2.1 12.1Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a></div>
       </div>
       <div class="hero-emblem" aria-hidden="true">
-        <img src="assets/gyeolmap-logo-hero.png" alt="" width="640" height="575" />
+        <img src="/gyeolmap-hero-illustration.svg" alt="" width="480" height="384" />
       </div>
       </div>
     </div>
