@@ -3,13 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>결맵 | 국어 비문학 독해 도우미</title>
+<title>결맵 | 수능 비문학 독해 훈련</title>
+<meta name="description" content="수능 비문학을 8가지 독해의 틀로 읽는 결맵. 최근 10년 6월·9월 모의평가와 수능 기출 해설, 출제 원리에 따른 추가 8문항, 지문 첫 문장 검색을 제공합니다. 결맵 독서연구소.">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="결맵 · 수능 비문학 독해 훈련">
-<meta property="og:description" content="결맵을 따라가면 수능 비문학의 길이 보입니다.">
+<meta property="og:title" content="결맵 | 수능 비문학 독해 훈련">
+<meta property="og:description" content="수능 비문학을 8가지 독해의 틀로 읽는 결맵. 최근 10년 6월·9월 모의평가와 수능 기출 해설, 출제 원리에 따른 추가 8문항, 지문 첫 문장 검색을 제공합니다. 결맵 독서연구소.">
+<meta name="twitter:title" content="결맵 | 수능 비문학 독해 훈련">
+<meta name="twitter:description" content="수능 비문학을 8가지 독해의 틀로 읽는 결맵. 최근 10년 6월·9월 모의평가와 수능 기출 해설, 출제 원리에 따른 추가 8문항, 지문 첫 문장 검색을 제공합니다. 결맵 독서연구소.">
 <meta property="og:image" content="https://gyeolmap.kr/og-image-1200x630.png">
 <meta property="og:url" content="https://gyeolmap.kr/">
 <meta name="twitter:card" content="summary_large_image">
@@ -130,7 +134,6 @@
   .exam-search .exam-search-note { margin: 0 0 .55rem; font-size: 1.02rem; color: var(--mint); opacity: .82; }
   #file-name[hidden], .blank-feedback[hidden] { display: none; }
   .blank-quiz { min-inline-size: 0; margin-inline: 0; }
-  .quiz-choices .button[aria-pressed="true"] { border-color: var(--navy); background: var(--orange); }
   .quiz-choices .button:focus-visible { outline-color: var(--navy); }
   .sample-preview {
     height: 60rem;
@@ -140,7 +143,6 @@
     border: 2px solid var(--teal);
     border-radius: .65rem;
   }
-  .sample-preview:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
   .quiz { overflow: visible; padding: 1.25rem; }
   .quiz summary { padding: .15rem .2rem; }
   .quiz .quiz-number {
@@ -163,8 +165,8 @@
   .quiz-context { margin: .75rem 0; padding: .75rem; border: 2px solid var(--teal); border-radius: .5rem; }
   .quiz .quiz-status:empty { margin: 0; }
   .quiz-status { font-weight: 800; }
-  .quiz-status[data-state="correct"] { color: #1D4ED8; }
-  .quiz-status[data-state="incorrect"] { color: #B91C1C; }
+  .quiz-status[data-state="correct"] { color: #0B6E63; }
+  .quiz-status[data-state="incorrect"] { color: #9A4A07; }
   .quiz-explanation { margin-top: .6rem; border-top: 2px solid var(--teal); }
   .quiz-explanation ol { list-style: none; padding: 0; }
   .quiz-explanation li + li { margin-top: .4rem; }
@@ -174,7 +176,7 @@
   .frame-table th, .frame-table td { border: 2px solid var(--teal); padding: .55rem .75rem; text-align: left; vertical-align: top; }
   .frame-table thead { background: var(--teal); }
   .frame-table th:first-child { white-space: nowrap; }
-  .mind-map .map-box ~ text .map-accent { fill: #1D4ED8; }
+  .mind-map .map-box ~ text .map-accent { fill: #0B6E63; }
   .schema-choice {
     min-height: 3.9rem;
     padding: .75rem .55rem;
@@ -214,18 +216,12 @@
   .schema-dialog .frame-source, .schema-dialog details p { margin-top: .65rem; }
   .schema-dialog .frame-overview { margin: .9rem 0; padding-inline-start: .8rem; border-inline-start: 3px solid var(--teal); }
   .schema-dialog summary { min-height: 2.75rem; padding: .45rem .55rem; cursor: pointer; font-size: calc(4em / 3); font-weight: 800; }
-  .text-accent { color: #1D4ED8; font-weight: 800; }
-  .sample-result .reading-summary .text-accent { color: #93C5FD; font-weight: 800; }
+  .text-accent { color: #0B6E63; font-weight: 800; }
+  .sample-result .reading-summary .text-accent { color: #0B6E63; font-weight: 800; }
   .mind-map .map-accent { font-weight: 800; }
   .schema-section { padding-block: clamp(1.1rem, 2.4vw, 1.9rem); }
-  .schema-title {
-    padding: clamp(.55rem, 1.3vw, .85rem) .75rem;
-    border: 2px solid var(--teal);
-    border-radius: .65rem;
-    font-size: clamp(1.25rem, 1.1rem + .65vw, 1.65rem);
-    font-weight: 500;
-    text-align: center;
-  }
+  .schema-title { font-size: clamp(1.65rem, 1.3rem + 1.3vw, 2.4rem); }
+  .schema-hint { margin-top: .4rem; color: var(--ivory); font-size: 1.05rem; }
   .schema-section .schema-grid {
     gap: clamp(.4rem, 1.4vw, .85rem);
     row-gap: clamp(.55rem, 1.5vw, .9rem);
@@ -256,7 +252,6 @@
   .hero-sample { background: transparent; border-color: var(--mint-accent); color: #fff; }
   .hero-sample:hover { background: rgba(110, 231, 183, .16); }
   @media (min-width: 56.25rem) {
-    .hero .wrap { width: min(100% - 2rem, 86rem); }
     .hero-layout {
       grid-template-columns: minmax(0, 1fr) clamp(17rem, 27vw, 30rem);
       align-items: center;
@@ -307,15 +302,15 @@
     gap: .5rem;
     padding: .9rem 1.4rem;
     border-radius: .65rem;
-    border: 2px solid var(--orange);
-    background: var(--orange);
-    color: var(--navy);
+    border: 2px solid var(--mint-accent);
+    background: transparent;
+    color: #fff;
     font-weight: 800;
     font-size: 1.25rem;
     padding: .8rem 1.5rem;
     text-decoration: none;
   }
-  .yt-bottom-btn:hover { background: #fbbf24; }
+  .yt-bottom-btn:hover { background: rgba(110, 231, 183, .16); }
   .yt-bottom-btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
   .yt-roadmap-btn {
     display: inline-flex;
@@ -371,19 +366,6 @@
     line-height: 1.3;
     white-space: nowrap;
   }
-  .frame-guide-hint {
-    position: absolute;
-    left: 50%;
-    top: calc(var(--frame-guide-h) / 2);
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-    cursor: default;
-    font-size: 1.3rem;
-    font-weight: 800;
-    color: var(--navy);
-    line-height: 1.2;
-    white-space: nowrap;
-  }
   .frame-guide .frame-symbol { color: #6D28D9; }
   @media (max-width: 31rem) {
     .frame-guide th, .frame-guide td { padding: .4rem .35rem; }
@@ -416,8 +398,8 @@
     .exam-search input { padding-inline: .5rem; }
     .exam-search input::placeholder { font-size: .875rem; }
   }
-  .exam-search .exam-search-submit { margin: 0; padding: .55rem .75rem; font-size: 1rem; border-color: var(--teal); background: var(--teal); }
-  .exam-search .exam-search-submit:hover { background: var(--mint); }
+  .exam-search .exam-search-submit { margin: 0; padding: .55rem .75rem; font-size: 1rem; border-color: var(--orange); background: var(--orange); color: var(--navy); }
+  .exam-search .exam-search-submit:hover { background: #fbbf24; }
   #exam-search-status:empty { margin: 0; }
   #exam-reading { margin-top: .85rem; }
   #exam-reading-text { white-space: pre-wrap; }
@@ -452,8 +434,6 @@
     .frame-guide-wrap { --frame-guide-h: 2.97rem; display: flex; align-items: flex-start; gap: .85rem; }
     .frame-guide { flex: 0 1 auto; min-width: 0; }
     .frame-guide-label { font-size: 1.2rem; padding: .58rem .85rem; }
-    .frame-guide-hint { position: static; transform: none; flex: 0 0 auto; margin-inline: auto; display: flex; align-items: center; justify-content: center; height: var(--frame-guide-h); font-size: 1.1rem; }
-    .frame-guide[open] ~ .frame-guide-hint { display: none; }
     .schema-choice { min-height: 3.15rem; padding: .55rem .35rem; font-size: 1.2rem; }
     .hero .hero-actions { margin-top: .95rem; }
     .hero .hero-actions .button { padding-block: .88rem; padding-inline: .75rem; font-size: clamp(1.08rem, .52rem + 3.1vw, 1.45rem); }
@@ -513,15 +493,15 @@
   .result-summary p { margin: 0; }
   .result-summary .result-title { margin: 0; font-size: clamp(1.5rem, 1.25rem + 1vw, 1.9rem); font-weight: 800; line-height: 1.3; }
   .result-summary .result-total { margin-top: .45rem; font-size: 1.3rem; font-weight: 800; line-height: 1.5; }
-  .result-summary .result-total strong { color: #1D4ED8; font-size: 1.25em; }
+  .result-summary .result-total strong { color: #0B6E63; font-size: 1.25em; }
   .result-sections { margin-top: .9rem; display: grid; gap: .5rem; }
   .result-section-row { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; padding: .55rem .7rem; border: 2px solid var(--teal); border-radius: .55rem; background: #fff; }
   .result-section-name { font-size: 1.12rem; font-weight: 800; }
   .result-section-score { margin-left: auto; font-size: 1.15rem; font-weight: 800; white-space: nowrap; }
   .result-marks { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: .3rem; list-style: none; margin: 0; padding: 0; }
   .result-mark { padding: .05rem .45rem; border-radius: .35rem; font-size: .95rem; font-weight: 800; line-height: 1.5; white-space: nowrap; }
-  .result-mark[data-state="correct"] { background: #D1FAE5; color: #065f46; }
-  .result-mark[data-state="incorrect"] { background: #FEE2E2; color: #991B1B; }
+  .result-mark[data-state="correct"] { background: #D1FAE5; color: #0B6E63; }
+  .result-mark[data-state="incorrect"] { background: #FBF7EE; color: #9A4A07; }
   .result-block { margin-top: 1rem; }
   .result-summary .result-block-title { margin: 0; font-size: 1.15rem; font-weight: 800; line-height: 1.35; }
   .result-block ul { margin: .4rem 0 0; padding-inline-start: 1.15rem; display: grid; gap: .25rem; font-size: 1.08rem; line-height: 1.5; }
@@ -559,7 +539,6 @@
   .schema-choice:active { box-shadow: none; }
   .schema-section .schema-choice:focus-visible, .schema-section .frame-guide > summary:focus-visible, .membership .button:focus-visible, .membership .consent-link:focus-visible, .site-footer button:focus-visible, .site-footer summary:focus-visible { outline-color: var(--mint-accent); }
   .frame-guide-label { border-color: var(--mint-accent); color: #fff; }
-  .frame-guide-hint { color: var(--ivory); }
   .membership { border-top: 0; }
   .member-panel { background: var(--navy); }
   .benefit-check, .consent-link { color: var(--mint-accent); }
@@ -581,15 +560,81 @@
   .site-footer details.footer-block[open] > summary { margin-bottom: .35rem; }
   .footer-links button { background: transparent; border: 2px solid var(--mint-accent); color: #fff; }
   .footer-links button:hover { background: rgba(110, 231, 183, .16); }
-  .hero-emblem-mobile { display: block; width: 70%; max-width: 20rem; margin: 1rem auto 0; }
+  .hero-emblem-mobile { display: block; width: 70%; max-width: 20rem; margin: .15rem auto 0; }
   @media (min-width: 56.25rem) { .hero-emblem-mobile { display: none; } }
+  @media (min-width: 641px) {
+    .wrap { width: 100%; max-width: 1100px; padding-inline: 24px; }
+  }
+  .brand { justify-content: space-between; gap: .75rem; }
+  .brand a:first-child { min-width: 0; }
+  .brand .video-link { flex: none; color: var(--ivory); font-size: clamp(.95rem, 2vw, 1.15rem); font-weight: 700; text-decoration: none; padding-block: .7rem; }
+  .brand .video-link:hover { color: var(--mint-accent); }
+  .schema-dialog .button, #member-open-today { background: transparent; border-color: var(--teal); }
+  #member-open-today { color: var(--ivory); }
+  .schema-dialog .button:hover, #member-open-today:hover { background: rgba(16,165,150,.14); }
+  @media (max-width: 640px) {
+    .exam-search-submit { width: 100%; }
+  }
+
+  /* 샘플 지문과 해설 */
+  #trial { --paper: #FBF7EE; }
+  #trial :is(.sample-preview, .card, .quiz-context, .study-summary, .answer-feedback,
+              .answer-tag, .result-summary, .result-section-row, .mind-map, .summary-list) {
+    background: var(--paper);
+    color: var(--navy);
+    border: 1px solid var(--teal);
+  }
+  #sample-result .summary-list { padding: 1rem 1rem 1rem 2.5rem; border-radius: .75rem; }
+  #sample-result .map-box { fill: var(--paper); }
+  #sample-result :is(strong, .text-accent, .feedback-label) { color: #0B6E63; font-weight: 800; }
+  #sample-result :is(.frame-table, .frame-table thead, .feedback-label, .result-mark) { background: var(--paper); }
+  #sample-result :is(th, td) { border-width: 1px; }
+  #trial :is(#sample-pane, #sample-result) .button {
+    background: var(--paper);
+    border: 1px solid var(--teal);
+    color: var(--navy);
+  }
+  #trial :is(#sample-pane, #sample-result) .button:hover { box-shadow: inset 0 0 0 1px var(--teal); }
+  #trial #sample-result .quiz-choices [aria-pressed="true"] {
+    border-color: var(--navy);
+    box-shadow: inset 0 0 0 2px var(--navy);
+  }
+  #trial :is(#sample-pane, #sample-result) :focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--paper);
+  }
+  @media (max-width: 640px) {
+    #sample-result [aria-labelledby="passage-frames"] {
+      display: block;
+      min-width: 0 !important; /* 표의 인라인 최소 너비 해제 */
+      background: transparent;
+    }
+    [aria-labelledby="passage-frames"] thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    [aria-labelledby="passage-frames"] tbody { display: grid; gap: .8rem; }
+    [aria-labelledby="passage-frames"] tr { display: block; background: var(--paper); border: 1px solid var(--teal); border-radius: .75rem; }
+    #sample-result [aria-labelledby="passage-frames"] :is(th, td) { display: block; border: 0; padding: .75rem 1rem; }
+    #sample-result [aria-labelledby="passage-frames"] td { border-top: 1px solid var(--teal); font-size: 1.05rem; }
+    [aria-labelledby="passage-frames"] td::before { display: block; color: #0B6E63; font-weight: 800; }
+    [aria-labelledby="passage-frames"] td:nth-child(2)::before { content: "놓인 자리"; }
+    [aria-labelledby="passage-frames"] td:nth-child(3)::before { content: "성립하는 관계"; }
+  }
+  @media (min-width: 641px) and (max-width: 900px) {
+    #sample-result .table-scroll .frame-table { min-width: 0 !important; }
+    #sample-result .frame-table :is(th, td) { font-size: 1rem; padding: .5rem; white-space: normal; }
+  }
+  @media (max-width: 640px) {
+    .hero-emblem-mobile { margin-top: -1rem; margin-bottom: -.7rem; }
+  }
 </style>
 </head>
 <body>
 <main>
   <section class="hero" aria-labelledby="main-title">
     <div class="wrap">
-      <p class="brand"><a href="/"><img class="brand-lockup" src="/gyeolmap-lockup-horizontal-dark.svg" alt="GYEOLMAP 결맵" width="256" height="28" /></a></p>
+      <p class="brand"><a href="/"><img class="brand-lockup" src="/gyeolmap-lockup-horizontal-dark.svg" alt="GYEOLMAP 결맵" width="256" height="28" /></a>
+        <a class="video-link" href="https://www.youtube.com/@SQ3R?utm_source=gyeolmap" target="_blank" rel="noopener">해설 영상 보기</a>
+      </p>
       <div class="hero-layout">
       <div class="hero-copy">
         <h1 id="main-title"><span class="hero-title-accent">결맵</span>을 따라가면 수능 비문학의 길이 보입니다.</h1>
@@ -609,49 +654,14 @@
     </div>
   </section>
 
-  <section class="section schema-section" aria-labelledby="schema-title">
-    <div class="wrap">
-      <h2 class="schema-title" id="schema-title">8가지 독해의 틀</h2>
-      <div class="schema-grid" role="group" aria-labelledby="schema-title">
-        <button type="button" class="schema-choice" data-frame="0" aria-haspopup="dialog">시간</button>
-        <button type="button" class="schema-choice" data-frame="1" aria-haspopup="dialog">공간</button>
-        <button type="button" class="schema-choice" data-frame="2" aria-haspopup="dialog">원인</button>
-        <button type="button" class="schema-choice" data-frame="3" aria-haspopup="dialog">결과</button>
-        <button type="button" class="schema-choice" data-frame="4" aria-haspopup="dialog">비교</button>
-        <button type="button" class="schema-choice" data-frame="5" aria-haspopup="dialog">대조</button>
-        <button type="button" class="schema-choice" data-frame="6" aria-haspopup="dialog">부분</button>
-        <button type="button" class="schema-choice" data-frame="7" aria-haspopup="dialog">전체</button>
-      </div>
-      <div class="frame-guide-wrap">
-        <details class="frame-guide">
-          <summary><span class="frame-guide-label">기호 읽는 법</span></summary>
-          <table class="frame-table">
-              <thead><tr><th scope="col">독해 틀</th><th scope="col">뜻</th><th scope="col">읽기 예시</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">시간</th><td>시간의 선후 관계</td><td>아침 <span class="frame-symbol frame-symbol-time" role="img" aria-label="시간 기호"></span> 저녁</td></tr>
-                <tr><th scope="row">공간</th><td>장소·위치 또는 영역의 구분</td><td>집 <span class="frame-symbol frame-symbol-space" role="img" aria-label="공간 기호"></span> 학교<br>고위험 영역 <span class="frame-symbol frame-symbol-space" role="img" aria-label="공간 기호"></span> 저위험 영역</td></tr>
-                <tr><th scope="row">원인</th><td>결과를 일으키는 것</td><td>비가 내림 <span class="frame-symbol frame-symbol-arrow">→</span> 땅이 젖음</td></tr>
-                <tr><th scope="row">결과</th><td>원인에 의해 생긴 것</td><td>땅이 젖음 <span class="frame-symbol frame-symbol-arrow">←</span> 비가 내림</td></tr>
-                <tr><th scope="row">비교</th><td>서로 같거나 비슷한 점</td><td>고래 <span class="frame-symbol">≈</span> 상어 (수중 생활)</td></tr>
-                <tr><th scope="row">대조</th><td>서로 다른 점</td><td>고래(폐) <span class="frame-symbol">↔</span> 상어(아가미)</td></tr>
-                <tr><th scope="row">부분</th><td>전체를 이루는 요소</td><td>봄 <span class="frame-symbol">⊂</span> 사계절</td></tr>
-                <tr><th scope="row">전체</th><td>여러 부분이 모여 이룬 하나</td><td><span class="frame-symbol">[</span> 봄 · 여름 · 가을 · 겨울 <span class="frame-symbol">]</span></td></tr>
-              </tbody>
-            </table>
-        </details>
-        <span class="frame-guide-hint">누르세요</span>
-      </div>
-    </div>
-  </section>
-
   <section class="section trial" id="trial" aria-labelledby="exam-search-title">
     <div class="wrap">
       <div class="exam-search">
-        <p class="exam-search-ready" id="exam-search-ready"><span class="exam-search-badge">1월 정식 오픈 예정 · 준비 중</span></p>
+        <p class="exam-search-ready" id="exam-search-ready"><span class="exam-search-badge">1월 초 최근 5년 오픈 · 1월 말 최근 10년 완성</span></p>
         <h2 class="exam-search-title" id="exam-search-title">수능 비문학 기출 해설</h2>
         <p class="exam-search-lead">지문 구조 분석부터 문항별 해설, 자체 출제 8문항까지</p>
         <form class="trial-form" id="trial-form" autocomplete="off" aria-describedby="exam-search-ready exam-search-note">
-          <p class="trial-note exam-search-note" id="exam-search-note">2020~2027학년도 6월·9월 모의평가 · 수능 비문학(독서) 지문 (첫 문장 일부만 입력해도 됩니다)</p>
+          <p class="trial-note exam-search-note" id="exam-search-note">최근 10년 6월·9월 모의평가 · 수능 비문학(독서) 지문 (첫 문장 일부만 입력해도 됩니다)</p>
           <div class="exam-search-controls">
             <input id="exam-first-line" type="search" aria-label="기출 지문 첫 문장" placeholder="기출 지문 첫 문장을 입력하세요." required maxlength="300">
             <button class="button exam-search-submit" type="submit">해설 보기</button>
@@ -742,7 +752,7 @@
         <section aria-labelledby="ox-title"><h4 class="quiz-heading" id="ox-title">O/X 선지 3문항</h4>
 <div class="card quiz ox-quiz" role="group" aria-labelledby="ox-q1" data-qid="Q1" data-label="Q1" data-section="ox" data-frame="원인" data-criterion="추가 · 사고의 틀 바꾸기[시간]" data-note="기간별 증가분과 쌓인 양을 혼동" data-answer="O">
 <p class="ox-question" id="ox-q1"><span class="quiz-number">Q1</span> 1문단에 따르면, 유입량이 처리량을 넘는 상태가 이어지는 동안에는 유입량이 더 늘지 않더라도 검증을 기다리는 정보는 기간이 지날수록 늘어난다.</p>
-<div class="quiz-choices ox-choices"><button class="button sample-button" type="button" data-choice="O" aria-pressed="false">⭕ 맞다</button><button class="button sample-button" type="button" data-choice="X" aria-pressed="false">❌ 아니다</button></div>
+<div class="quiz-choices ox-choices"><button class="button sample-button" type="button" data-choice="O" aria-pressed="false">O 맞다</button><button class="button sample-button" type="button" data-choice="X" aria-pressed="false">X 아니다</button></div>
 <p class="quiz-status" role="status"></p>
 <div class="quiz-explanation" hidden>
 <div class="answer-explanation" hidden>
@@ -757,7 +767,7 @@
 </div>
 <div class="card quiz ox-quiz" role="group" aria-labelledby="ox-q2" data-qid="Q2" data-label="Q2" data-section="ox" data-frame="전체" data-criterion="양·질·긍정·양상 바꾸기[모든 ↔ 일부] · 삭제" data-note="차단 판정에 한정된 작동 범위를 두 오류 전체로 넓힘" data-answer="X">
 <p class="ox-question" id="ox-q2"><span class="quiz-number">Q2</span> 5문단에 따르면, 이의제기 절차는 정상 정보를 허위로 판정해 차단한 잘못뿐 아니라 허위 정보를 정상으로 판정해 통과시킨 잘못도 바로잡는다.</p>
-<div class="quiz-choices ox-choices"><button class="button sample-button" type="button" data-choice="O" aria-pressed="false">⭕ 맞다</button><button class="button sample-button" type="button" data-choice="X" aria-pressed="false">❌ 아니다</button></div>
+<div class="quiz-choices ox-choices"><button class="button sample-button" type="button" data-choice="O" aria-pressed="false">O 맞다</button><button class="button sample-button" type="button" data-choice="X" aria-pressed="false">X 아니다</button></div>
 <p class="quiz-status" role="status"></p>
 <div class="quiz-explanation" hidden>
 <div class="answer-explanation" hidden>
@@ -772,7 +782,7 @@
 </div>
 <div class="card quiz ox-quiz" role="group" aria-labelledby="ox-q3" data-qid="Q3" data-label="Q3" data-section="ox" data-frame="원인" data-criterion="삭제 · 양·질·긍정·양상 바꾸기[모든 ↔ 일부]" data-note="둘째 조건(검증 전까지 게시 상태 유지)을 지운 채 노출 증가를 말함" data-answer="X">
 <p class="ox-question" id="ox-q3"><span class="quiz-number">Q3</span> 윗글에 따르면, 검증이 게시 뒤에 이루어지기만 하면 정보가 검증 전까지 게시 상태로 유지되는지와 관계없이, 검증을 기다리는 정보가 늘수록 검증되지 않은 채 노출되는 정보도 함께 늘어난다.</p>
-<div class="quiz-choices ox-choices"><button class="button sample-button" type="button" data-choice="O" aria-pressed="false">⭕ 맞다</button><button class="button sample-button" type="button" data-choice="X" aria-pressed="false">❌ 아니다</button></div>
+<div class="quiz-choices ox-choices"><button class="button sample-button" type="button" data-choice="O" aria-pressed="false">O 맞다</button><button class="button sample-button" type="button" data-choice="X" aria-pressed="false">X 아니다</button></div>
 <p class="quiz-status" role="status"></p>
 <div class="quiz-explanation" hidden>
 <div class="answer-explanation" hidden>
@@ -975,6 +985,42 @@
       </section>
     </div>
   </section>
+
+  <section class="section schema-section" aria-labelledby="schema-title">
+    <div class="wrap">
+      <h2 class="schema-title" id="schema-title">8가지 독해의 틀</h2>
+      <p class="schema-hint">각 틀을 누르면 뜻과 예시가 나옵니다</p>
+      <div class="schema-grid" role="group" aria-labelledby="schema-title">
+        <button type="button" class="schema-choice" data-frame="0" aria-haspopup="dialog">시간</button>
+        <button type="button" class="schema-choice" data-frame="1" aria-haspopup="dialog">공간</button>
+        <button type="button" class="schema-choice" data-frame="2" aria-haspopup="dialog">원인</button>
+        <button type="button" class="schema-choice" data-frame="3" aria-haspopup="dialog">결과</button>
+        <button type="button" class="schema-choice" data-frame="4" aria-haspopup="dialog">비교</button>
+        <button type="button" class="schema-choice" data-frame="5" aria-haspopup="dialog">대조</button>
+        <button type="button" class="schema-choice" data-frame="6" aria-haspopup="dialog">부분</button>
+        <button type="button" class="schema-choice" data-frame="7" aria-haspopup="dialog">전체</button>
+      </div>
+      <div class="frame-guide-wrap">
+        <details class="frame-guide">
+          <summary><span class="frame-guide-label">기호 읽는 법</span></summary>
+          <table class="frame-table">
+              <thead><tr><th scope="col">독해 틀</th><th scope="col">뜻</th><th scope="col">읽기 예시</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">시간</th><td>시간의 선후 관계</td><td>아침 <span class="frame-symbol frame-symbol-time" role="img" aria-label="시간 기호"></span> 저녁</td></tr>
+                <tr><th scope="row">공간</th><td>장소·위치 또는 영역의 구분</td><td>집 <span class="frame-symbol frame-symbol-space" role="img" aria-label="공간 기호"></span> 학교<br>고위험 영역 <span class="frame-symbol frame-symbol-space" role="img" aria-label="공간 기호"></span> 저위험 영역</td></tr>
+                <tr><th scope="row">원인</th><td>결과를 일으키는 것</td><td>비가 내림 <span class="frame-symbol frame-symbol-arrow">→</span> 땅이 젖음</td></tr>
+                <tr><th scope="row">결과</th><td>원인에 의해 생긴 것</td><td>땅이 젖음 <span class="frame-symbol frame-symbol-arrow">←</span> 비가 내림</td></tr>
+                <tr><th scope="row">비교</th><td>서로 같거나 비슷한 점</td><td>고래 <span class="frame-symbol">≈</span> 상어 (수중 생활)</td></tr>
+                <tr><th scope="row">대조</th><td>서로 다른 점</td><td>고래(폐) <span class="frame-symbol">↔</span> 상어(아가미)</td></tr>
+                <tr><th scope="row">부분</th><td>전체를 이루는 요소</td><td>봄 <span class="frame-symbol">⊂</span> 사계절</td></tr>
+                <tr><th scope="row">전체</th><td>여러 부분이 모여 이룬 하나</td><td><span class="frame-symbol">[</span> 봄 · 여름 · 가을 · 겨울 <span class="frame-symbol">]</span></td></tr>
+              </tbody>
+            </table>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <section class="section membership" aria-labelledby="membership-title">
     <div class="wrap">
       <h2 id="membership-title">무료 회원 혜택</h2>
@@ -1021,7 +1067,7 @@
       </aside>
 
       <div class="yt-bottom-card">
-        <a class="yt-bottom-btn" href="https://www.youtube.com/@SQ3R" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> 수능 독서 3점 문항 핵심 강의 보기</a>
+        <a class="yt-bottom-btn" href="https://www.youtube.com/@SQ3R?utm_source=gyeolmap" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> 수능 독서 3점 문항 해설 영상 보기</a>
         <a class="yt-roadmap-btn" href="lectures.html"><span aria-hidden="true">▶</span> 비문학 독서 훈련 58강 로드맵</a>
       </div>
     </div>
