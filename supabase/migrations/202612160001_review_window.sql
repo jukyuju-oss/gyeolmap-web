@@ -1,11 +1,11 @@
--- 무료 회원 다시 보기 기간: 열람한 날의 다음 주 같은 요일 23:59(한국 시간)까지.
--- 열람일 + 8일 00:00(한국 시간)에 자동 만료된다.
+-- 무료 회원 다시 보기 기간: 열람한 날의 다음 날 23:59(한국 시간)까지.
+-- 열람일 + 2일 00:00(한국 시간)에 자동 만료된다.
 begin;
 
 -- 다시 볼 수 있는 마지막 날(한국 시간 기준 날짜). 기간을 바꿀 때는 이 함수만 고친다.
 create function gyeolmap_private.review_last_day(opened_day date) returns date
 language sql immutable set search_path = '' as $$
-  select opened_day + 7
+  select opened_day + 1
 $$;
 revoke execute on function gyeolmap_private.review_last_day(date) from public, anon, authenticated;
 

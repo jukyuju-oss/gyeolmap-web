@@ -25,8 +25,8 @@ document.querySelectorAll("[data-legal-dialog]").forEach((button) => {
 configureAnalytics();
 byId("hero-trial")?.addEventListener("click", () => track("sample_open"));
 
-// 다시 보기 기간은 DB가 정한다(열람한 다음 주 같은 요일 23:59, 한국 시간). 여기서는 표시만 한다.
-const reviewRule = "본 지문은 열람한 다음 주 같은 요일 밤 11시 59분까지 다시 볼 수 있습니다.";
+// 다시 보기 기간은 DB가 정한다(열람한 다음 날 23:59, 한국 시간). 여기서는 표시만 한다.
+const reviewRule = "본 지문은 열람한 다음 날 밤 11시 59분까지 다시 볼 수 있습니다.";
 const weekdays = ["일", "월", "화", "수", "목", "금", "토"];
 function formatLastDay(lastDay) {
   const [year, month, day] = String(lastDay).split("-").map(Number);
@@ -163,7 +163,7 @@ byId("member-history").addEventListener("click", async () => {
     history.append(item);
   }
   history.hidden = !data.length;
-  status.textContent = data.length ? reviewRule : "다시 볼 수 있는 지문이 없습니다. 열람한 지 일주일이 지난 지문은 자동으로 만료됩니다.";
+  status.textContent = data.length ? reviewRule : "다시 볼 수 있는 지문이 없습니다. 열람한 다음 날이 지난 지문은 자동으로 만료됩니다.";
 });
 byId("member-sign-out").addEventListener("click", async () => {
   const { error } = await client.auth.signOut({ scope: "local" });
