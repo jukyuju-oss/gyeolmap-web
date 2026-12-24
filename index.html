@@ -419,6 +419,10 @@
   .policy-dialog form { margin-top: .8125rem; }
   .policy-dialog form .button { margin-top: 0; padding: .525rem 1.25rem; font-size: 1.125rem; line-height: 1.4; }
   .policy-dialog a { overflow-wrap: anywhere; }
+  .policy-contact { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .3rem .45rem; max-width: 100%; }
+  .policy-contact .email-copy { display: inline-flex; align-items: center; justify-content: center; min-width: 3.7rem; min-height: 1.9rem; padding: .14rem .6rem; border: 1.5px solid var(--teal); border-radius: 999px; background: var(--mint); color: var(--navy); font: inherit; font-size: .82rem; font-weight: 800; line-height: 1.2; white-space: nowrap; cursor: pointer; }
+  .policy-contact .email-copy:hover { background: var(--teal); }
+  .policy-contact .email-copy:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
   .schema-dialog.policy-dialog { width: min(55rem, calc(100% - 1.5rem)); max-width: calc(100% - 1.5rem); padding: 1.25rem 1.5625rem; overflow: auto; }
   @media (max-width: 40rem) {
     .hero { padding-block: 1rem 1.35rem; }
@@ -1092,7 +1096,7 @@
       <li><strong>이용 목적</strong> 회원 식별, 무료 학습 횟수 관리, 학습한 세트의 다시 보기 제공, 약관 동의 확인 및 중복 이용 방지를 위해 사용합니다.</li>
       <li><strong>보관 및 파기</strong> 학습한 세트 목록: 회원 탈퇴 시 즉시 삭제<br>회원 고유 식별번호: 탈퇴 당일 자정까지 보관 후 파기<br>약관 동의 여부: 회원 유지 기간 동안 보관</li>
       <li><strong>데이터 보관</strong> 회원 유지 기간 동안 해당 정보는 글로벌 클라우드 보안 서버(Supabase)에 암호화되어 안전하게 보관되며, 탈퇴 시 위 보관 및 파기 기준에 따라 파기됩니다.</li>
-      <li><strong>문의처</strong> <a href="mailto:contact@gyeolmap.kr">contact@gyeolmap.kr</a></li>
+      <li><strong>문의처</strong> <span class="policy-contact"><a href="mailto:contact@gyeolmap.kr">contact@gyeolmap.kr</a><button type="button" class="email-copy" data-copy-email="contact@gyeolmap.kr" aria-label="이메일 주소 복사">복사</button></span></li>
     </ol>
     <form method="dialog"><button type="submit" class="button">닫기</button></form>
   </dialog>
@@ -1243,6 +1247,42 @@
   const schemaContent = document.getElementById("schema-dialog-content");
   document.querySelectorAll("dialog .dialog-close").forEach((button) => {
     button.addEventListener("click", () => button.closest("dialog").close());
+  });
+  document.querySelectorAll("[data-copy-email]").forEach((button) => {
+    let resetTimer;
+    button.addEventListener("click", async () => {
+      const email = button.dataset.copyEmail;
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        }
+      } catch (error) {
+        copied = false;
+      }
+      if (!copied) {
+        const field = document.createElement("textarea");
+        field.value = email;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.top = "0";
+        field.style.opacity = "0";
+        (button.closest("dialog") || document.body).append(field);
+        field.select();
+        try {
+          copied = document.execCommand("copy");
+        } catch (error) {
+          copied = false;
+        }
+        field.remove();
+        button.focus({ preventScroll: true });
+      }
+      if (!copied) return;
+      button.textContent = "복사됨";
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => { button.textContent = "복사"; }, 2000);
+    });
   });
   document.querySelectorAll(".schema-choice").forEach((button) => {
     button.addEventListener("click", () => {
