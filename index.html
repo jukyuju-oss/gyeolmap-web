@@ -408,9 +408,10 @@
   .sample-actions .button { margin-top: 0; }
   .membership-note, .member-panel .membership-note { font-size: 1.05rem; line-height: 1.6; color: #4b5563; }
   .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; margin: .8rem 0 0; }
-  .footer-links button { background: var(--mint); color: var(--navy); border: 1.5px solid var(--teal); border-radius: .35rem; padding: .45rem .95rem; min-height: 2.75rem; font: inherit; font-size: 1.15rem; font-weight: 800; text-decoration: none; cursor: pointer; }
-  .footer-links button:hover { background: var(--teal); }
-  .footer-links button:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+  .footer-links button, .footer-links a { background: var(--mint); color: var(--navy); border: 1.5px solid var(--teal); border-radius: .35rem; padding: .45rem .95rem; min-height: 2.75rem; font: inherit; font-size: 1.15rem; font-weight: 800; text-decoration: none; cursor: pointer; }
+  .footer-links a { display: inline-flex; align-items: center; justify-content: center; }
+  .footer-links button:hover, .footer-links a:hover { background: var(--teal); }
+  .footer-links button:focus-visible, .footer-links a:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
   .policy-list { padding-inline-start: 1.35rem; font-size: 1.025rem; line-height: 1.38; }
   .policy-list li + li { margin-top: .4375rem; }
   .policy-dialog h2 { font-size: 1.5rem; margin-bottom: .5625rem; }
@@ -541,7 +542,7 @@
   .schema-choice { background: transparent; border-color: var(--mint-accent); color: #fff; box-shadow: 0 3px 0 rgba(16, 165, 150, .7); }
   .schema-choice:hover { background: rgba(110, 231, 183, .16); box-shadow: 0 3px 0 rgba(16, 165, 150, .7); }
   .schema-choice:active { box-shadow: none; }
-  .schema-section .schema-choice:focus-visible, .schema-section .frame-guide > summary:focus-visible, .membership .button:focus-visible, .membership .consent-link:focus-visible, .site-footer button:focus-visible, .site-footer summary:focus-visible { outline-color: var(--mint-accent); }
+  .schema-section .schema-choice:focus-visible, .schema-section .frame-guide > summary:focus-visible, .membership .button:focus-visible, .membership .consent-link:focus-visible, .site-footer button:focus-visible, .site-footer a:focus-visible, .site-footer summary:focus-visible { outline-color: var(--mint-accent); }
   .frame-guide-label { border-color: var(--mint-accent); color: #fff; }
   .membership { border-top: 0; }
   .member-panel { background: var(--navy); }
@@ -562,8 +563,8 @@
   .site-footer details.footer-block > summary { cursor: pointer; width: fit-content; max-width: 100%; padding-block: .3rem; }
   .site-footer details.footer-block > summary .footer-heading { display: inline; margin: 0; }
   .site-footer details.footer-block[open] > summary { margin-bottom: .35rem; }
-  .footer-links button { background: transparent; border: 2px solid var(--mint-accent); color: #fff; }
-  .footer-links button:hover { background: rgba(110, 231, 183, .16); }
+  .footer-links button, .footer-links a { background: transparent; border: 2px solid var(--mint-accent); color: #fff; }
+  .footer-links button:hover, .footer-links a:hover { background: rgba(110, 231, 183, .16); }
   .hero-emblem-mobile { display: block; width: 70%; max-width: 20rem; margin: .15rem auto 0; }
   @media (min-width: 56.25rem) { .hero-emblem-mobile { display: none; } }
   @media (min-width: 641px) {
@@ -1235,9 +1236,10 @@
       <p class="disclaimer">결맵이 직접 제작한 해설, 문항 및 독해 지도 등은 관련 법령에 따라 보호됩니다. 법령상 허용되는 경우를 제외하고, 권리자의 사전 허락 없는 무단 복제·배포·전송·자동 수집(크롤링) 및 상업적 이용을 금지합니다. 인공지능 학습 및 데이터베이스 구축을 위한 무단 수집·이용도 금지합니다.</p>
     </details>
     <p class="footer-copyright">© 2026 결맵. All rights reserved.</p>
-    <nav class="footer-links" aria-label="서비스 약관">
+    <nav class="footer-links" aria-label="서비스 약관 및 오류 신고">
       <button type="button" data-legal-dialog="terms-dialog">이용약관</button>
       <button type="button" data-legal-dialog="privacy-dialog">개인정보 처리방침</button>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSd7kST7eAXEDbNVvVgWL02zAwbJRItgX0CfLQudXQyfy0PfqQ/viewform" target="_blank" rel="noopener noreferrer">오류 신고</a>
     </nav>
   </div>
 </footer>
